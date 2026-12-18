@@ -1,5 +1,7 @@
 # CityMirror / Várostükör (prototype)
 
+**Live:** https://bandiboss06.github.io/varostukor/ (deployed from `web/` by `.github/workflows/pages.yml` on every push to main)
+
 Find the vibe of your favourite spot at home in another city.
 
 ## How it works
