@@ -1,0 +1,90 @@
+andorra-la-vella 0.12 ⚠️
+vaduz        0.12 ⚠️
+dubrovnik    0.19 ⚠️
+mostar       0.25 ⚠️
+podgorica    0.25 ⚠️
+san-marino   0.25 ⚠️
+ohrid        0.38 ⚠️
+luxembourg   0.50 
+split        0.50 
+antalya      0.56 
+bergen       0.56 
+rhodes       0.56 
+verona       0.56 
+bilbao       0.62 
+chisinau     0.62 
+heraklion    0.62 
+ljubljana    0.62 
+monaco       0.62 
+athens       0.69 
+bratislava   0.69 
+bruges       0.69 
+funchal      0.69 
+helsinki     0.69 
+kotor        0.69 
+malaga       0.69 
+nuremberg    0.69 
+sofia        0.69 
+valletta     0.69 
+venice       0.69 
+bern         0.75 
+florence     0.75 
+granada      0.75 
+innsbruck    0.75 
+krakow       0.75 
+lviv         0.75 
+naples       0.75 
+nicosia      0.75 
+palermo      0.75 
+palma        0.75 
+reykjavik    0.75 
+rotterdam    0.75 
+skopje       0.75 
+stockholm    0.75 
+tallinn      0.75 
+vilnius      0.75 
+zagreb       0.75 
+antwerp      0.81 
+barcelona    0.81 
+belgrade     0.81 
+bologna      0.81 
+brussels     0.81 
+bucharest    0.81 
+dublin       0.81 
+geneva       0.81 
+hamburg      0.81 
+istanbul     0.81 
+las-palmas   0.81 
+manchester   0.81 
+marseille    0.81 
+nice         0.81 
+oslo         0.81 
+prague       0.81 
+riga         0.81 
+salzburg     0.81 
+thessaloniki 0.81 
+valencia     0.81 
+vienna       0.81 
+bordeaux     0.88 
+copenhagen   0.88 
+gdansk       0.88 
+kyiv         0.88 
+lisbon       0.88 
+lyon         0.88 
+milan        0.88 
+porto        0.88 
+rome         0.88 
+seville      0.88 
+warsaw       0.88 
+amsterdam    0.94 
+berlin       0.94 
+cologne      0.94 
+edinburgh    0.94 
+london       0.94 
+munich       0.94 
+sarajevo     0.94 
+tirana       0.94 
+zurich       0.94 
+madrid       1.00 
+paris        1.00 
+mean 0.73 over 89 cities, 16 start spots

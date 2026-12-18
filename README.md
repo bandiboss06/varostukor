@@ -1,0 +1,66 @@
+# CityMirror / Várostükör (prototype)
+
+Find the vibe of your favourite spot at home in another city.
+
+## How it works
+1. `pipeline/fetch.py <city>` – downloads places, parks and water from OpenStreetMap (Overpass API).
+   `pipeline/fetch_places.py <city>` – neighbourhood names.
+2. `pipeline/compute.py <city>` – splits the city into ~0.1 km² hexagons (H3 res 9) and gives each a
+   fingerprint at two scales (the street ≈350 m, and the wider quarter ≈1 km): the *mix* of cafés, bars,
+   clubs, restaurants, street food, culture, history, landmarks, hotels, alternative shops, fashion,
+   everyday shops, playgrounds, plus park and water coverage and overall busyness.
+   Point categories are ranked within the city, so "Budapest's busiest nightlife" meets "London's".
+3. `pipeline/export.py budapest london berlin` – writes `web/data/*.json`.
+4. `web/` – static site (Leaflet + h3-js). Serve the folder, e.g. `python3 -m http.server -d web`.
+
+To add a city: put its bounding box in `pipeline/cities.py`, then run steps 1–3.
+
+## Accuracy
+`pipeline/eval.py london berlin -v` checks 16 Budapest places against London/Berlin areas a local would
+name (hand-written judgement). `pipeline/tune.py` tunes a few weights on London only; Berlin is the
+held-out check.
+
+`web/v1/` is the first prototype, kept for comparison.
+
+## Where next? (city recommender)
+`pipeline/city_profiles.py` – 60 European cities, hand-estimated 0–5 scores (nightlife, history, food, beach, …).
+`pipeline/fetch_city_stats.py` – counts cafés, bars, restaurants, museums, sights and parks in each centre from OSM
+(re-runnable; skips cities already done). `pipeline/export_cities.py` blends those counts 50/50 into the profiles
+(once at least 8 cities are counted) and writes `web/data/cities.json`.
+
+## Trending
+`web/data/trending.json` – places that articles and TikTok discovery pages call viral, each with its source link.
+Collected by web search; refresh by hand (or ask Claude) every week or two.
+
+## All cities
+`pipeline/cities.py` builds a box for every city in `city_profiles.py` (90: capitals + tourist magnets).
+`python -u pipeline/build_all.py` downloads and computes them one by one (resumable, log in `data/build_all.log`);
+the site shows each city as soon as it is ready. Starting spots for each home city are picked automatically
+(historic centre, nightlife, cafés, food, green, culture, shopping) in `export.py`.
+
+## Sharing
+The address hash always holds the current view (`#h=<home>&t=<trip>&m=spot|vibe|next&s=lat,lon&v=…&love=…&meh=…`);
+the 🔗 button copies it (or opens the phone's share sheet).
+
+## Accuracy on more cities (Dec 18)
+`pipeline/eval_more.py` adds hand-written answers for Paris, Rome and Barcelona (never used for tuning).
+Current weights: Paris hit@3 0.81 / MRR 0.63, Rome 0.69 / 0.68, Barcelona 0.94 / 0.81.
+`pipeline/tune_multi.py` (tune on London+Paris+Rome, test on Berlin+Barcelona, 3 seeds) raised training
+scores but not held-out ones (test 1.110 → 1.115 / 1.002 / 1.084), so the weights were kept as they are.
+
+## Small touches (Dec 18)
+- First visit shows a three-step intro (skipped for people arriving from a shared link); stored in `localStorage["cm-seen"]`.
+- Result cards and map tooltips show labelled tags ("🍸 bars · ⚡ buzzing") instead of bare emoji.
+- The selected card has a 🧭 Directions link (Google Maps, coordinates only).
+- City picker: arrow keys + Enter, a "no such city" message, and 🎲 Surprise me for the trip city.
+- Auto-picked starting spots (`export.py: auto_spots`) now look for the historic core by sight density and scale the distance penalty by city size, so they land on names visitors know.
+
+## Round-trip check
+`python pipeline/roundtrip.py [home]` maps each starting spot of the home city into every ready city (top 1) and back (top 3), and counts how often it returns within 1.5 km. No hand labels needed, so it covers every city. Dec 18, home = Budapest, 25 cities: mean 0.73; weakest Dubrovnik/Venice 0.12 (small), Zagreb 0.25, Lisbon 0.38 (box half river), Florence 0.44.
+- ♡ Save: the selected card can be saved for the current trip city; saved places stay on the map as 💛 markers (localStorage `cm-saved`) and travel in share links as `sv=lat,lon,name|…`.
+- A "?" button reopens the intro with a one-line note on the method and the OpenStreetMap data.
+- City loads retry 3× and fail with a friendly toast (the previous city is kept); a gradient bar shows while loading.
+- Share previews: `web/og.png` (source `pipeline/og/og.html`, rendered with headless Chrome), Open Graph tags and `web/icon.svg` favicon. Use an absolute og:image URL once deployed.
+
+## Intensity weight (Dec 18)
+Raising `intensity` in `DEFAULT_WEIGHTS` from 1.5 to 4.5: labelled cities (London, Berlin, Paris, Rome, Barcelona) mean MRR@5 0.683 → 0.706, hit@3 0.835 → 0.872, no city worse; round-trip on 10 unlabelled cities 0.51 → 0.57. 6.0 raised MRR a bit more but lowered hit@3, so 4.5 it is.

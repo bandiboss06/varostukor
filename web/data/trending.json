@@ -1,0 +1,516 @@
+{
+ "updated": "2026-12-18",
+ "note": "Collected by web search from articles, lists and TikTok discovery pages that call these places viral. A snapshot, not a ranking.",
+ "cities": {
+  "london": [
+   {
+    "name": "Sky Garden",
+    "lat": 51.5112,
+    "lon": -0.0835,
+    "e": "🌇",
+    "en": "Free rooftop garden with sweeping views — a TikTok travel staple.",
+    "hu": "Ingyenes tetőkert óriási kilátással, a TikTokos útivideók állandó szereplője.",
+    "src": "https://www.tiktok.com/discover/cool-places-to-go-in-london",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Leake Street Arches",
+    "lat": 51.5018,
+    "lon": -0.1153,
+    "e": "🎨",
+    "en": "Graffiti tunnel under Waterloo station, repainted all the time.",
+    "hu": "Graffitialagút a Waterloo pályaudvar alatt, folyton újrafestik.",
+    "src": "https://www.tiktok.com/discover/london-viral-places",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "God's Own Junkyard",
+    "lat": 51.5866,
+    "lon": -0.0284,
+    "e": "💡",
+    "en": "A warehouse full of neon signs — one of London's most filmed backdrops.",
+    "hu": "Neonfeliratokkal teli raktár, London egyik legtöbbet filmezett háttere.",
+    "src": "https://www.tiktok.com/discover/london-viral-places",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Haute Dolci (The O2)",
+    "lat": 51.503,
+    "lon": 0.0032,
+    "e": "🍫",
+    "en": "Over-the-top dessert place with chocolate fountains (some posts are ads).",
+    "hu": "Túlzó desszertező csokiszökőkutakkal (néhány poszt fizetett hirdetés).",
+    "src": "https://www.tiktok.com/discover/london-viral-places",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Bun House",
+    "lat": 51.5135,
+    "lon": -0.1314,
+    "e": "🥟",
+    "en": "Cantonese steamed buns in Soho / Chinatown.",
+    "hu": "Kantoni gőzölt buktás hely Sohóban, a kínai negyed mellett.",
+    "src": "https://shop.bottegadelsarto.com/opinion/tiktok-viral-food-spots-london-912643",
+    "srcName": "TikTok viral food spots (blog)"
+   },
+   {
+    "name": "Camden Market",
+    "lat": 51.5415,
+    "lon": -0.1465,
+    "e": "🥔",
+    "en": "Street food maze; the loaded-potato stall SpudBros keeps going viral.",
+    "hu": "Street food labirintus; a töltött krumplis SpudBros újra és újra virális.",
+    "src": "https://shop.bottegadelsarto.com/opinion/tiktok-viral-food-spots-london-912643",
+    "srcName": "TikTok viral food spots (blog)"
+   },
+   {
+    "name": "Borough Market",
+    "lat": 51.5055,
+    "lon": -0.091,
+    "e": "🧀",
+    "en": "Famous food market — creators are split, but most say it's worth a visit.",
+    "hu": "Híres piac; a videósok véleménye megoszlik, de a legtöbben szerint megéri.",
+    "src": "https://www.tiktok.com/discover/london-viral-places",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Natural History Museum",
+    "lat": 51.4967,
+    "lon": -0.1764,
+    "e": "🦕",
+    "en": "Free museum with the dinosaur-filled hall everyone films.",
+    "hu": "Ingyenes múzeum a dínós csarnokkal, amit mindenki lefilmez.",
+    "src": "https://www.tiktok.com/discover/cool-places-to-go-in-london",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "The Connaught",
+    "lat": 51.5103,
+    "lon": -0.1497,
+    "e": "🍸",
+    "en": "Mayfair hotel bar that shows up in 2026 TikTok restaurant roundups.",
+    "hu": "Mayfair-i hotelbár, amely a 2026-os TikTokos étteremlistákban szerepel.",
+    "src": "https://geotok.co/blog/viral-london-restaurants-tiktok-2026",
+    "srcName": "GeoTok – London restaurants on TikTok 2026"
+   }
+  ],
+  "berlin": [
+   {
+    "name": "Haus Schwarzenberg (Dead Chicken Alley)",
+    "lat": 52.5244,
+    "lon": 13.4022,
+    "e": "🎨",
+    "en": "Street-art courtyard by Hackescher Markt, called Berlin's coolest courtyard.",
+    "hu": "Street art udvar a Hackescher Marktnál, sokak szerint Berlin legmenőbb udvara.",
+    "src": "https://www.tiktok.com/discover/spots-in-berlin",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Staatsbibliothek Unter den Linden",
+    "lat": 52.5183,
+    "lon": 13.3923,
+    "e": "📚",
+    "en": "Grand library reading room from a clip with 170K+ likes.",
+    "hu": "Lenyűgöző könyvtári olvasóterem egy 170 ezernél több lájkot kapott videóból.",
+    "src": "https://www.tiktok.com/discover/pretty-place-in-berlin",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Gärten der Welt",
+    "lat": 52.539,
+    "lon": 13.5768,
+    "e": "🚡",
+    "en": "20+ gardens from around the world plus a gondola ride.",
+    "hu": "Több mint 20 kert a világ minden tájáról, plusz kabinos felvonó.",
+    "src": "https://www.tiktok.com/discover/berlin-must-see",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Tempelhofer Feld",
+    "lat": 52.473,
+    "lon": 13.401,
+    "e": "🛼",
+    "en": "Old airport turned giant park; hosted a techno festival in 2026.",
+    "hu": "Egykori reptér, ma óriási park; 2026-ban technofesztivált is tartottak itt.",
+    "src": "https://www.tiktok.com/@visitberlin",
+    "srcName": "visitBerlin on TikTok"
+   },
+   {
+    "name": "Oberbaumbrücke",
+    "lat": 52.5019,
+    "lon": 13.4457,
+    "e": "🌉",
+    "en": "Red-brick bridge over the Spree, a favourite night-photo spot.",
+    "hu": "Vörös téglás híd a Spree felett, kedvenc éjszakai fotós hely.",
+    "src": "https://www.tiktok.com/discover/best-of-berlin?lang=en",
+    "srcName": "TikTok Discover"
+   }
+  ],
+  "budapest": [
+   {
+    "name": "Halászbástya",
+    "lat": 47.5022,
+    "lon": 19.0348,
+    "e": "🏰",
+    "en": "Fisherman's Bastion — the #1 photo spot in TikTok guides.",
+    "hu": "A TikTokos útmutatók első számú fotós helye.",
+    "src": "https://www.tiktok.com/discover/top-spots-budapest",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Citadella",
+    "lat": 47.4868,
+    "lon": 19.0469,
+    "e": "🌄",
+    "en": "Gellért Hill lookout, reopened in 2026 after renovation.",
+    "hu": "Gellért-hegyi kilátó, 2026-ban a felújítás után újranyitott.",
+    "src": "https://www.tiktok.com/discover/top-spots-budapest",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Piarista köz – a világító Hold",
+    "lat": 47.4925,
+    "lon": 19.0527,
+    "e": "🌕",
+    "en": "A 7-metre glowing moon in a passage; best just after sunset.",
+    "hu": "7 méteres világító Hold egy átjáróban; naplemente után a legszebb.",
+    "src": "https://www.tiktok.com/discover/budapest",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Szimpla Kert",
+    "lat": 47.497,
+    "lon": 19.0633,
+    "e": "🍻",
+    "en": "The original ruin bar, still a fixture of every nightlife video.",
+    "hu": "Az eredeti romkocsma, minden bulis videó állandó szereplője.",
+    "src": "https://www.tiktok.com/discover/top-spots-budapest",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "New York Kávéház",
+    "lat": 47.4985,
+    "lon": 19.0705,
+    "e": "☕",
+    "en": "Gilded grand café that keeps popping up in food videos.",
+    "hu": "Aranyozott nagykávéház, folyton felbukkan a gasztrovideókban.",
+    "src": "https://www.tiktok.com/discover/top-spots-budapest",
+    "srcName": "TikTok Discover"
+   },
+   {
+    "name": "Lánchíd",
+    "lat": 47.4991,
+    "lon": 19.0435,
+    "e": "🌉",
+    "en": "Chain Bridge, a top-5 photo spot, especially lit up at night.",
+    "hu": "A top 5 fotós hely egyike, főleg esti kivilágításban.",
+    "src": "https://www.tiktok.com/discover/top-spots-budapest",
+    "srcName": "TikTok Discover"
+   }
+  ],
+  "paris": [
+   {
+    "name": "Citypharma",
+    "lat": 48.8527,
+    "lon": 2.3325,
+    "e": "🧴",
+    "en": "A Saint-Germain pharmacy that became a surprise stop on Paris's viral map.",
+    "hu": "Saint-germaini gyógyszertár, ami meglepő módon Párizs virális térképére került.",
+    "src": "https://www.primicias.ec/entretenimiento/paris-lugares-virales-redes-sociales-130171/",
+    "srcName": "Primicias"
+   },
+   {
+    "name": "Cédric Grolet Opéra",
+    "lat": 48.868,
+    "lon": 2.333,
+    "e": "🥐",
+    "en": "Trompe-l'œil pastries with queues out the door.",
+    "hu": "Gyümölcsnek látszó sütemények, ajtón túl kígyózó sorral.",
+    "src": "https://www.primicias.ec/entretenimiento/paris-lugares-virales-redes-sociales-130171/",
+    "srcName": "Primicias"
+   },
+   {
+    "name": "Sacré-Cœur & Montmartre",
+    "lat": 48.8867,
+    "lon": 2.3431,
+    "e": "⛪",
+    "en": "Hilltop basilica and steps — a fixture of Paris TikTok tours.",
+    "hu": "Dombtetői bazilika és lépcsők, a párizsi TikTok-túrák állandó eleme.",
+    "src": "https://www.discoverwalks.com/blog/news/paris-ranks-third-in-europes-tiktok-fame-new-data-reveals/",
+    "srcName": "Discover Walks"
+   }
+  ],
+  "rome": [
+   {
+    "name": "All'Antico Vinaio",
+    "lat": 41.8988,
+    "lon": 12.4742,
+    "e": "🥪",
+    "en": "Giant schiacciata sandwiches near the Pantheon; one clip passed 18M views.",
+    "hu": "Óriás schiacciata szendvicsek a Pantheon mellett; egy videó 18 milliónál több nézést kapott.",
+    "src": "https://thematthewrome.com/2025/05/05/tiktoks-viral-locations-of-rome-add-to-mass-tourism/",
+    "srcName": "The Matthew Rome"
+   },
+   {
+    "name": "Tonnarello",
+    "lat": 41.8893,
+    "lon": 12.4693,
+    "e": "🍝",
+    "en": "Trastevere trattoria with long TikTok-driven queues.",
+    "hu": "Trasteverei trattoria, a TikTok miatt hosszú sorokkal.",
+    "src": "https://thematthewrome.com/2023/12/03/tourists-get-a-taste-of-tiktok-in-rome/",
+    "srcName": "The Matthew Rome"
+   },
+   {
+    "name": "Quartiere Coppedè",
+    "lat": 41.9177,
+    "lon": 12.5,
+    "e": "🏰",
+    "en": "Fairy-tale mini quarter of odd palazzi; free to wander.",
+    "hu": "Mesebeli kis negyed furcsa palotákkal; ingyen bejárható.",
+    "src": "https://airial.travel/attractions/italy/roma/quartiere-copped%C3%A8-rome-sfTaBl_-",
+    "srcName": "Airial"
+   }
+  ],
+  "barcelona": [
+   {
+    "name": "Sagrada Família metro exit",
+    "lat": 41.404,
+    "lon": 2.1755,
+    "e": "🚇",
+    "en": "The escalator 'reveal' of the basilica — now officially discouraged, so don't stop on the stairs.",
+    "hu": "A mozgólépcsős „felbukkanó bazilika” videó helye; már tiltják, ne állj meg a lépcsőn.",
+    "src": "https://www.hosteltur.com/178072_turistas-a-la-caza-de-la-imagen-perfecta-la-moda-viral-que-invade-el-metro-de-la-sagrada-familia.html",
+    "srcName": "Hosteltur"
+   },
+   {
+    "name": "Telefèric de Montjuïc",
+    "lat": 41.372,
+    "lon": 2.165,
+    "e": "🚡",
+    "en": "Cable car up Montjuïc, star of TMB's TikTok launch event.",
+    "hu": "Kabinos felvonó a Montjuïcra, a TMB TikTok-eseményének sztárja.",
+    "src": "https://blog.holabarcelona.com/en/live-barcelona/when-tiktok-and-barcelona-fly-together-chronicle-first-speed-teleferic-meeting",
+    "srcName": "Hola Barcelona"
+   }
+  ],
+  "amsterdam": [
+   {
+    "name": "De Negen Straatjes",
+    "lat": 52.37,
+    "lon": 4.885,
+    "e": "🛍️",
+    "en": "Canal-side shopping lanes at the centre of a 2026 study on TikTok tourism.",
+    "hu": "Csatornaparti üzletutcák, egy 2026-os TikTok-turizmus kutatás középpontjában.",
+    "src": "https://nltimes.nl/2026/04/07/rise-tiktok-driven-tourism-strains-locals-amsterdams-negen-straatjes",
+    "srcName": "NL Times"
+   },
+   {
+    "name": "Fabel Friet",
+    "lat": 52.3683,
+    "lon": 4.8848,
+    "e": "🍟",
+    "en": "The fries shop with the famous TikTok queue.",
+    "hu": "A híres TikTok-sorral rendelkező sült krumplis.",
+    "src": "https://www.uva.nl/en/news/2026/how-digital-platforms-are-changing-tourism-in-amsterdam",
+    "srcName": "Universiteit van Amsterdam"
+   },
+   {
+    "name": "Van Stapele Koekmakerij",
+    "lat": 52.3696,
+    "lon": 4.8897,
+    "e": "🍪",
+    "en": "One-cookie bakery with a queue most days.",
+    "hu": "Egyetlen fajta kekszet sütő pékség, szinte mindig sorral.",
+    "src": "https://www.tipsamsterdam.co.uk/viral-eateries-in-amsterdam",
+    "srcName": "Tips Amsterdam"
+   },
+   {
+    "name": "Rijksmuseum",
+    "lat": 52.36,
+    "lon": 4.8852,
+    "e": "🖼️",
+    "en": "Still the most-posted museum in the city, per the UvA study.",
+    "hu": "Az UvA-kutatás szerint még mindig a legtöbbet posztolt múzeum.",
+    "src": "https://www.uva.nl/en/news/2026/how-digital-platforms-are-changing-tourism-in-amsterdam",
+    "srcName": "Universiteit van Amsterdam"
+   }
+  ],
+  "prague": [
+   {
+    "name": "Idiom – endless book tower",
+    "lat": 50.0873,
+    "lon": 14.4174,
+    "e": "📚",
+    "en": "Mirror illusion of infinite books in the Municipal Library; free.",
+    "hu": "Végtelen könyvoszlop-illúzió a Városi Könyvtárban; ingyenes.",
+    "src": "https://english.radio.cz/node/8788891",
+    "srcName": "Radio Prague International"
+   },
+   {
+    "name": "Prague's narrowest street",
+    "lat": 50.0866,
+    "lon": 14.4095,
+    "e": "🚦",
+    "en": "A 50 cm lane with its own pedestrian traffic light.",
+    "hu": "50 centis sikátor saját gyalogos-lámpával.",
+    "src": "https://english.radio.cz/node/8788891",
+    "srcName": "Radio Prague International"
+   },
+   {
+    "name": "Paternoster, New City Hall",
+    "lat": 50.0878,
+    "lon": 14.4183,
+    "e": "🛗",
+    "en": "Doorless loop lift that went viral; now with an entry fee.",
+    "hu": "Ajtó nélküli körforgó lift, ami virális lett; ma már belépős.",
+    "src": "https://expats.cz/czech-news/article/prague-city-hall-will-charge-admission-fee-for-paternoster",
+    "srcName": "Expats.cz"
+   }
+  ],
+  "lisbon": [
+   {
+    "name": "Pink Street",
+    "lat": 38.7069,
+    "lon": -9.1443,
+    "e": "💗",
+    "en": "Cais do Sodré's pink-painted bar street; tops TikTok lists.",
+    "hu": "Cais do Sodré rózsaszínre festett bárutcája, a TikTok-listák élén.",
+    "src": "https://www.portugalvisitor.com/lisbon/top-5-most-popular-instagram-locations",
+    "srcName": "Portugal Visitor"
+   },
+   {
+    "name": "Ponto Final (Almada)",
+    "lat": 38.6853,
+    "lon": -9.1489,
+    "e": "🌅",
+    "en": "Riverside seafood spot across the Tagus, famous for sunsets.",
+    "hu": "Folyóparti halétterem a Tejo túloldalán, naplementéiről híres.",
+    "src": "https://www.nationalgeographic.com/travel/article/this-is-where-locals-in-lisbon-are-hanging-out-right-now",
+    "srcName": "National Geographic"
+   }
+  ],
+  "vienna": [
+   {
+    "name": "Café at the Kunsthistorisches Museum",
+    "lat": 48.2038,
+    "lon": 16.3617,
+    "e": "☕",
+    "en": "Domed museum café often called one of the world's most beautiful.",
+    "hu": "Kupolás múzeumi kávézó, sokak szerint a világ egyik legszebbje.",
+    "src": "https://viennawurstelstand.com/?p=120312",
+    "srcName": "Vienna Würstelstand"
+   }
+  ],
+  "istanbul": [
+   {
+    "name": "Balat",
+    "lat": 41.0296,
+    "lon": 28.948,
+    "e": "🎨",
+    "en": "Steep lanes of colourful houses — Istanbul's photo favourite.",
+    "hu": "Meredek utcák színes házakkal, Isztambul fotós kedvence.",
+    "src": "https://drifterplanet.com/istanbul-instagram-spots/",
+    "srcName": "Drifter Planet"
+   },
+   {
+    "name": "Galata Tower",
+    "lat": 41.0256,
+    "lon": 28.9741,
+    "e": "🗼",
+    "en": "Medieval tower with sweeping city views above Beyoğlu.",
+    "hu": "Középkori torony óriási kilátással Beyoğlu fölött.",
+    "src": "https://airial.travel/attractions/türkiye/beyoğlu-istanbul-sOncXGDk",
+    "srcName": "Airial"
+   },
+   {
+    "name": "Ortaköy",
+    "lat": 41.0473,
+    "lon": 29.027,
+    "e": "🌉",
+    "en": "Mosque by the Bosphorus bridge; sunsets and street food.",
+    "hu": "Mecset a Boszporusz-híd tövében; naplemente és street food.",
+    "src": "https://airial.travel/attractions/t%C3%BCrkiye/ortak%C3%B6y-istanbul-dREwnCyu",
+    "srcName": "Airial"
+   }
+  ],
+  "madrid": [
+   {
+    "name": "Gran Vía",
+    "lat": 40.42,
+    "lon": -3.705,
+    "e": "🌆",
+    "en": "Madrid's grand avenue, star of a widely shared love-letter clip.",
+    "hu": "Madrid fő sugárútja, egy sokat megosztott „szerelmeslevél”-videó sztárja.",
+    "src": "https://www.archyde.com/gabriele-serras-tiktok-why-everyone-falls-in-love-with-madrid/",
+    "srcName": "Archyde"
+   },
+   {
+    "name": "Plaza de Cibeles",
+    "lat": 40.4193,
+    "lon": -3.6931,
+    "e": "⛲",
+    "en": "First stop of a viral first-timer route through the centre.",
+    "hu": "Egy virális „először Madridban” útvonal első állomása.",
+    "src": "https://www.moncloa.com/2024/05/24/madrid-cibeles-gran-via-virales-2623818/",
+    "srcName": "Moncloa.com"
+   }
+  ],
+  "dublin": [
+   {
+    "name": "Cherry Tomato Bridge",
+    "lat": 53.3605,
+    "lon": -6.2575,
+    "e": "🍅",
+    "en": "Drumcondra canal bridge that went viral for frozen-on tomatoes.",
+    "hu": "Drumcondrai csatornahíd, ami a ráfagyott paradicsomok miatt lett virális.",
+    "src": "https://rte.ie/lifestyle/living/2025/0113/1490477-how-cherry-tomato-bridge-became-dublins-hottest-attraction",
+    "srcName": "RTÉ"
+   }
+  ],
+  "florence": [
+   {
+    "name": "All'Antico Vinaio",
+    "lat": 43.7681,
+    "lon": 11.2577,
+    "e": "🥪",
+    "en": "The original schiacciata shop on Via dei Neri; TikTok made the queue legendary.",
+    "hu": "Az eredeti schiacciata-bolt a Via dei Nerin; a sort a TikTok tette legendássá.",
+    "src": "https://curiousappetite.substack.com/p/alternatives-to-viral-affogato-panini-florence",
+    "srcName": "Curious Appetite"
+   },
+   {
+    "name": "Vivoli",
+    "lat": 43.7697,
+    "lon": 11.2602,
+    "e": "🍨",
+    "en": "Historic gelateria whose affogato had a big viral moment.",
+    "hu": "Történelmi fagyizó, aminek az affogatója nagyot ment a neten.",
+    "src": "https://curiousappetite.substack.com/p/alternatives-to-viral-affogato-panini-florence",
+    "srcName": "Curious Appetite"
+   }
+  ],
+  "edinburgh": [
+   {
+    "name": "Heart of Midlothian",
+    "lat": 55.9496,
+    "lon": -3.1913,
+    "e": "💗",
+    "en": "Royal Mile pavement mosaic where people film the spit-for-luck ritual.",
+    "hu": "Kockakő-szív a Royal Mile-on; a „köpj a szerencséért” szokást sokan filmezik.",
+    "src": "https://airial.travel/attractions/united-kingdom/heart-of-midlothian-mosaic-edinburgh-3dfESdQz",
+    "srcName": "Airial"
+   },
+   {
+    "name": "Advocates Close",
+    "lat": 55.9502,
+    "lon": -3.192,
+    "e": "📸",
+    "en": "Steep old-town alley with a framed view, a quieter photo favourite.",
+    "hu": "Meredek óvárosi sikátor keretes kilátással – csendesebb fotós kedvenc.",
+    "src": "https://airial.travel/attractions/united-kingdom/advocates-close-viewpoint-edinburgh-Ifx3uXmx",
+    "srcName": "Airial"
+   }
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+# Munkanapló – önálló munka, 2026-12-18 délután
+
+(Az összefoglalóhoz: mit csináltam, miközben a felhasználó úton volt.)
+
+## Kész
+1. **Mobil**: lehúzható alsó panel (kicsi / teljes), térkép a panel feletti részre igazít, találatra koppintva a panel lecsúszik.
+2. **Pontosság**:
+   - Hangulat mód: a csendes külvárosi „1 kávézó az erdőben” cellák lejjebb kerülnek (Barcelona Kávé+Zöld → Sant Pere/Ciutadella).
+   - Ugyanaz a környéknév nem jelenik meg kétszer.
+   - Velence: sestiere-nevek (fallback szigetekre/helységekre, minden jövőbeli városnál automatikus).
+   - „Budapesten” (nem „Budapestben”).
+3. **Megosztás**: a címsor (#…) mindig a teljes nézetet tartalmazza; 🔗 gomb másol / telefonon megosztó menü; „Link kimásolva! 🎉”.
+4. **Városválasztó**: a még töltődő városok szürkén, „hamarosan” jelöléssel; percenként frissül, újratöltés nélkül.
+5. **Pontossági teszt 3 új városon** (eval_more.py, sosem hangoltam rájuk): Párizs hit@3 0,81, Róma 0,69, Barcelona 0,94.
+   Többvárosos hangolás (tune_multi.py) nem javított a félretett városokon → súlyok maradtak.
+6. **Felkapott** 8 új városhoz forrásokkal: Párizs, Róma, Barcelona, Amszterdam, Prága, Lisszabon, Bécs, Isztambul
+   (összesen 11 város, 41 hely). A 🔥 gomb csak ott látszik, ahol van lista. A heti frissítés ezeket is frissíti.
+
+7. **Első látogatás**: 3 lépéses bevezető kártya (megosztott linkről érkezőknek nem jelenik meg).
+
+## Folyamatban / következő
+8. **Találatkártyák**: emojisor helyett rövid szöveges címkék („🍸 bárok · ⚡ nyüzsgés”) a Helyem és Hangulat módban is.
+9. **Apróságok**: címkék a térképes buborékokban is; „Ilyen várost még nem ismerünk 🤷” üres keresésnél; nyilakkal + Enterrel is választható város.
+
+## Állapot ~15:25
+- 5 órás limit: 54% (16:50-kor nullázódik). Háttérletöltés: 22/90 város kész, Athén és Valletta a 2. körben újra.
+- Minden változás böngészőben ellenőrizve, konzolhiba nélkül.
+10. **Kiinduló helyek minden városhoz – javítva**: a történelmi szívet a látnivalók sűrűsége alapján keresi a központ körül,
+    a többinél a város méretéhez igazítva bünteti a távoli/csendes helyeket → ismert nevek (Soho, Jordaan, Chueca, Lavapiés, Karaköy…).
+
+## Következő ötletek (ha még van keret)
+- Böngészőben megnézni egy nem-budapesti otthoni város új kiinduló helyeit (pl. #h=london&t=paris&m=spot).
+- Angol (EN) nézet gyors átnézése az új szövegekkel.
+- Limit ~90%-nál: összefoglaló a felhasználónak e napló alapján (magyarul), wrap_up.
+- Megjegyzés: a háttérletöltés (build_all.py, log: data/build_all.log) magától fut tovább, caffeinate tartja ébren a gépet.
+11. **🧭 Útvonal**: a kiválasztott találatkártyán link, ami a Google Térképen nyitja meg a helyet (csak koordinátát küld).
+12. EN nézet átnézve; nyelv visszaállítva magyarra.
+
+## Következő (folyt.)
+- Felkapott 2. kör: Madrid, Koppenhága, Dublin, München, Milánó, Firenze, Velence, Krakkó (WebSearch standard, csak biztos helyű helyek, forrással; web/data/trending.json).
+13. **Felkapott 2. kör**: Madrid, Dublin, Firenze hozzáadva (most 14 város, 46 hely). Koppenhága/Milánó/München: nem találtam biztos helyű, forrásolt helyet → kimaradt.
+14. **🎲 Lepj meg!**: az úti cél választó tetején egy gomb, ami véletlen kész várost dob (nem az otthonit / a mostanit).
+15. **Megosztási előnézet + ikon**: web/og.png (1200×630, a forrása pipeline/og/og.html), Open Graph / Twitter meta tagek, böngészőfül-ikon (web/icon.svg).
+    Megjegyzés: élesítéskor az og:image-nek teljes URL kell (pl. https://…/og.png) – a közösségi oldalak a relatívat nem mindig fogadják el.
+16. **Akadálymentesség**: térképi tűknek és felkapott-tűknek neve van („1. Shoreditch”), a találatkártyák Tabbal elérhetők és Enterrel/Szóközzel választhatók,
+    a csere gomb neve „Városok cseréje”, jól látható fókuszkeret, a díszítő jelölők kikerültek a billentyűs sorrendből.
+17. **Hibatűrés**: városadat-letöltés 3 próbálkozással; ha mégsem megy, kedves üzenet („Hoppá, ez most nem töltött be 🙈…”) és visszaáll az előző város;
+    színes töltőcsík a lap tetején, amíg egy város töltődik.
+18. **Oda-vissza próba** (pipeline/roundtrip.py): kézi címkék nélkül méri, hogy Budapest → X → Budapest visszatalál-e (1,5 km-en belül, top 3).
+    25 városon átlag 0,73. Legjobb: Berlin, Milánó 1,00; London, Párizs, Róma, Edinburgh 0,94.
+    Gyenge: Dubrovnik, Velence 0,12 (kicsi, kevés különböző környék – várható), Zágráb 0,25, Lisszabon 0,38, Firenze 0,44.
+    Valószínű ok: kicsi kivágás (Lisszabon 602 cella vs Madrid 2245; a lisszaboni középpont a folyóparton van, a doboz fele víz).
+    Javaslat: ezeknél nagyobb/eltolt doboz és újratöltés, miután a háttérletöltés végzett.
+19. **Doboz-javítás ütemezve**: cities.py BOX_FIX (Lisszabon szárazföld felé tolva + nagyobb, Zágráb, Firenze nagyobb).
+    A pipeline/rebuild_boxes.py a háttérben vár, amíg a nagy letöltés végez, aztán újratölti ezt a hármat (log: data/rebuild_boxes.log).
+    Ha nem sikerül, visszarakja a régi adatot. Utána: `python pipeline/roundtrip.py` megmutatja, javult-e.
+    Amikor ez is kész, az oda-vissza próba magától lefut az összes városra → data/roundtrip_after.txt
+20. **„?” gomb – Hogyan működik?**: a nyelvváltó mellett; újranyitja a bevezetőt, plusz egy mondat a módszerről és az OpenStreetMap-adatokról. Escape-pel is bezárható.
+21. **♡ Mentés erre az útra**: a kiválasztott kártyán „♡ Mentés” gomb; a mentett helyek 💛 jelölőként a térképen maradnak az adott városban
+    (újratöltés és más kiinduló hely után is), a jelölő buborékjában útvonal-link és törlés. Csak a böngészőben tárolódik (localStorage).
+    + a mentett helyek a megosztott linkben is utaznak (sv=…), a megnyitónál hozzáadódnak a saját listájához.
+22. **Kezdőképernyőre tehető**: web app manifest + ikonok (192/512, Apple 180) → telefonon „Hozzáadás a kezdőképernyőhöz” után saját ikonnal, böngészősáv nélkül nyílik.
+    (Offline gyorsítótárat szándékosan nem tettem bele, hogy ne ragadjon be régi adat.)
+23. **Pótkör a letöltésre**: az Overpass szerverek sokszor 504-et adnak (Split, Sevilla, Athén, Valletta…). A lánc végén még egy teljes,
+    folytatható kör fut a kimaradt városokra, aztán záró oda-vissza próba → data/roundtrip_final.txt. Sorrend: nagy letöltés → doboz-javítás → próba → pótkör → záró próba.
+24. **Magyar ragozás javítva mind a 90 városra**: valódi magánhangzó-illeszkedés (Madridban, Párizsban, Dublinban, Tallinnban — eddig „-ben” volt),
+    melléknév -e végű neveknél nyújtás nélkül (velencei, firenzei), többszavas nevek kötőjellel (San Marinó-i, Las Palmas-i),
+    néma végű nevek kötőjellel (marseille-i, Bordeaux-ban, Edinburgh-ban), Athénban, és Nice → Nizza.
+    + névelő: „Az edinburgh-i / Az oslói / Az amszterdami…” (eddig „A”).
+25. **Mobil**: kártya kiválasztásakor a lista odagörget, hogy az Útvonal/Mentés sor ne vágódjon le.
+26. **Pontosság javítva – nyüzsgés súlya 1,5 → 4,5** (similarity.py, meta.json frissítve):
+    5 kézzel címkézett városon MRR 0,683 → 0,706, hit@3 0,835 → 0,872 (Róma hit@3 0,69 → 0,88), egyik sem romlott;
+    oda-vissza próba 10 városon 0,51 → 0,57 (Madrid 1,00, Firenze 0,62, Lisszabon 0,50). 6-os súlyt is mértem: hit@3 visszaesett → 4,5 maradt.
+    Példa: Gozsdu → Dubrovnik: eddig egy csendes lakónegyed (Dubrava) volt az 1., most az óváros (Grad) is a top 2-ben.
+    + _ctx (tágabb környék) szorzót is mértem 0,6 / 1,0 / 1,5 értékkel: az 1,0 a legjobb a címkézett városokon → marad.
+27. **Kis városok**: a találatok közti minimális távolság a város méretéhez igazodik (Dubrovnik ~0,65 km, nagyvárosok 1,2 km) → Dubrovnikban mind az 5 találat élénk környék lett, London változatlan.
+28. **Felkapott**: Edinburgh hozzáadva (Heart of Midlothian, Advocates Close) → 15 város, 48 hely. Stockholmra nem találtam forrásolt, friss listát → kimaradt.
+    + a 🔥 Felkapott gomb is kapott nevet a képernyőolvasóknak.
+
+## Állapot a zárásnál (15:37)
+- 5 órás limit ~77%. Kész városok: 28/90 (+ Budapest, London, Berlin). Elbukott, újrapróbálásra vár: Athén, Valletta, Split, Sevilla.
+- Háttérben futó lánc: nagy letöltés → doboz-javítás (Lisszabon, Zágráb, Firenze) → oda-vissza próba → pótkör → záró próba (data/roundtrip_final.txt).
+
+## Dec 18 este – kis városok javítása
+
+29. **Pontosabb jellemzők kis városokra** (`pipeline/compute.py`). Két keverés került be:
+    - **Nyüzsgés:** a városon belüli rangsor fele-fele arányban keveredik egy abszolút sűrűségskálával (`ABS_MIX=0.5`). Velencében így minden sikátor élénknek számít, ahogy a valóságban is.
+    - **Kategóriák** (bár, kávézó…): a városon belüli rangsor helyett 70%-ban egy rögzített skála dönt (`CAT_MIX=0.7`). Egy 150 cellás városban a rangsor a zajt is 0–1-re húzta szét.
+    - Mellette: az azonos értékek átlagos rangot kapnak, és ha egy kategória teljesen hiányzik a városból, az már nem okoz hibát.
+    - Mérés mind a 90 városon, 12 változatból választva:
+
+      | | előtte | utána |
+      |---|---|---|
+      | kézzel ellenőrzött hit@3 | 0,872 | 0,910 |
+      | MRR | 0,706 | 0,753 |
+      | visszatalálási átlag | 0,70 | 0,73 |
+      | 0,5 alatti városok | 16 | 7 |
+
+    - Városonként: Zágráb 0,25 → 0,75, Velence 0,12 → 0,69, Palma 0,31 → 0,75, Split 0,19 → 0,50, Lisszabon 0,88.
+    - A „ritka kategória = hiányzik” ötletet is kipróbáltam (3-as és 8-as küszöb), de rontott, ezért kikapcsoltam.
+30. **A kis városok plafonja.** Kiszámoltam, mennyi a legjobb elérhető visszatalálás. Andorrában 0,31, San Marinóban 0,25: egyszerűen nincs bennük 16 különböző jellegű környék. Ezért **🏘️ „Kis város” jelzés** került a találatok alá, ha a városnak 200-nál kevesebb cellája van.
+31. **Görög és cirill nevek latin betűvel.** Athénban 188 névből 139 görög betűs volt, és Ohrid, Kijev, Szófia, Szaloniki is érintett. Most így jelennek meg: „Krst Džamija”, „Agios Dimitrios”, „Novyy Lviv”. A szerb és macedón nevek a saját latin ábécéjüket kapják.
+32. **Zágráb:** az új határral az adatszerver kétszer is 504-es hibát adott, ezért a régi határ maradt. Az új számítással így is 0,75.
+
+Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `data/roundtrip_v2.txt`.

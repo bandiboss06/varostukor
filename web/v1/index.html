@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Várostükör – prototípus</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root {
+    --bg: #f7f6f3; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e1dc;
+    --home: #e8590c; --target: #0b7285; --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  body { display: grid; grid-template-rows: auto auto 1fr; height: 100vh; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 14px 20px 6px; }
+  header h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+  header .sub { color: var(--muted); }
+  .tabs { margin-left: auto; display: flex; background: #ebe9e4; border-radius: 9px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; padding: 6px 14px; border-radius: 7px; font: inherit; cursor: pointer; color: var(--muted); }
+  .tabs button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .bar { padding: 6px 20px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 46px; }
+  .bar .label { color: var(--muted); margin-right: 4px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; }
+  .chip:hover { border-color: #c9c6bf; }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { display: grid; grid-template-columns: 1fr 1fr 340px; gap: 12px; padding: 0 20px 20px; min-height: 0; }
+  .pane { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #ddd; min-height: 0; }
+  .pane .map { position: absolute; inset: 0; }
+  .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(.88); }
+  .pane .title { position: absolute; z-index: 500; top: 10px; left: 10px; background: var(--card); padding: 5px 11px; border-radius: 8px; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .pane .title i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  aside { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow: auto; }
+  aside h2 { font-size: 15px; margin: 0 0 4px; }
+  aside .hint { color: var(--muted); margin: 0 0 12px; }
+  .traits { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 14px; }
+  .trait { background: #fdf0e7; color: #a8400a; border-radius: 6px; padding: 2px 8px; font-size: 12.5px; }
+  ol.res { list-style: none; padding: 0; margin: 0; }
+  ol.res li { border-top: 1px solid var(--line); padding: 10px 0; cursor: pointer; }
+  ol.res li:hover .nm { text-decoration: underline; }
+  ol.res .nm { font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--target); color: #fff; font-size: 12px; font-weight: 700; flex: none; }
+  .pct { margin-left: auto; color: var(--target); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .why { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .why b { color: var(--ink); font-weight: 500; }
+  .marker-num { background: var(--target); color: #fff; border: 2px solid #fff; border-radius: 50%; display: grid !important; place-items: center; font: 700 12px/1 sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  .marker-num.home { background: var(--home); }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .legend .grad { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgba(11,114,133,.05), rgba(11,114,133,.85)); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Várostükör</h1>
+  <span class="sub">Budapest → London · prototípus OpenStreetMap-adatokból</span>
+  <div class="tabs">
+    <button id="tab-translate" class="on">Fordító</button>
+    <button id="tab-vibe">Vibe mód</button>
+  </div>
+</header>
+<div class="bar" id="bar"></div>
+<main>
+  <div class="pane"><div class="map" id="map-home"></div><div class="title"><i style="background:var(--home)"></i>Budapest</div></div>
+  <div class="pane"><div class="map" id="map-target"></div><div class="title"><i style="background:var(--target)"></i>London</div></div>
+  <aside id="panel"></aside>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+const D = window.CITY_DATA;
+const HOME = "budapest", TARGET = "london";
+const H = D.cities[HOME], T = D.cities[TARGET];
+const COLS = [...H.features, "intensity"];
+const W = COLS.map(c => D.weights[c] ?? 1);
+
+const LABEL = {
+  cafe: "kávézók", bar: "bárok, kocsmák", club: "klubok", restaurant: "éttermek",
+  streetfood: "street food, piac", culture: "kultúra", history: "történelmi emlékek",
+  tourism: "látványosságok", alternative: "alternatív helyek", fashion: "divat, butikok",
+  daily: "hétköznapi boltok", family: "játszóterek", green: "zöldterület",
+  water: "vízpart", intensity: "nyüzsgés",
+};
+// Short singular forms for "több X / kevesebb X"
+const DIFF = {
+  cafe: "kávézó", bar: "bár, kocsma", club: "klub", restaurant: "étterem",
+  streetfood: "street food", culture: "kulturális hely", history: "műemlék",
+  tourism: "turista", alternative: "alternatív hely", fashion: "butik",
+  green: "zöld", water: "víz", intensity: "nyüzsgés",
+};
+const VIBES = [
+  { k: "cafe",  label: "☕ Kávézás",       f: c => c.f.cafe },
+  { k: "party", label: "🍸 Bulizás",       f: c => (c.f.bar + c.f.club + c.intensity) / 3 },
+  { k: "hist",  label: "🏛 Történelem",    f: c => (c.f.history * 2 + c.f.culture + c.f.tourism) / 4 },
+  { k: "green", label: "🌳 Zöld",          f: c => Math.min(1, c.f.green * 1.4) },
+  { k: "food",  label: "🌮 Street food",   f: c => (c.f.streetfood * 2 + c.f.restaurant) / 3 },
+  { k: "alt",   label: "🎨 Alternatív",    f: c => (c.f.alternative * 2 + c.f.culture) / 3 },
+  { k: "shop",  label: "🛍 Elegáns shopping", f: c => c.f.fashion },
+  { k: "water", label: "🌊 Vízpart",       f: c => c.f.water },
+];
+
+const vec = c => COLS.map(k => k === "intensity" ? c.intensity : c.f[k]);
+H.cells.forEach(c => c.v = vec(c));
+T.cells.forEach(c => c.v = vec(c));
+const homeById = Object.fromEntries(H.cells.map(c => [c.id, c]));
+
+// Distance -> rough "match" score shown to the user (0 distance = 100%).
+const match = d => Math.round(100 * Math.exp(-0.55 * d));
+function dist(a, b) { let s = 0; for (let i = 0; i < a.length; i++) s += W[i] * (a[i] - b[i]) ** 2; return Math.sqrt(s); }
+
+function place(c, city) {
+  const lm = D.landmarks[city] || [];
+  let best = null, bd = 1e9;
+  for (const l of lm) { const d = Math.hypot(l.lat - c.lat, (l.lon - c.lon) * 0.62); if (d < bd) { bd = d; best = l; } }
+  if (!best) return "";
+  return bd * 111 < 0.8 ? best.name : `${best.name} környéke`;
+}
+
+function traits(c, n = 4) {
+  return COLS.map((k, i) => [k, c.v[i]]).filter(([k, v]) => v >= 0.7 && k !== "daily" && k !== "family")
+    .sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => LABEL[k]);
+}
+
+function explain(h, t) {
+  const shared = COLS.map((k, i) => [k, Math.min(h.v[i], t.v[i])])
+    .filter(([k, v]) => v >= 0.7 && k !== "daily" && k !== "family").sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => LABEL[k]);
+  const diff = COLS.map((k, i) => [k, t.v[i] - h.v[i]]).filter(([k, d]) => Math.abs(d) >= 0.3 && k !== "daily" && k !== "family")
+    .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2)
+    .map(([k, d]) => `${d > 0 ? "több" : "kevesebb"} ${DIFF[k]}`);
+  let s = shared.length ? `Közös: <b>${shared.join(", ")}</b>.` : "Hasonló összetétel.";
+  if (diff.length) s += ` Eltérés: ${diff.join(", ")}.`;
+  return s;
+}
+
+// ---- maps ----
+function mkMap(id, center) {
+  const m = L.map(id, { zoomControl: true, attributionControl: true }).setView(center, 12);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 19,
+  }).addTo(m);
+  return m;
+}
+const mH = mkMap("map-home", H.center), mT = mkMap("map-target", T.center);
+mH.setZoom(13); mT.setZoom(12);
+
+const baseStyle = { weight: 0.5, color: "#fff", fillOpacity: 0.0 };
+const polysH = {}, polysT = {};
+H.cells.forEach(c => {
+  polysH[c.id] = L.polygon(c.b, baseStyle).addTo(mH)
+    .on("click", () => mode === "translate" && selectHome(c.id))
+    .bindTooltip(() => tip(c), { sticky: true });
+});
+T.cells.forEach(c => {
+  polysT[c.id] = L.polygon(c.b, baseStyle).addTo(mT).bindTooltip(() => tip(c, TARGET), { sticky: true });
+});
+function tip(c, city) {
+  const t = traits(c, 3);
+  return `${city ? `<b>${place(c, city)}</b><br>` : ""}${t.length ? t.join(" · ") : "<i>csendes környék</i>"}`;
+}
+
+let markers = [];
+function clearMarkers() { markers.forEach(m => m.remove()); markers = []; }
+function numMarker(map, c, n, cls = "") {
+  const mk = L.marker([c.lat, c.lon], { icon: L.divIcon({ className: `marker-num ${cls}`, html: n, iconSize: [24, 24] }) }).addTo(map);
+  markers.push(mk); return mk;
+}
+const teal = s => `rgba(11,114,133,${(0.04 + 0.8 * s).toFixed(3)})`;
+const orange = s => `rgba(232,89,12,${(0.04 + 0.75 * s).toFixed(3)})`;
+
+// ---- state ----
+let mode = "translate", selected = null, vibes = new Set(["cafe", "green"]);
+
+function selectHome(id) {
+  selected = id;
+  const h = homeById[id];
+  H.cells.forEach(c => polysH[c.id].setStyle({ fillColor: "#e8590c", fillOpacity: c.id === id ? 0.55 : 0, weight: c.id === id ? 2 : 0.5, color: c.id === id ? "#e8590c" : "#fff" }));
+  const ds = T.cells.map(c => dist(h.v, c.v));
+  const lo = Math.min(...ds), hi = Math.max(...ds);
+  T.cells.forEach((c, i) => {
+    const s = 1 - (ds[i] - lo) / (hi - lo);
+    c._s = s;
+    polysT[c.id].setStyle({ fillColor: "#0b7285", fillOpacity: 0.04 + 0.8 * s ** 3, weight: 0.5, color: "#fff" });
+  });
+  const top = pickTop(T.cells.map((c, i) => [c, ds[i]]).sort((a, b) => a[1] - b[1]), 5);
+  clearMarkers();
+  top.forEach(([c], i) => numMarker(mT, c, i + 1));
+  renderTranslate(h, top, lo, hi);
+  // update bar chip highlight
+  document.querySelectorAll("#bar .chip").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+}
+
+// Spread the top results out: skip cells right next to an already-picked one.
+function pickTop(sorted, n) {
+  const out = [];
+  for (const item of sorted) {
+    const [c] = item;
+    if (out.some(([o]) => Math.hypot(o.lat - c.lat, (o.lon - c.lon) * 0.62) * 111 < 1.2)) continue;
+    out.push(item);
+    if (out.length === n) break;
+  }
+  return out;
+}
+
+function renderTranslate(h, top, lo, hi) {
+  const anchor = D.anchors[HOME].find(a => a.id === h.id);
+  const p = document.getElementById("panel");
+  p.innerHTML = `
+    <h2>${anchor ? anchor.name : "Kiválasztott budapesti hely"}</h2>
+    <p class="hint">Kattints bármelyik budapesti hatszögre, vagy válassz fent egy helyet.</p>
+    <div class="traits">${traits(h).map(t => `<span class="trait">${t}</span>`).join("") || '<span class="trait">csendes környék</span>'}</div>
+    <div class="legend">kevésbé hasonló <span class="grad"></span> nagyon hasonló</div>
+    <h2>Londoni megfelelői</h2>
+    <ol class="res">${top.map(([c, d], i) => `
+      <li data-i="${i}">
+        <div class="nm"><span class="num">${i + 1}</span>${place(c, TARGET)}<span class="pct">${match(d)}%</span></div>
+        <div class="why">${explain(h, c)}</div>
+      </li>`).join("")}</ol>
+    ${foot()}`;
+  p.querySelectorAll("ol.res li").forEach(li => li.onclick = () => {
+    const c = top[+li.dataset.i][0]; mT.flyTo([c.lat, c.lon], 14, { duration: .6 });
+  });
+}
+
+function renderVibe() {
+  const fs = VIBES.filter(v => vibes.has(v.k));
+  const score = c => fs.length ? fs.reduce((s, v) => s + v.f(c), 0) / fs.length : 0;
+  clearMarkers();
+  const paint = (cells, polys, color) => {
+    const sc = cells.map(score); const lo = Math.min(...sc), hi = Math.max(...sc) || 1;
+    cells.forEach((c, i) => { const s = (sc[i] - lo) / (hi - lo || 1); polys[c.id].setStyle({ fillColor: color, fillOpacity: fs.length ? 0.04 + 0.8 * s ** 3 : 0, weight: 0.5, color: "#fff" }); });
+    return cells.map((c, i) => [c, -sc[i]]).sort((a, b) => a[1] - b[1]);
+  };
+  const topH = pickTop(paint(H.cells, polysH, "#e8590c"), 3);
+  const topT = pickTop(paint(T.cells, polysT, "#0b7285"), 5);
+  if (fs.length) {
+    topH.forEach(([c], i) => numMarker(mH, c, i + 1, "home"));
+    topT.forEach(([c], i) => numMarker(mT, c, i + 1));
+  }
+  const p = document.getElementById("panel");
+  p.innerHTML = `
+    <h2>Milyen vibe-ban vagy?</h2>
+    <p class="hint">Válassz egy vagy több hangulatot fent. A sötétebb hatszögekben illik rá a legjobban.</p>
+    ${fs.length ? `
+    <h2>Londonban ide menj</h2>
+    <ol class="res">${topT.map(([c], i) => `
+      <li data-i="${i}"><div class="nm"><span class="num">${i + 1}</span>${place(c, TARGET)}</div>
+      <div class="why">${traits(c, 3).join(" · ")}</div></li>`).join("")}</ol>
+    <p class="hint" style="margin-top:12px">Budapesten ugyanez a vibe a narancs számokkal jelölt helyeken van, hogy legyen viszonyítási pontod.</p>` : ""}
+    ${foot()}`;
+  p.querySelectorAll("ol.res li").forEach(li => li.onclick = () => {
+    const c = topT[+li.dataset.i][0]; mT.flyTo([c.lat, c.lon], 14, { duration: .6 });
+  });
+}
+
+function foot() {
+  return `<div class="foot">Prototípus. A hasonlóság ~0,7 km²-es hatszögekben számolt: milyen arányban vannak kávézók, bárok, műemlékek, parkok stb. a városon belül. Az adatok az OpenStreetMapből származnak, értékelések nélkül.</div>`;
+}
+
+function renderBar() {
+  const bar = document.getElementById("bar");
+  if (mode === "translate") {
+    bar.innerHTML = `<span class="label">Budapesti kedvenced:</span>` +
+      D.anchors[HOME].filter(a => homeById[a.id]).map(a => `<button class="chip" data-id="${a.id}">${a.name}</button>`).join("");
+    bar.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+      selectHome(b.dataset.id); const c = homeById[b.dataset.id]; mH.flyTo([c.lat, c.lon], 14, { duration: .6 });
+    });
+  } else {
+    bar.innerHTML = `<span class="label">Hangulat:</span>` +
+      VIBES.map(v => `<button class="chip ${vibes.has(v.k) ? "on" : ""}" data-k="${v.k}">${v.label}</button>`).join("");
+    bar.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+      vibes.has(b.dataset.k) ? vibes.delete(b.dataset.k) : vibes.add(b.dataset.k);
+      b.classList.toggle("on"); renderVibe();
+    });
+  }
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById("tab-translate").classList.toggle("on", m === "translate");
+  document.getElementById("tab-vibe").classList.toggle("on", m === "vibe");
+  renderBar();
+  if (m === "translate") selectHome(selected || D.anchors[HOME][0].id);
+  else { mH.setView(H.center, 12); mT.setView(T.center, 11); renderVibe(); }
+}
+document.getElementById("tab-translate").onclick = () => setMode("translate");
+document.getElementById("tab-vibe").onclick = () => setMode("vibe");
+setMode("translate");
+</script>
+</body>
+</html>
