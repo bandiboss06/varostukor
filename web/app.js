@@ -869,7 +869,8 @@ function writeHash() {
   if (trendOn) q.set("hot", "1");
   const sv = S.saved[S.target] || [];
   if (sv.length) q.set("sv", sv.map(x => `${x.lat.toFixed(4)},${x.lon.toFixed(4)},${x.n}`).join("|"));
-  history.replaceState(null, "", "#" + q.toString().replace(/%2C/g, ","));
+  // an embedded copy (about:srcdoc) may not change its address; the page works without it
+  try { history.replaceState(null, "", "#" + q.toString().replace(/%2C/g, ",")); } catch (e) {}
 }
 function readHash() {
   const q = new URLSearchParams(location.hash.slice(1));
