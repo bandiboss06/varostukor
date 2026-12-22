@@ -44,7 +44,7 @@ def api(host, **q):
         return json.loads(p.read_text())
     for _ in range(40):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "place-photo-lookup/1.0 (static travel site build script)"})
+            req = urllib.request.Request(url, headers={"User-Agent": "CityMirrorPhotos/1.0 (https://github.com/bandiboss06/varostukor)"})
             d = json.loads(urllib.request.urlopen(req, timeout=40).read())
             if "error" in d:
                 raise RuntimeError(d["error"])
