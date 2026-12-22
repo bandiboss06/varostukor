@@ -97,11 +97,17 @@ function guidedAnswer(ranked, pct, want) {
 }
 
 // ---------- places to start ----------
-const STARTS = {};
+const STARTS = {}, PHOTOS = {};
 async function loadStarts(key) {
   // Without the list the answer still stands, so a failed download is not worth an error.
-  try { return (STARTS[key] ??= await getJSON(`data/starts/${key}.json`)); } catch (e) { return { streets: [], sights: [] }; }
+  // The same goes for the photos.
+  await Promise.all([[STARTS, "starts"], [PHOTOS, "photos"]].map(async ([store, dir]) => {
+    try { store[key] ??= await getJSON(`data/${dir}/${key}.json`); } catch (e) {}
+  }));
 }
+// [thumbnail path, Commons file name, author, licence, licence url], from pipeline/photos.py
+const photoOf = (key, name) => PHOTOS[key]?.[name] || null;
+const photoUrl = ph => CONFIG.photoBase + ph[0];
 const STREET_OF = { bar: "bar", cafe: "cafe", restaurant: "food", streetfood: "food", alternative: "alt", fashion: "shop" };
 const SIGHT_OF = { culture: "culture", history: "history", landmark: "sight", green: "green", streetfood: "market" };
 const COUNTED = {
@@ -114,19 +120,22 @@ const SIGHT = {
 };
 const upper = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-// Two or three named places within a short walk: the fullest street for what the two places share,
-// a trending place if one is near, and a sight.
+// Up to four named places within a short walk: the fullest streets for what the two places share,
+// a trending place if one is near, and sights (one we can show a photo of goes first).
+const MAX_STOPS = 4;
 function startsNear(city, c, traits) {
   const L = S.lang === "hu" ? 2 : 1, { streets, sights } = STARTS[city.key] || { streets: [], sights: [] };
   const cc = S.meta.cities[city.key].cc, out = [];
-  const near = (list, km, at, score) => list.map(x => { const p = at(x), d = kmBetween(c, p); return { x, p, d, s: score(x) * Math.exp(-d / 0.4) }; })
-    .filter(o => o.d <= km && !out.some(q => q.n === o.x[0])).sort((a, b) => b.s - a.s)[0];
-  const add = o => { if (o && !out.some(q => q.n === o.n || kmBetween(q, o) < 0.05)) out.push(o); };
+  const taken = o => out.some(q => q.n === o.n || kmBetween(q, o) < 0.05);
+  const near = (list, km, at, score) => list.map(x => { const p = at(x), d = kmBetween(c, p); return { x, p, d, s: score(x) * Math.exp(-d / 0.4) * (photoOf(city.key, x[0]) ? 1.4 : 1) }; })
+    .filter(o => o.d <= km && !taken({ n: o.x[0], ...o.p })).sort((a, b) => b.s - a.s)[0];
+  const add = o => { if (o && out.length < MAX_STOPS && !taken(o)) out.push({ ...o, photo: photoOf(city.key, o.n) }); };
   const street = kinds => {
     const o = near(streets.filter(s => kinds.includes(s[3])), 0.7, s => ({ lat: s[1], lon: s[2] }), s => s[4]);
     if (!o) return null;
     const [e, ...w] = COUNTED[o.x[3]];
-    return { n: o.x[0], label: latin(o.x[0], cc), e, why: t("onStreet")(o.x[4], w[L - 1]), ...o.p };
+    return { n: o.x[0], label: latin(o.x[0], cc), e, why: t("onStreet")(o.x[4], w[L - 1]),
+      among: o.x[6].length > 1 ? t("among")(o.x[6].map(n => latin(n, cc)).join(", ")) : "", line: o.x[5], ...o.p };
   };
   const sight = kinds => {
     const o = near(sights.filter(s => !kinds || kinds.includes(s[5])), 0.8, s => ({ lat: s[3], lon: s[4] }), s => Math.log(s[6]));
@@ -134,16 +143,31 @@ function startsNear(city, c, traits) {
     const name = (S.lang === "hu" ? o.x[2] : o.x[1])?.replace(/^az? /, "");
     return { n: o.x[0], label: upper(name || latin(o.x[0], cc)), e: SIGHT[o.x[5]][0], why: SIGHT[o.x[5]][L], ...o.p };
   };
-  const mine = traits.map(tr => STREET_OF[tr.k]).filter(Boolean), sees = traits.map(tr => SIGHT_OF[tr.k]).filter(Boolean);
+  const mine = [...new Set(traits.map(tr => STREET_OF[tr.k]).filter(Boolean))], sees = traits.map(tr => SIGHT_OF[tr.k]).filter(Boolean);
   if (mine.length) add(street([mine[0]]));
   const hot = (TREND?.cities[city.key] || []).map(p => ({ n: p.name, label: p.name, e: p.e, why: t("trending").toLowerCase(), lat: p.lat, lon: p.lon }))
     .filter(p => kmBetween(c, p) <= 0.8).sort((a, b) => kmBetween(c, a) - kmBetween(c, b))[0];
   if (hot) add(hot);
   if (sees.length) add(sight(sees));
-  if (out.length < 3 && mine[1] && mine[1] !== mine[0]) add(street([mine[1]]));
+  if (mine[1]) add(street([mine[1]]));
+  add(sight(null));
   if (out.length < 3) add(sight(null));
   if (out.length < 2) add(street(Object.keys(COUNTED)));
-  return out.slice(0, 3);
+  return walkOrder(out);
+}
+// The order with the shortest way through all stops (at most 24 to try).
+function walkOrder(stops) {
+  const orders = l => (l.length < 2 ? [l] : l.flatMap((x, i) => orders([...l.slice(0, i), ...l.slice(i + 1)]).map(o => [x, ...o])));
+  return orders(stops).map(o => [walkKm(o), o]).sort((a, b) => a[0] - b[0])[0][1];
+}
+const walkKm = stops => stops.slice(1).reduce((s, p, i) => s + kmBetween(stops[i], p), 0);
+// Straight lines, so a rough guess: streets make it about 1.3 times longer, at 4.5 km/h. Rounded to 5 minutes.
+const walkMin = stops => Math.max(5, Math.round(walkKm(stops) * 1.3 / 4.5 * 60 / 5) * 5);
+// Google Maps finds the real way on foot between the stops.
+function walkUrl(stops) {
+  const at = p => `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`, q = new URLSearchParams({ api: 1, travelmode: "walking", origin: at(stops[0]), destination: at(stops[stops.length - 1]) });
+  if (stops.length > 2) q.set("waypoints", stops.slice(1, -1).map(at).join("|"));
+  return `https://www.google.com/maps/dir/?${q}`;
 }
 
 // ---------- words ----------

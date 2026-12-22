@@ -26,7 +26,7 @@ const T = {
     whyMood: l => `Here you get ${l}.`, whyMoodOverall: "Overall, this fits your mood best in the city.",
     unlike: l => `Unlike home: ${l}.`, noDiff: "We see no big difference in the data.", weakMood: l => `Weaker here: ${l}.`,
     expectTourists: "Expect a touristy area with many hotels and sights.", expectQuiet: "A quiet area, with places further apart.",
-    startAt: "Start your walk", onStreet: (n, w) => `${n} ${w} within about 400 m`, showMore: "Show more like this", showLess: "Show fewer",
+    walk: (n, m) => n > 1 ? `A walk with ${n} stops, about ${m} min` : "Start here", openWalk: "Open the walk in Google Maps", among: l => `Among them: ${l}`, photo: "Photo", photos: "Photos", enlarge: n => `Larger photo: ${n}`, onStreet: (n, w) => `${n} ${w} within about 400 m`, showMore: "Show more like this", showLess: "Show fewer",
     about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
   },
   hu: {
@@ -53,7 +53,7 @@ const T = {
     whyMood: l => `Itt ${l}.`, whyMoodOverall: "Összességében ez illik a legjobban a hangulatodhoz a városban.",
     unlike: l => `Más, mint otthon: ${l}.`, noDiff: "Nagy különbséget nem látunk az adatokban.", weakMood: l => `Ebben gyengébb: ${l}.`,
     expectTourists: "Turistás környék, sok szállodával és látnivalóval.", expectQuiet: "Csendes környék, a helyek távolabb vannak egymástól.",
-    startAt: "Innen indulj", onStreet: (n, w) => `${n} ${w} nagyjából 400 méteren`, showMore: "Mutass még hasonlókat", showLess: "Mutass kevesebbet",
+    walk: (n, m) => n > 1 ? `Séta ${n} megállóval, kb. ${m} perc` : "Innen indulj", openWalk: "Séta megnyitása a Google Térképen", among: l => `Köztük: ${l}`, photo: "Fotó", photos: "Fotók", enlarge: n => `Nagyobb kép: ${n}`, onStreet: (n, w) => `${n} ${w} nagyjából 400 méteren`, showMore: "Mutass még hasonlókat", showLess: "Mutass kevesebbet",
     about: "Rólunk", aboutUrl: "rolunk.html", twins: "Híres ikrek", twinsUrl: "ikrek/",
   },
 };
@@ -303,7 +303,7 @@ map.on("zoomend", () => lastScores && paint(lastScores));
 
 function paint(scores) {
   lastScores = scores;
-  const fade = zoomFade();
+  const fade = zoomFade() * (guided() && S.mode !== "next" ? 0.45 : 1);  // with a walk on top, the match map is only a hint
   // scores: Map id -> 0..1. Only the top ~12% is coloured, so the map stays clean.
   const vals = [...scores.values()].sort((a, b) => b - a);
   const cut = vals[Math.floor(vals.length * 0.08)] ?? 0, top = vals[0] || 1;
@@ -314,15 +314,15 @@ function paint(scores) {
   }
 }
 
-function pins(list, { maxZoom = 14, names = [], fit = list } = {}) {
+function pins(list, { maxZoom = 14, names = [], fit = list, letters = false } = {}) {
   pinLayer.clearLayers();
   list.forEach((c, i) => {
-    L.marker([c.lat, c.lon], { icon: L.divIcon({ className: `pin${i ? "" : " first"}`, html: `<b style="--i:${i}"><span>${i + 1}</span></b>` }), riseOnHover: true,
-      title: `${i + 1}. ${names[i] || ""}`.trim() })
+    L.marker([c.lat, c.lon], { icon: L.divIcon({ className: `pin${i ? "" : " first"}`, html: `<b style="--i:${i}"><span>${letters ? "ABCDEFGH"[i] : i + 1}</span></b>` }), riseOnHover: true,
+      title: letters ? names[i] || "" : `${i + 1}. ${names[i] || ""}`.trim() })
       .on("click", () => focus(i)).addTo(pinLayer);
   });
   const b = L.latLngBounds(fit.map(c => [c.lat, c.lon]));
-  if (list.length) map.flyToBounds(b.pad(0.35), { duration: 0.7, ...fitPad(), maxZoom });
+  if (fit.length) map.flyToBounds(b.pad(0.35), { duration: 0.7, ...fitPad(), maxZoom });
 }
 const isMobile = () => innerWidth <= 720;
 const panelWidth = () => (isMobile() ? 0 : $("panel").offsetWidth + 16);
@@ -343,9 +343,10 @@ function focus(i) {
   pinLayer.getLayers().forEach((m, j) => m.getElement()?.classList.toggle("on", j === i));
   // Centre the spot in the part of the map not covered by the panel.
   if (isMobile()) setSheet(false);
-  map.flyTo(visibleCenter(c.lat, c.lon, 15), 15, { duration: 0.6 });
-  polys.get(c.id)?.openTooltip([c.lat, c.lon]);
+  if (!S.notes?.[i]?.starts.length) map.flyTo(visibleCenter(c.lat, c.lon, 15), 15, { duration: 0.6 });
   drawStarts(i);
+  if (S.notes?.[i]?.starts.length) { fitWalk(i); return; }
+  polys.get(c.id)?.openTooltip([c.lat, c.lon]);
 }
 
 // ---------- modes ----------
@@ -387,7 +388,7 @@ async function runVibe() {
   if (seq !== runSeq) return;
   const fs = VIBES.filter(v => S.vibes.has(v.k));
   if (!fs.length) {
-    paint(new Map()); pinLayer.clearLayers(); startLayer.clearLayers(); $("more").hidden = true; $("results").innerHTML = `<li class="empty">${t("pickVibe")}</li>`;
+    paint(new Map()); pinLayer.clearLayers(); drawStarts(-1); $("more").hidden = true; $("results").innerHTML = `<li class="empty">${t("pickVibe")}</li>`;
     return;
   }
   // Geometric mean: a cell has to fit *every* chosen vibe, not just one of them.
@@ -425,7 +426,7 @@ function renderResults(city, ranked, pct, home) {
     const p = pct(c), g = notes[i];
     return `<li data-i="${i}" class="${g ? (i ? "guide" : "guide lead") : ""}" tabindex="0" role="button" aria-label="${i + 1}. ${esc(placeName(city, c) || "")} – ${p}%" style="--i:${i}">
       ${g ? `<span class="kick">${g.kick}</span>` : ""}
-      <span class="num">${i + 1}</span>
+      <span class="num">${guide ? "ABCDEFGH"[i] : i + 1}</span>
       <span class="rname">${placeName(city, c) || "—"}${isSaved(c) ? " 💛" : ""}</span>
       <span class="pct">${p}%</span>
       ${g ? guideBody(g) : `<span class="tags">${tags(c) || ""}</span>`}
@@ -442,7 +443,10 @@ function renderResults(city, ranked, pct, home) {
     </li>${g && !i ? steerRow(guide, pick) : ""}`;
   }).join("");
   if (guide) wireSteer(pick, () => renderResults(city, ranked, pct, home));
-  $("results").querySelectorAll("li[data-i]").forEach(li => li.onclick = e => { if (!e.target.closest(".acts, .starts a")) focus(+li.dataset.i); });
+  $("results").querySelectorAll("li[data-i]").forEach(li => li.onclick = e => { if (!e.target.closest(".acts, .starts, .hero")) focus(+li.dataset.i); });
+  $("results").querySelectorAll(".stop").forEach(b => b.onclick = () => showStop(+b.closest("li").dataset.i, +b.dataset.s));
+  $("results").querySelectorAll(".hero").forEach(b => b.onclick = () => openPhoto(notes[+b.closest("li").dataset.i].starts[+b.dataset.s]));
+  $("results").querySelectorAll(".walk").forEach(a => a.onclick = () => track(`walk/${S.target}`));
   $("results").querySelectorAll(".acts a[data-ev]").forEach(a => a.onclick = () => track(`${a.dataset.ev}/${S.target}`));
   $("results").querySelectorAll(".mkcard").forEach(b => b.onclick = () => openCard(city, S.results[+b.dataset.i], pct(S.results[+b.dataset.i])));
   $("results").querySelectorAll(".vote button").forEach(b => b.onclick = () => {
@@ -459,28 +463,72 @@ function renderResults(city, ranked, pct, home) {
     nm.textContent = (placeName(city, c) || "—") + (on ? " 💛" : "");
     if (on) { toast(t("savedToast")); track(`save/${S.target}`); }
   });
-  // A phone has little map left above the sheet: show our pick and its surroundings, not the whole city.
-  pins(top, { names: top.map(c => placeName(city, c)), fit: guide && isMobile() ? [top[0], ...notes[0].starts] : top });
+  // The answer is a walk, so the map opens on it; the other picks are a tap away.
+  pins(top, { names: top.map(c => placeName(city, c)), letters: !!guide, fit: guide ? [] : top });
   reflect();
   S.demo = { trip: placeName(city, top[0]), pct: pct(top[0]) };
   // Desktop has room to show the best twin's actions straight away; the map stays on the overview.
   if (!isMobile()) { $("results").firstElementChild?.classList.add("on"); pinLayer.getLayers()[0]?.getElement()?.classList.add("on"); }
   drawStarts(0);
+  if (guide) { pinLayer.getLayers()[0]?.getElement()?.classList.add("on"); fitWalk(0); }
 }
 
-// Reasons, the honest difference and where to start, inside a result card.
+// Reasons, the honest difference and the walk, inside a result card.
 function guideBody(g) {
-  return `<span class="gwhy">${g.why}</span>${g.but ? `<span class="gbut">${g.but}</span>` : ""}
-    ${g.starts.length ? `<span class="starts"><b>${t("startAt")}</b>${g.starts.map(s =>
-      `<a href="${gmaps(s)}" target="_blank" rel="noopener"><i aria-hidden="true">${s.e}</i><span>${esc(s.label)}<small>${esc(s.why)}</small></span></a>`).join("")}</span>` : ""}`;
+  const st = g.starts, lead = st.find(s => s.photo), shot = st.filter(s => s.photo);
+  return `${lead ? `<button class="hero" data-s="${st.indexOf(lead)}" aria-label="${esc(t("enlarge")(lead.label))}"><img src="${esc(photoUrl(lead.photo))}" alt="" loading="lazy"><b>${st.indexOf(lead) + 1}. ${esc(lead.label)}</b></button>` : ""}
+    <span class="gwhy">${g.why}</span>${g.but ? `<span class="gbut">${g.but}</span>` : ""}
+    ${st.length ? `<span class="starts"><b>${t("walk")(st.length, walkMin(st))}</b>${st.map((s, j) =>
+      `<button class="stop" data-s="${j}"><span class="thumb"><i aria-hidden="true">${s.e}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="" loading="lazy">` : ""}<em>${j + 1}</em></span>
+        <span>${esc(s.label)}<small>${esc(s.why)}</small>${s.among ? `<small>${esc(s.among)}</small>` : ""}</span></button>`).join("")}
+      <a class="walk" href="${esc(st.length > 1 ? walkUrl(st) : gmaps(st[0]))}" target="_blank" rel="noopener">${ico("route")}${t("openWalk")}</a>
+      ${shot.length ? `<small class="credits">${t("photos")}: ${shot.map(s => creditOf(s.photo)).join("; ")}</small>` : ""}</span>` : ""}`;
 }
-// Small dots on the map for the starting places of the open card.
+const creditOf = ph => `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(ph[1])}" target="_blank" rel="noopener">${esc(ph[2] || "Wikimedia Commons")}</a> (${
+  /^https?:/.test(ph[4]) ? `<a href="${esc(ph[4])}" target="_blank" rel="noopener">${esc(ph[3])}</a>` : esc(ph[3])})`;
+function openPhoto(s) {
+  $("photo-img").src = photoUrl(s.photo);
+  $("photo-img").alt = s.label;
+  $("photo-title").textContent = s.label;
+  $("photo-credit").innerHTML = `${t("photo")}: ${creditOf(s.photo)}, Wikimedia Commons`;
+  $("photo-dlg").showModal();
+}
+$("photo-dlg").onclick = e => { if (!e.target.closest("a, p")) $("photo-dlg").close(); };
+// A photo that fails to load leaves its emoji (or nothing) behind, never a broken picture.
+document.addEventListener("error", e => { if (e.target.tagName === "IMG") (e.target.closest(".hero") || e.target).remove(); }, true);
+
+// The walk of the open card on the map: numbered stops with their names, the streets worth walking down
+// in full, and a dotted line for the order (not the exact way: that is what the Google Maps link is for).
 function drawStarts(i) {
   startLayer.clearLayers();
-  for (const s of S.notes?.[i]?.starts || []) {
-    L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "start-pin", html: s.e, iconSize: [28, 28] }), title: s.label, keyboard: false, zIndexOffset: -100 })
-      .bindTooltip(`<b>${esc(s.label)}</b>${esc(s.why)}`, { className: "tip", direction: "top", offset: [0, -14] }).addTo(startLayer);
+  const st = S.notes?.[i]?.starts || [];
+  document.body.classList.toggle("walking", st.length > 0);
+  if (!st.length) return;
+  L.polyline(st.map(s => [s.lat, s.lon]), { renderer: walkRenderer, color: TRIP_C, weight: 3, opacity: .8, dashArray: "1 9", lineCap: "round", interactive: false }).addTo(startLayer);
+  for (const s of st) {
+    const lines = (s.line || []).map(l => l.reduce((o, v, k) => (k % 2 ? o[o.length - 1].push(v) : o.push([v]), o), []));
+    for (const [weight, color] of [[11, "#fff"], [7, TRIP_C]])
+      if (lines.length) L.polyline(lines, { renderer: walkRenderer, color, weight, opacity: 1, lineCap: "round", interactive: false }).addTo(startLayer);
   }
+  const mid = st.reduce((s, p) => s + p.lon, 0) / st.length;
+  st.forEach((s, j) => {
+    // Names point away from the middle of the walk, so they rarely cover each other.
+    L.marker([s.lat, s.lon], { icon: L.divIcon({ className: `stop-pin${s.lon < mid ? " left" : ""}`, iconSize: [44, 44],
+      html: `<span class="thumb"><i>${s.e}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="">` : ""}<em>${j + 1}</em></span><b>${esc(s.label)}</b>` }),
+      title: `${j + 1}. ${s.label}`, zIndexOffset: 400, riseOnHover: true })
+      .on("click", () => showStop(i, j)).addTo(startLayer);
+  });
+}
+const walkRenderer = L.svg({ padding: 0.5 });
+const fitWalk = i => {
+  const st = S.notes[i].starts, c = S.results[i];
+  map.flyToBounds(L.latLngBounds((st.length > 1 ? st : [c, ...st]).map(p => [p.lat, p.lon])).pad(0.25), { duration: 0.7, ...fitPad(), maxZoom: 16 });
+};
+function showStop(i, j) {
+  const s = S.notes[i].starts[j];
+  if (isMobile()) setSheet(false);
+  map.flyTo(visibleCenter(s.lat, s.lon, 16), 16, { duration: 0.6 });
+  document.querySelectorAll(".stop").forEach(b => b.classList.toggle("on", +b.dataset.s === j && +b.closest("li").dataset.i === i));
 }
 // "Make it calmer / greener…": the visitor shapes the answer; tapping again returns to ours.
 // Only directions with a good enough match are offered.
@@ -638,7 +686,7 @@ function recommend(db) {
 let cityPinLayer = L.layerGroup();
 async function runNext() {
   runSeq++;
-  $("more").hidden = true; startLayer.clearLayers();
+  $("more").hidden = true; S.notes = []; drawStarts(-1);
   const db = await loadCityDB();
   renderBuckets(db);
   const recs = recommend(db);

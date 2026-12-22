@@ -4,8 +4,10 @@ Usage: python starts.py berlin [city ...]      (needs network, not data/raw)
 
 Reads the same OpenStreetMap data as the map itself, from OpenFreeMap's zoom-14 vector tiles,
 and writes web/data/starts/<city>.json:
-  streets: [name, lat, lon, kind, count]  the busiest ~400 m stretch of a street and how many
-                                          mapped places of that kind stand on it
+  streets: [name, lat, lon, kind, count, line, examples]
+           the busiest ~400 m stretch of a street, how many mapped places of that kind stand on it,
+           its course on the map ([[lat, lon, lat, lon...], ...]) and up to three of the places by name
+           (the ones nearest the middle: examples, not a selection)
   sights:  [name, name_en, name_hu, lat, lon, kind, fame]  fame = number of languages the name is
                                           translated to in OpenStreetMap, a rough guide to how known it is
 The area looked at is the city's box in web/data/<city>.json. Nothing here says a place is good:
@@ -84,13 +86,13 @@ def seg_dist(p, a, b):
 
 
 def read_tile(url, x, y):
-    """Places on streets [(street, kind, lat, lon)] and sights of one tile."""
+    """Places on streets [(street, kind, lat, lon, place name)], sights and named street lines of one tile."""
     p = CACHE / f"{x}_{y}.pbf"
     if not p.exists():
         p.write_bytes(get(url.format(z=Z, x=x, y=y)))
     d = mapbox_vector_tile.decode(p.read_bytes(), default_options={"y_coord_down": True})
     if "poi" not in d:
-        return [], []
+        return [], [], []
     ext = d["poi"]["extent"]
     metres = 40075016.7 * math.cos(math.radians(to_latlon(x, y, 0, 0, ext)[0])) / 2 ** Z / ext
     lines = []
@@ -113,23 +115,55 @@ def read_tile(url, x, y):
                 best = min(((min(seg_dist((px, py), a, b) for a, b in zip(l, l[1:])), n) for n, l in lines if len(l) > 1),
                            default=(1e9, None))
                 if best[0] * metres <= STREET_M:
-                    on_street.append((best[1], kind, lat, lon))
+                    on_street.append((best[1], kind, lat, lon, name))
         if name and sub in SIGHT_KINDS:
             fame = sum(k.startswith("name:") for k in pr)
             sights.append([name, pr.get("name:en"), pr.get("name:hu"), round(lat, 5), round(lon, 5), SIGHT_KINDS[sub], fame])
-    return on_street, sights
+    return on_street, sights, [(n, [to_latlon(x, y, px, py, ext) for px, py in l]) for n, l in lines]
 
 
 def busiest(points):
-    """Greedy: the spot with most places within reach, then the next one, while enough are left."""
+    """Greedy: the spot with most places within reach, then the next one, while enough are left.
+    points: (lat, lon, place name) -> (lat, lon, count, example names)"""
     out = []
     while len(points) >= MIN_COUNT:
-        near = max(([q for q in points if km(*p, *q) <= REACH_KM] for p in points), key=len)
+        near = max(([q for q in points if km(p[0], p[1], q[0], q[1]) <= REACH_KM] for p in points), key=len)
         if len(near) < MIN_COUNT:
             break
-        out.append((sum(p[0] for p in near) / len(near), sum(p[1] for p in near) / len(near), len(near)))
+        la, lo = sum(p[0] for p in near) / len(near), sum(p[1] for p in near) / len(near)
+        names = [p[2] for p in sorted(near, key=lambda p: km(la, lo, p[0], p[1])) if p[2]]
+        out.append((la, lo, len(near), list(dict.fromkeys(names))[:3]))
         points = [p for p in points if p not in near]
     return out
+
+
+def stretch(parts, la, lo):
+    """The pieces of a street within reach of its busiest spot, as flat [lat, lon, ...] lists."""
+    out = []
+    for part in parts:
+        run = []
+        for a, b in zip(part, part[1:]):
+            n = max(1, round(km(*a, *b) / 0.02))
+            for i in range(n + 1):
+                p = (a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n)
+                if km(la, lo, *p) <= REACH_KM + 0.03:
+                    if not run or i in (0, n) or len(run) == 1:
+                        run.append(p)
+                    else:
+                        run[-1] = p if km(*run[-2], *p) + 1e-9 >= km(*run[-2], *run[-1]) and i > 1 else run[-1]
+                elif len(run) > 1:
+                    out.append(run)
+                    run = []
+                else:
+                    run = []
+        if len(run) > 1:
+            out.append(run)
+    flat = []
+    for r in out:
+        r = [p for i, p in enumerate(r) if not i or km(*p, *r[i - 1]) > 0.004]
+        if len(r) > 1:
+            flat.append([round(v, 5) for p in r for v in p])
+    return flat
 
 
 def main(*keys):
@@ -141,18 +175,20 @@ def main(*keys):
         la, lo = [c[1] for c in cells], [c[2] for c in cells]
         (x0, y1), (x1, y0) = tile_xy(min(la), min(lo)), tile_xy(max(la), max(lo))
         tiles = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
-        by_street, sights = collections.defaultdict(list), {}
+        by_street, sights, lines = collections.defaultdict(list), {}, collections.defaultdict(list)
         with cf.ThreadPoolExecutor(8) as ex:
-            for on, si in ex.map(lambda q: read_tile(url, *q), tiles):
-                for name, kind, lat, lon in on:
-                    by_street[name, kind].append((lat, lon))
+            for on, si, li in ex.map(lambda q: read_tile(url, *q), tiles):
+                for name, kind, lat, lon, place in on:
+                    by_street[name, kind].append((lat, lon, place))
+                for name, part in li:
+                    lines[name].append(part)
                 for s in si:
                     if s[6] >= MIN_FAME:
                         old = sights.get(s[0])
                         if not old or s[6] > old[6]:
                             sights[s[0]] = s
-        streets = [[name, round(a, 5), round(b, 5), kind, n]
-                   for (name, kind), pts in by_street.items() for a, b, n in busiest(pts)]
+        streets = [[name, round(a, 5), round(b, 5), kind, n, stretch(lines[name], a, b), ex]
+                   for (name, kind), pts in by_street.items() for a, b, n, ex in busiest(pts)]
         streets.sort(key=lambda s: (-s[4], s[0]))
         out = WEB / "starts" / f"{k}.json"
         out.write_text(json.dumps({"streets": streets, "sights": sorted(sights.values(), key=lambda s: (-s[6], s[0]))},

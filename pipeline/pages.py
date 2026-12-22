@@ -155,7 +155,7 @@ def page_html(lang, title, desc, path, alt, body):
 <meta property="og:url" content="{SITE}{path}">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Figtree:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=41">
+<link rel="stylesheet" href="../style.css?v=42">
 <link rel="stylesheet" href="../pages.css?v=2">
 </head>
 <body>

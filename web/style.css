@@ -307,16 +307,42 @@ body.loading::after { content: ""; position: fixed; top: 0; left: 0; height: 4px
 .gwhy { margin-top: 4px; }
 .lead .gwhy { font-size: 16px; }
 .gbut { font-size: 14px; color: var(--muted); }
-.starts { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.lead .starts, .results li.on .starts { display: grid; }
-.starts > b { font-size: 13px; }
-.starts a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 3px 6px; margin: 0 -6px; border-radius: 10px; color: var(--ink); font-weight: 600; text-decoration: none; transition: background .15s; }
-.starts a:hover { background: var(--trip-soft); }
-.starts i { font-style: normal; font-size: 18px; }
-.starts small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.starts { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.lead .starts, .results li.on .starts { display: grid; gap: 4px; }
+.starts > b { font: 600 17px/1.2 var(--display); }
+.starts button { border: 0; background: transparent; cursor: pointer; text-align: left; }
+.stop { display: flex; align-items: center; gap: 12px; padding: 6px; margin: 0 -6px; border-radius: 12px; font-weight: 700; transition: background .15s; }
+.stop:hover, .stop.on { background: var(--trip-soft) !important; }
+.stop small { display: block; font-size: 13px; line-height: 1.35; font-weight: 500; color: var(--muted); }
+.thumb { position: relative; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 12px; background: var(--trip-soft); }
+.thumb i { font-style: normal; font-size: 24px; }
+.thumb img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; border-radius: inherit; } /* Leaflet resets image sizes in markers */
+.thumb em { position: absolute; left: -5px; top: -5px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--trip); color: #fff; border: 2px solid #fff; font: 700 13px/1 var(--display); }
+.starts .walk { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin-top: 6px; border-radius: var(--r-ctl); background: var(--trip-soft); color: var(--trip); font-weight: 700; font-size: 14.5px; text-decoration: none; transition: background .15s; }
+.starts .walk:hover { background: var(--trip-line); }
+.credits { margin-top: 4px; font-size: 11.5px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.credits a, #photo-credit a { color: inherit; }
+.hero { display: none; position: relative; grid-column: 1 / -1; height: 170px; margin-top: 6px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: var(--trip-soft); }
+.lead .hero, .results li.on .hero { display: block; }
+.hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero b { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 4px 10px; border-radius: 8px; background: rgba(42, 33, 64, .82); color: #fff; font-size: 13.5px; }
+.photo-dlg { border: 0; padding: 0 0 16px; width: min(560px, calc(100vw - 24px)); border-radius: var(--r-panel); overflow: hidden; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+.photo-dlg::backdrop { background: rgba(42, 33, 64, .6); }
+.photo-dlg img { display: block; width: 100%; max-height: 70vh; object-fit: contain; background: var(--ink); }
+.photo-dlg h2 { margin: 14px 18px 2px; font: 600 21px/1.2 var(--display); }
+.photo-dlg p { margin: 0 18px; font-size: 13px; color: var(--muted); }
+.photo-x { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255, 255, 255, .92); font-size: 22px; line-height: 1; }
 .more { min-height: 40px; border: 0; border-radius: var(--r-ctl); cursor: pointer; background: transparent; color: var(--trip); font-weight: 700; font-size: 14px; transition: background .15s; }
 .more:hover { background: var(--trip-line); }
-.start-pin { display: grid; place-items: center; border-radius: 50%; background: #fff; border: 2px solid var(--trip); font-size: 14px; box-shadow: 0 2px 6px rgba(42, 33, 64, .25); }
+/* a stop on the map: photo, number, name */
+.stop-pin { display: grid; place-items: center; }
+.stop-pin .thumb { width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--trip), 0 4px 12px rgba(42, 33, 64, .35); transition: transform .2s var(--pop); }
+.stop-pin:hover .thumb { transform: scale(1.12); }
+.stop-pin .thumb i { font-size: 20px; }
+.stop-pin .thumb em { left: -9px; top: -9px; }
+.stop-pin > b { position: absolute; left: 52px; top: 50%; transform: translateY(-50%); width: max-content; max-width: 150px; padding: 4px 9px; border-radius: 9px; background: #fff; color: var(--ink); font: 700 13px/1.2 var(--body); box-shadow: 0 2px 8px rgba(42, 33, 64, .22); }
+.stop-pin.left > b { left: auto; right: 52px; }
+.walking .pin.on { opacity: 0; pointer-events: none; }
 
 /* ---------- partner links, votes, twin card (v39) ---------- */
 /* Two choices that lead somewhere first, quiet tools after them. */

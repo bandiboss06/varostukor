@@ -5,6 +5,8 @@ const CONFIG = {
   guided: ["budapest", "london", "berlin", "paris", "rome", "barcelona"],
   // GoatCounter site code ("citymirror" for citymirror.goatcounter.com). Empty = nothing is counted.
   goatcounter: "",
+  // Photos come straight from Wikimedia Commons; authors and licences are in data/photos/ and shown with them.
+  photoBase: "https://upload.wikimedia.org/wikipedia/commons/",
   // {q} = "neighbourhood, city". When a partner agreement starts, put the tracked link in `url`
   // and set `paid: true`: the link is then marked as an ad and the About page says so.
   partners: {

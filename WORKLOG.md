@@ -139,3 +139,6 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
     - **Kezdőpontok**: két-három név szerinti hely. Az utcáknál megszámolt helyek állnak („12 bár nagyjából 400 méteren”), a látnivalók ismertségét az OSM-fordítások száma becsli. Forrás: `pipeline/starts.py`.
     - **Olcsóbb irány nincs**, mert környékenkénti áradatunk nincs.
     - A korábbi öt találat többi tagja a „Mutass még hasonlókat” gomb alatt van, a Híres ikrek linkjei ezért ott is mutathatnak rá.
+42. **Konkrétabb térkép**: az ajánlásnál a térkép a sétára nyílik. Legfeljebb négy számozott, névvel ellátott megálló látszik, a megszámolt utcaszakasz kiemelve, a sorrend pontozott vonallal. A valódi gyalogos útvonalat egy gomb nyitja meg a Google Térképen. A környékek betűt kaptak (A, B, C), a színes folt háttérbe került.
+    - Az utcáknál három hely neve is látszik: a szakasz közepéhez legközelebbiek, nem válogatás.
+43. **Fotók a megállókhoz** a Wikimedia Commonsból (`pipeline/photos.py`), csak üzleti célra is használható licenccel, a szerző és a licenc feltüntetésével. Eddig csak Berlinhez van képlista (269 hely). A tömeges letöltéshez a Wikimédia robotszabálya kapcsolati címet kér.
