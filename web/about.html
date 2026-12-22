@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About CityMirror: how it works and how we earn</title>
+<meta name="description" content="How CityMirror finds the twin of your favourite neighbourhood, how the site plans to earn money, and what it stores about you.">
+<link rel="canonical" href="https://bandiboss06.github.io/varostukor/about.html">
+<link rel="alternate" hreflang="hu" href="https://bandiboss06.github.io/varostukor/rolunk.html">
+<link rel="alternate" hreflang="en" href="https://bandiboss06.github.io/varostukor/about.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Figtree:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="pages.css?v=2">
+</head>
+<body>
+<main class="page">
+  <nav class="top"><a class="home" href="./"><img src="icon.svg" alt="">CityMirror</a><a class="other" href="rolunk.html" lang="hu">Magyarul</a></nav>
+  <h1>Find the place that feels like home</h1>
+  <p>Tap a spot you love at home, choose a city you're visiting, and CityMirror shows the neighbourhoods that feel most like it. It covers 90 European cities.</p>
+
+  <h2>How the matching works</h2>
+  <p>We split every city into small hexagons and look at what is in each one: cafés, bars, parks, museums, historic buildings, everyday shops and how busy it is. Then we find the hexagons whose mix is closest to yours.</p>
+  <p>It knows what is on the map, not what a street smells or sounds like. In small towns with few different neighbourhoods the matches are looser, and the site tells you so.</p>
+
+  <h2 id="money">How we earn</h2>
+  <p>CityMirror is free to use. Next to each result you'll find links for places to stay and things to do on other websites.</p>
+  <p data-paid="no"><b>Right now we earn nothing from these links.</b> Later we may join the partner programmes of booking sites. If you then book through a marked link, we would get a commission from the site.</p>
+  <p data-paid="yes" hidden><b>We may earn a commission from links marked “ad”</b> if you book through them.</p>
+  <p>The order of the results depends only on how similar the places are. Nobody can pay to be listed higher.</p>
+
+  <h2>Your data</h2>
+  <p>There is no account. Your saved places, votes and chosen cities stay in your own browser.</p>
+  <p data-count="no">We don't count visitors at the moment.</p>
+  <p data-count="yes" hidden>We count visits and button presses without cookies, using GoatCounter. We see which cities were compared and how the results were rated, but never the exact point you tapped.</p>
+  <p>The map, the fonts and some program files come from other providers, who receive your IP address when the page loads.</p>
+
+  <h2>Sources</h2>
+  <p>Place data comes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and its contributors, under the Open Database Licence. The base map is by <a href="https://openfreemap.org">OpenFreeMap</a>.</p>
+  <p><a class="cta" href="./">Find a twin</a></p>
+</main>
+<script src="config.js?v=1"></script>
+<script>
+  const paid = Object.values(CONFIG.partners).some(p => p.paid);
+  document.querySelectorAll("[data-paid]").forEach(e => e.hidden = (e.dataset.paid === "yes") !== paid);
+  document.querySelectorAll("[data-count]").forEach(e => e.hidden = (e.dataset.count === "yes") !== !!CONFIG.goatcounter);
+</script>
+</body>
+</html>

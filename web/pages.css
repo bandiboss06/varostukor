@@ -1,0 +1,24 @@
+/* Reading pages (about, famous twins). Loaded after style.css, whose variables it uses. */
+html, body { height: auto; }
+body { background: var(--paper); }
+.page { max-width: 720px; margin: 0 auto; padding: 24px 20px 56px; font-size: 17px; line-height: 1.6; }
+.page a { color: var(--trip); }
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; }
+.page .top a { color: var(--ink); text-decoration: none; }
+.top .home { display: flex; align-items: center; gap: 10px; font: 700 21px var(--display); }
+.top img { width: 36px; height: 36px; }
+.top .other { margin-left: auto; font-weight: 600; font-size: 14px; border-radius: 999px; padding: 8px 15px; box-shadow: inset 0 0 0 1px var(--line); }
+.top .other:hover { background: var(--trip-soft); }
+.page h1 { font: 600 clamp(30px, 6vw, 42px)/1.12 var(--display); margin: 0 0 14px; text-wrap: balance; }
+.page h2 { font: 600 24px/1.25 var(--display); margin: 38px 0 8px; }
+.page p { margin: 0 0 14px; }
+.soft { color: var(--muted); }
+.twins { list-style: none; margin: 26px 0; padding: 0; display: grid; gap: 8px; }
+.twins li { background: var(--trip-soft); border-radius: var(--r-card); }
+.page .twins a { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center; padding: 15px 18px; color: var(--ink); text-decoration: none; border-radius: inherit; transition: box-shadow .15s; }
+.page .twins a:hover { box-shadow: inset 0 0 0 2px var(--trip); }
+.twins b { font-size: 18px; font-weight: 700; }
+.twins .n { font: 600 20px var(--display); color: var(--trip); }
+.twins small { grid-column: 1 / -1; font-size: 14.5px; }
+.page .cta { display: inline-block; margin: 6px 0 4px; background: var(--trip); color: #fff; font-weight: 700; text-decoration: none; border-radius: 14px; padding: 13px 22px; transition: background .15s; }
+.page .cta:hover { background: var(--trip-deep); }
