@@ -1,4 +1,4 @@
-# Várostükör / CityMirror
+# CityMirror (repository: varostukor)
 
 Pick a home city and a trip city; the site shows which neighbourhoods of the trip city feel like
 your favourite places at home. Static site, no backend. Live: https://bandiboss06.github.io/varostukor/
@@ -6,6 +6,8 @@ your favourite places at home. Static site, no backend. Live: https://bandiboss0
 Talk to the owner in Hungarian. Code, comments, README and commits are in English; `WORKLOG.md` is in Hungarian.
 
 ## Product decisions (ask before changing)
+- The name is CityMirror in both languages (owner, Dec 22, 2026; it used to be Várostükör in Hungarian).
+- Income: commission on stays and activities first, ads only as an extra.
 - For anyone; hobby project that may grow. Desktop first, mobile is a bottom sheet.
 - Europe only: 90 cities (capitals + tourist magnets). Any of them can be home. Moscow, Minsk and Ankara are left out on purpose.
 - Three modes: 📍 Helyem (`spot`), ✨ Hangulat (`vibe`), 💘 Városmatch (`next`, city recommender). Plus 🔥 Felkapott (trending).

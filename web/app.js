@@ -24,7 +24,7 @@ const T = {
     about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
   },
   hu: {
-    brand: "Várostükör", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk 🤷", navigate: "Útvonal", surprise: "Lepj meg!", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra 💛", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket. 💛", loadErr: "Hoppá, ez most nem töltött be 🙈 Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva! 🎉",
+    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk 🤷", navigate: "Útvonal", surprise: "Lepj meg!", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra 💛", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket. 💛", loadErr: "Hoppá, ez most nem töltött be 🙈 Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva! 🎉",
     moreSoon: n => `Még ${n} város úton van…`, soon: "hamarosan",
     modeSpot: "Helyem", modeVibe: "Hangulat", modeNext: "Városmatch",
     loved: "Ezeket imádtam", notForMe: "Nem az én világom", optional: "nem kötelező", addCity: "+ Város hozzáadása",

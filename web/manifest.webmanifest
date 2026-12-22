@@ -1,6 +1,6 @@
 {
-  "name": "Várostükör · CityMirror",
-  "short_name": "Várostükör",
+  "name": "CityMirror",
+  "short_name": "CityMirror",
   "description": "Your favourite places, mirrored in any European city.",
   "start_url": "./",
   "display": "standalone",

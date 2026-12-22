@@ -1,4 +1,4 @@
-# CityMirror / Várostükör (prototype)
+# CityMirror (repository name: varostukor)
 
 **Live:** https://bandiboss06.github.io/varostukor/ (deployed from `web/` by `.github/workflows/pages.yml` on every push to main)
 

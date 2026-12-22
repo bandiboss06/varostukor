@@ -126,3 +126,7 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
     - **Elrendezés**: gépen az első találat nyitva van; a „Szállások itt” a fő gomb, a többi halkabb.
     - **Betű**: Gabarito + Figtree. **Ikonok**: a gombokon egységes vonalas ikonok, az emojik a tartalomban maradtak.
     - Az üdvözlő ablak valódi ikerpárt mutat. Új ikon, megosztási kép és ikerkártya-színek.
+
+## Dec 22 – egy név: CityMirror (még nem éles)
+
+40. **Névváltás**: Andris döntése szerint magyarul is CityMirror az oldal neve. Átírva az alkalmazásban, a Rólunk oldalon, a Híres ikrek lapjain, a megosztási képen és a telefonos ikon nevében. A repó és a jelenlegi cím a domain megvételéig marad.

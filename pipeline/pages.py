@@ -90,7 +90,7 @@ UI = {
                common="In common", cta="Try it with your own favourite place", more="More famous twins",
                index="Famous neighbourhoods and their twins", indexlead="Love one of these places? See where to find the same feeling in other European cities.",
                about="About and how we earn", abouturl="about.html", desc="{n} lookalikes: {l}. Compare them on the map."),
-    "hu": dict(dir="ikrek", brand="Várostükör", other="English", q="Hol van {n} párja más városokban?",
+    "hu": dict(dir="ikrek", brand="CityMirror", other="English", q="Hol van {n} párja más városokban?",
                lead="Itt vannak a hozzá leginkább hasonló környékek {k} másik európai városban.",
                how="A százalék azt mutatja, mennyire hasonló a helyek összetétele az OpenStreetMap adatai alapján. A környékeket kézzel választottuk ki a városonkénti öt legközelebbi találatból.",
                common="Közös bennük", cta="Próbáld ki a saját kedvenc helyeddel", more="További híres ikrek",
