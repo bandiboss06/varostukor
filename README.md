@@ -50,6 +50,12 @@ At that time (before the later changes below): Paris hit@3 0.81 / MRR 0.63, Rome
 `pipeline/tune_multi.py` (tune on London+Paris+Rome, test on Berlin+Barcelona, 3 seeds) raised training
 scores but not held-out ones (test 1.110 → 1.115 / 1.002 / 1.084), so the weights were kept as they are.
 
+## Business features (Dec 22)
+- Result cards link to places to stay and things to do nearby (`web/config.js`). They are ordinary links until a partner agreement exists.
+- 👍/👎 on results is stored in `localStorage["cm-votes"]`; with a GoatCounter code set, votes and other button presses are also counted, without cookies or coordinates.
+- 🖼️ turns a match into a 1080×1350 PNG to share (`web/card.js`).
+- `python pipeline/pages.py` builds 12 searchable "famous twins" pages per language from the site data, plus the sitemap.
+
 ## Small touches (Dec 18)
 - First visit shows a three-step intro (skipped for people arriving from a shared link); stored in `localStorage["cm-seen"]`.
 - Result cards and map tooltips show labelled tags ("🍸 bars · ⚡ buzzing") instead of bare emoji.

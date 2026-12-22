@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Várostükörről: hogyan működik, és miből él</title>
+<meta name="description" content="Hogyan találja meg a Várostükör a kedvenc környéked párját, miből tervez bevételt, és mit tárol rólad.">
+<link rel="canonical" href="https://bandiboss06.github.io/varostukor/rolunk.html">
+<link rel="alternate" hreflang="hu" href="https://bandiboss06.github.io/varostukor/rolunk.html">
+<link rel="alternate" hreflang="en" href="https://bandiboss06.github.io/varostukor/about.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="pages.css?v=1">
+</head>
+<body>
+<main class="page">
+  <nav class="top"><a class="home" href="./"><img src="icon.svg" alt="">Várostükör</a><a class="other" href="about.html" lang="en">English</a></nav>
+  <h1>Találd meg idegenben az otthonos helyeket</h1>
+  <p>Koppints egy otthoni kedvenc helyedre, válaszd ki, melyik városba utazol, és a Várostükör megmutatja, melyik környék hasonlít rá a legjobban. 90 európai várost ismer.</p>
+
+  <h2>Hogyan működik?</h2>
+  <p>Minden várost kis hatszögekre osztunk, és megnézzük, mi van bennük: kávézók, bárok, parkok, múzeumok, történelmi épületek, hétköznapi boltok, és mekkora a nyüzsgés. Aztán megkeressük azokat a hatszögeket, amelyek a legjobban hasonlítanak a tiédre.</p>
+  <p>Azt tudja, ami a térképen szerepel. Azt nem, hogy milyen egy utca illata vagy hangja. A kisebb városokban kevés a különböző környék, ezért ott lazábbak a találatok. Ezt az oldal jelzi is.</p>
+
+  <h2 id="money">Miből élünk?</h2>
+  <p>A Várostükör ingyenes. A találatok mellett más oldalakra vezető linkeket találsz szállásokhoz és programokhoz.</p>
+  <p data-paid="no"><b>Ezekből a linkekből most semmit nem keresünk.</b> Később csatlakozhatunk foglalási oldalak partnerprogramjához. Ha akkor egy megjelölt linken át foglalsz, az adott oldal jutalékot fizet nekünk.</p>
+  <p data-paid="yes" hidden><b>A „hirdetés” jelölésű linkek után jutalékot kaphatunk,</b> ha rajtuk keresztül foglalsz.</p>
+  <p>A találatok sorrendje csak azon múlik, mennyire hasonlít egymásra a két hely. Előrébb kerülni pénzért sem lehet.</p>
+
+  <h2>Az adataid</h2>
+  <p>Nincs regisztráció. A mentett helyeid, a szavazataid és a kiválasztott városaid a saját böngésződben maradnak.</p>
+  <p data-count="no">Jelenleg nem mérjük a látogatottságot.</p>
+  <p data-count="yes" hidden>A látogatásokat és a gombnyomásokat sütik nélkül, a GoatCounterrel számoljuk. Azt látjuk, melyik városokat hasonlították össze, és melyik találat tetszett, de azt soha, hogy pontosan hova koppintottál.</p>
+  <p>A térkép, a betűtípusok és néhány programfájl más szolgáltatóktól érkezik. Ők az oldal betöltésekor megkapják az IP-címedet.</p>
+
+  <h2>Források</h2>
+  <p>A helyek adatai az <a href="https://www.openstreetmap.org/copyright">OpenStreetMapből</a> és közreműködőitől származnak, Open Database licenc alatt. Az alaptérképet az <a href="https://openfreemap.org">OpenFreeMap</a> adja.</p>
+  <p><a class="cta" href="./">Keresek egy ikerhelyet</a></p>
+</main>
+<script src="config.js?v=1"></script>
+<script>
+  const paid = Object.values(CONFIG.partners).some(p => p.paid);
+  document.querySelectorAll("[data-paid]").forEach(e => e.hidden = (e.dataset.paid === "yes") !== paid);
+  document.querySelectorAll("[data-count]").forEach(e => e.hidden = (e.dataset.count === "yes") !== !!CONFIG.goatcounter);
+</script>
+</body>
+</html>

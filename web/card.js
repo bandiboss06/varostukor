@@ -38,9 +38,9 @@ async function drawCard(d) {
     let ty = y + h / 2 - block / 2 + size * 0.82;
     for (const l of lines) { g.fillText(l, CARD_W / 2, ty); ty += size * 1.08; }
     g.font = "800 36px Nunito, sans-serif";
-    g.fillText(cap, CARD_W / 2, y + 84);
+    g.fillText(cap, CARD_W / 2, y + 104);
     g.font = "800 44px Nunito, sans-serif";
-    g.fillText(sub, CARD_W / 2, y + h - 62);
+    g.fillText(sub, CARD_W / 2, y + h - 82);
   };
   panel(150, ["#f59a1b", "#f0484e"], d.topCap, d.topName, d.topSub);
   panel(620, ["#6a48f2", "#2673e6"], d.botCap, d.botName, d.botSub);

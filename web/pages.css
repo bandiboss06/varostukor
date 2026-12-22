@@ -1,0 +1,22 @@
+/* Reading pages (about, famous twins). Loaded after style.css, whose colour variables it uses. */
+html, body { height: auto; }
+body { background: var(--paper); }
+.page { max-width: 720px; margin: 0 auto; padding: 24px 20px 56px; font-size: 17px; line-height: 1.6; }
+.page a { color: inherit; }
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; }
+.top a { text-decoration: none; }
+.top .home { display: flex; align-items: center; gap: 10px; font: 700 21px "Fredoka", sans-serif; }
+.top img { width: 36px; height: 36px; }
+.top .other { margin-left: auto; font-weight: 800; font-size: 14px; background: var(--card); border-radius: 999px; padding: 7px 14px; box-shadow: inset 0 0 0 2px var(--line); }
+.page h1 { font: 600 clamp(28px, 6vw, 40px)/1.15 "Fredoka", sans-serif; margin: 0 0 14px; text-wrap: balance; }
+.page h2 { font: 600 23px/1.25 "Fredoka", sans-serif; margin: 38px 0 8px; }
+.page p { margin: 0 0 14px; }
+.soft { color: color-mix(in srgb, var(--ink) 72%, var(--paper)); }
+.twins { list-style: none; margin: 26px 0; padding: 0; display: grid; gap: 12px; }
+.twins li { background: var(--card); border-radius: 22px; box-shadow: 0 3px 0 var(--line); }
+.twins li a { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center; padding: 15px 18px; text-decoration: none; }
+.twins li a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.twins b { font-size: 19px; font-weight: 800; }
+.twins .n { font: 700 17px "Fredoka", sans-serif; }
+.twins small { grid-column: 1 / -1; font-size: 14.5px; font-weight: 700; }
+.page .cta { display: inline-block; margin: 6px 0 4px; background: var(--ink); color: var(--card); font-weight: 800; text-decoration: none; border-radius: 18px; padding: 13px 22px; }

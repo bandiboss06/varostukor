@@ -108,3 +108,11 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 
 33. **Felkapott**: 14 új város, 16 hely (Porto, Velence, Bukarest, Rotterdam, Pozsony, Palermo, Reykjavík, Milánó, Zürich, Hamburg, Manchester, Brugge, Helsinki, München) → összesen 29 város, 64 hely.
     Kimaradt, mert nem volt elég jó forrás: Koppenhága, Stockholm, Varsó, Nápoly, Athén. Krakkóban a színes lépcső a források szerint megkopott; Marseille-ben Les Goudes kívül esik a város határán.
+
+## Dec 22 – üzleti funkciók (külön ágon, nem élesítve)
+
+34. **Szállás- és programgombok** a találati kártyán (Booking.com, GetYourGuide). Egyelőre sima linkek, jutalék nélkül; a partnerlinkek helye a `web/config.js`.
+35. **👍/👎 a találatokon**: a böngészőben tárolódik. A GoatCounter-kód beállítása után név szerint, koordináta nélkül számolódik is.
+36. **Ikerkártya**: a találat képként letölthető vagy megosztható (1080×1350).
+37. **Rólunk oldal** (magyar, angol): működés, bevétel, adatkezelés.
+38. **Híres ikrek**: 12 ismert környék oldala két nyelven, oldaltérképpel. A párokat kézzel válogattam az öt legjobb találatból, mind a 69 link ugyanazt mutatja az alkalmazásban.
