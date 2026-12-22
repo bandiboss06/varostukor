@@ -129,4 +129,4 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 
 ## Dec 22 – egy név: CityMirror (még nem éles)
 
-40. **Névváltás**: Andris döntése szerint magyarul is CityMirror az oldal neve. Átírva az alkalmazásban, a Rólunk oldalon, a Híres ikrek lapjain, a megosztási képen és a telefonos ikon nevében. A repó és a jelenlegi cím a domain megvételéig marad.
+40. **Névváltás**: A tulajdonos döntése szerint magyarul is CityMirror az oldal neve. Átírva az alkalmazásban, a Rólunk oldalon, a Híres ikrek lapjain, a megosztási képen és a telefonos ikon nevében. A repó és a jelenlegi cím a domain megvételéig marad.
