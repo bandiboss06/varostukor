@@ -1,0 +1,34 @@
+// Site settings that depend on outside accounts. Everything here is public.
+// Empty values are safe: no visitor counting, and partner links work as ordinary links.
+const CONFIG = {
+  // GoatCounter site code ("citymirror" for citymirror.goatcounter.com). Empty = nothing is counted.
+  goatcounter: "",
+  // {q} = "neighbourhood, city". When a partner agreement starts, put the tracked link in `url`
+  // and set `paid: true`: the link is then marked as an ad and the About page says so.
+  partners: {
+    stays: { url: "https://www.booking.com/searchresults.html?ss={q}", paid: false },
+    tours: { url: "https://www.getyourguide.com/s/?q={q}", paid: false },
+  },
+};
+const partnerUrl = (kind, q) => CONFIG.partners[kind].url.replace("{q}", encodeURIComponent(q));
+const partnerRel = kind => (CONFIG.partners[kind].paid ? "sponsored noopener" : "noopener");
+
+// ---------- visitor counting (cookie-free, off until a GoatCounter code is set) ----------
+const countQueue = [];
+// Names only (cities, preset spots): never coordinates, saved places or the address hash.
+function track(path, title = "") {
+  if (!CONFIG.goatcounter) return;
+  const hit = { path, title, event: true };
+  if (window.goatcounter?.count) window.goatcounter.count(hit); else countQueue.push(hit);
+}
+const trackedOnce = new Set();
+function trackOnce(path) { if (!trackedOnce.has(path)) { trackedOnce.add(path); track(path); } }
+if (CONFIG.goatcounter) {
+  window.goatcounter = { path: () => location.pathname };
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${CONFIG.goatcounter}.goatcounter.com/count`;
+  s.onload = () => { while (countQueue.length) window.goatcounter.count(countQueue.shift()); };
+  document.head.appendChild(s);
+}

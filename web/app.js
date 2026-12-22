@@ -17,6 +17,11 @@ const T = {
     tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet 🤷", navigate: "🧭 Directions", surprise: "Surprise me!", swapCities: "Swap cities", help: "How it works", save: "♡ Save", saved: "💛 Saved", unsave: "Remove", savedToast: "Saved for this trip 💛", introNote: "We compare what's around each spot (cafés, bars, parks, history…) using OpenStreetMap data, then find the most similar area. 💛", loadErr: "Oops, couldn't load that 🙈 Check your connection and try again.", share: "Share this view", copied: "Link copied! 🎉",
     moreSoon: n => `${n} more cities on the way…`, soon: "soon",
     quiet: "quiet area", near: "near",
+    stays: "🛏️ Stays here", tours: "🎟️ Things to do", ad: "ad", card: "🖼️ Picture",
+    voteQ: "Good match?", voteUp: "Good match", voteDown: "Not a good match", voteThanks: "Thanks! 💛",
+    cardTitle: "Your twin card", cardSave: "Download", cardShare: "Share", close: "Close", cardErr: "Couldn't make the picture 🙈",
+    capSpot: "My favourite place", capTwin: "Its twin", capMood: "I'm in the mood for", capGo: "Where I'd go", cardCredit: "Data © OpenStreetMap contributors",
+    about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
   },
   hu: {
     brand: "Várostükör", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk 🤷", navigate: "🧭 Útvonal", surprise: "Lepj meg!", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "♡ Mentés", saved: "💛 Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra 💛", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket. 💛", loadErr: "Hoppá, ez most nem töltött be 🙈 Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva! 🎉",
@@ -33,6 +38,11 @@ const T = {
     pickVibe: "Válassz egy-két hangulatot!", note: "OpenStreetMap-adatokból, szeretettel 💛", smallTown: "🏘️ Kis város: kevesebb a különböző környék, így a találatok lazábbak lehetnek.",
     tagline: (h, t) => `${/^[aáeéiíoóöőuúüű]/i.test(adjHu(h)) ? "Az" : "A"} <em>${adjHu(h)}</em> kedvenceid <em>${inessive(t)}</em>`,
     quiet: "csendes környék", near: "",
+    stays: "🛏️ Szállások itt", tours: "🎟️ Programok", ad: "hirdetés", card: "🖼️ Kép",
+    voteQ: "Jó találat?", voteUp: "Jó találat", voteDown: "Nem jó találat", voteThanks: "Köszi! 💛",
+    cardTitle: "Az ikerkártyád", cardSave: "Letöltés", cardShare: "Megosztás", close: "Bezárás", cardErr: "Nem sikerült elkészíteni a képet 🙈",
+    capSpot: "A kedvenc helyem", capTwin: "Az ikerhelye", capMood: "Ehhez van kedvem", capGo: "Ide mennék", cardCredit: "Adatok: © OpenStreetMap közreműködői",
+    about: "Rólunk", aboutUrl: "rolunk.html", twins: "Híres ikrek", twinsUrl: "ikrek/",
   },
 };
 
@@ -339,6 +349,7 @@ async function runSpot() {
   const dOf = new Map(scored.map(([c, d]) => [c.id, d]));
   renderResults(target, top, c => matchPct(dOf.get(c.id)));
   $("sel-name").textContent = S.spot.name ? `📍 ${S.spot.name}` : "";
+  trackOnce(`match/${S.home}/${S.target}`);
 }
 
 async function runVibe() {
@@ -372,12 +383,25 @@ function renderResults(city, top, pct) {
       <span class="pct">${p}%</span>
       <span class="tags">${tags(c) || ""}</span>
       <span class="acts">
-        <a class="nav" href="${gmaps(c)}" target="_blank" rel="noopener">${t("navigate")}</a>
+        ${partnerLink("stays", city, c)}${partnerLink("tours", city, c)}
+        <a class="nav" data-ev="directions" href="${gmaps(c)}" target="_blank" rel="noopener">${t("navigate")}</a>
         <button class="save" data-i="${i}" aria-pressed="${isSaved(c)}">${isSaved(c) ? t("saved") : t("save")}</button>
+        <button class="mkcard" data-i="${i}">${t("card")}</button>
+        <span class="vote">${t("voteQ")}
+          <button data-i="${i}" data-v="1" aria-label="${t("voteUp")}" aria-pressed="${voteOf(c) === 1}">👍</button>
+          <button data-i="${i}" data-v="-1" aria-label="${t("voteDown")}" aria-pressed="${voteOf(c) === -1}">👎</button>
+        </span>
       </span>
     </li>`;
   }).join("");
   $("results").querySelectorAll("li").forEach(li => li.onclick = e => { if (!e.target.closest(".acts")) focus(+li.dataset.i); });
+  $("results").querySelectorAll(".acts a[data-ev]").forEach(a => a.onclick = () => track(`${a.dataset.ev}/${S.target}`));
+  $("results").querySelectorAll(".mkcard").forEach(b => b.onclick = () => openCard(city, S.results[+b.dataset.i], pct(S.results[+b.dataset.i])));
+  $("results").querySelectorAll(".vote button").forEach(b => b.onclick = () => {
+    const c = S.results[+b.dataset.i], v = castVote(c, +b.dataset.v, placeName(city, c));
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.v === v));
+    if (v) toast(t("voteThanks"));
+  });
   $("results").querySelectorAll(".save").forEach(b => b.onclick = () => {
     const c = S.results[+b.dataset.i];
     toggleSave(c, placeName(city, c));
@@ -385,10 +409,72 @@ function renderResults(city, top, pct) {
     b.textContent = on ? t("saved") : t("save"); b.setAttribute("aria-pressed", on);
     const nm = b.closest("li").querySelector(".rname");
     nm.textContent = (placeName(city, c) || "—") + (on ? " 💛" : "");
-    if (on) toast(t("savedToast"));
+    if (on) { toast(t("savedToast")); track(`save/${S.target}`); }
   });
   pins(top, { names: top.map(c => placeName(city, c)) });
 }
+
+// ---------- where to stay, what to do ----------
+function partnerLink(kind, city, c) {
+  const p = city.places[c.p], cityName = S.meta.cities[city.key].name;
+  const name = p && (p.en || latin(p.n, S.meta.cities[city.key].cc));
+  return `<a class="nav" data-ev="${kind}" href="${esc(partnerUrl(kind, name ? `${name}, ${cityName}` : cityName))}" target="_blank" rel="${partnerRel(kind)}">${t(kind)}${
+    CONFIG.partners[kind].paid ? ` <small>(${t("ad")})</small>` : ""}</a>`;
+}
+
+// ---------- 👍 / 👎 on a result (kept in localStorage, counted by name when counting is on) ----------
+let VOTES = {};
+try { VOTES = JSON.parse(localStorage.getItem("cm-votes") || "{}"); } catch (e) {}
+// A vote belongs to the question asked (this spot, or these moods) and the answer given.
+const voteKey = c => (S.mode === "vibe" ? [...S.vibes].sort().join(",")
+  : `${S.home}@${h3.latLngToCell(S.spot.lat, S.spot.lon, S.meta.cities[S.home].res)}`) + `>${S.target}@${c.id}`;
+const voteOf = c => VOTES[voteKey(c)] || 0;
+function castVote(c, v, name) {
+  const k = voteKey(c);
+  if (VOTES[k] === v) { delete VOTES[k]; v = 0; } else VOTES[k] = v;
+  try { localStorage.setItem("cm-votes", JSON.stringify(VOTES)); } catch (e) {}
+  if (v) {
+    // Only preset spots are named; a place the visitor tapped on the map stays private.
+    const preset = (S.meta.spots[S.home] || []).find(s => S.spot && s.name === S.spot.name);
+    const asked = S.mode === "vibe" ? [...S.vibes].sort().join("+") : preset ? preset.name : "custom spot";
+    track(`vote-${v > 0 ? "up" : "down"}/${S.mode === "vibe" ? "mood" : S.home}/${S.target}`, `${asked} > ${name}`);
+  }
+  return v;
+}
+
+// ---------- twin card (picture to share; drawn in card.js) ----------
+let cardUrl = null;
+async function openCard(city, c, pct) {
+  const vibe = S.mode === "vibe";
+  const plain = s => s.replace(/<\/?i>/g, "|").split("|").map(x => x.trim()).filter(Boolean);
+  let blob;
+  try {
+    blob = await drawCard({
+      brand: t("brand"), pct, tags: plain(tags(c)), credit: t("cardCredit"),
+      topCap: t(vibe ? "capMood" : "capSpot"), botCap: t(vibe ? "capGo" : "capTwin"),
+      topName: vibe ? VIBES.filter(v => S.vibes.has(v.k)).map(v => v[S.lang].replace(/^\S+ /, "")).join(" + ") : S.spot.name || keyLabel(S.home),
+      topSub: vibe ? "✨" : keyLabel(S.home),
+      botName: placeName(city, c) || keyLabel(S.target), botSub: keyLabel(S.target),
+      url: (location.host + location.pathname).replace(/(index\.html)?$/, "").replace(/\/$/, ""),
+    });
+  } catch (e) { toast(t("cardErr")); return; }
+  if (cardUrl) URL.revokeObjectURL(cardUrl);
+  cardUrl = URL.createObjectURL(blob);
+  const file = new File([blob], `citymirror-${S.target}.png`, { type: "image/png" });
+  $("card-img").src = cardUrl;
+  $("card-img").alt = `${S.spot && !vibe ? S.spot.name + " → " : ""}${placeName(city, c)}, ${keyLabel(S.target)}: ${pct}%`;
+  $("card-save").href = cardUrl;
+  $("card-save").download = file.name;
+  $("card-save").onclick = () => track(`card-download/${S.target}`);
+  $("card-share").hidden = !navigator.canShare?.({ files: [file] });
+  $("card-share").onclick = async () => {
+    writeHash();
+    try { await navigator.share({ files: [file], text: location.href }); track(`card-share/${S.target}`); } catch (e) {}
+  };
+  $("card-dlg").showModal();
+}
+$("card-close").onclick = () => $("card-dlg").close();
+$("card-dlg").onclick = e => { if (e.target.id === "card-dlg") $("card-dlg").close(); };
 
 // ---------- where next? (city recommender) ----------
 const NAME_HU = {
@@ -688,6 +774,7 @@ async function copyText(text) {
 }
 $("share").onclick = async () => {
   writeHash();
+  track(`share/${S.mode}`);
   const url = location.href;
   if (navigator.share && isMobile()) {
     try { await navigator.share({ title: t("brand"), url }); return; } catch (e) { if (e.name === "AbortError") return; }
@@ -709,6 +796,7 @@ function renderStatic() {
   $("seg").classList.toggle("next", S.mode === "next");
   if (S.meta) $("tagline").innerHTML = S.mode === "next" ? t("nextTag")
     : T[S.lang].tagline(keyLabel(S.home), keyLabel(S.target));
+  for (const k of ["about", "twins"]) { $("l-" + k).textContent = t(k); $("l-" + k).href = t(k + "Url"); }
   renderRoute();
   $("m-next").setAttribute("aria-selected", S.mode === "next");
   $("next-ui").hidden = S.mode !== "next";
