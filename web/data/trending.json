@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "note": "Collected by web search from articles, lists and TikTok discovery pages that call these places viral. A snapshot, not a ranking.",
  "cities": {
   "london": [
@@ -510,6 +510,194 @@
     "hu": "Meredek óvárosi sikátor keretes kilátással – csendesebb fotós kedvenc.",
     "src": "https://airial.travel/attractions/united-kingdom/advocates-close-viewpoint-edinburgh-Ifx3uXmx",
     "srcName": "Airial"
+   }
+  ],
+  "porto": [
+   {
+    "name": "Livraria Lello",
+    "lat": 41.1469,
+    "lon": -8.6147,
+    "e": "📚",
+    "en": "Bookshop with a famous red staircase, fifth on a list of the world's most Instagrammed bookshops.",
+    "hu": "Könyvesbolt híres vörös lépcsővel, ötödik a világ legtöbbet instázott könyvesboltjainak listáján.",
+    "src": "https://bookriot.com/most-instagrammed-bookstores/",
+    "srcName": "Book Riot"
+   },
+   {
+    "name": "Joana Vasconcelos tile mural",
+    "lat": 41.148,
+    "lon": -8.6151,
+    "e": "🎨",
+    "en": "A huge tile wall near Clérigos, one of Porto's most popular Instagram backdrops.",
+    "hu": "Óriási csempefal a Clérigos közelében, Porto egyik legnépszerűbb instás háttere.",
+    "src": "https://www.timeout.com/porto/things-to-do/the-most-instagrammable-sites-in-porto",
+    "srcName": "Time Out"
+   },
+   {
+    "name": "Capela das Almas",
+    "lat": 41.1499,
+    "lon": -8.6057,
+    "e": "💙",
+    "en": "Chapel covered in blue-and-white tiles, an Instagram favourite.",
+    "hu": "Kék-fehér csempével borított kápolna, az Instagram egyik kedvence.",
+    "src": "https://www.timeout.com/porto/things-to-do/the-most-instagrammable-sites-in-porto",
+    "srcName": "Time Out"
+   }
+  ],
+  "venice": [
+   {
+    "name": "Libreria Acqua Alta",
+    "lat": 45.4432,
+    "lon": 12.3345,
+    "e": "📚",
+    "en": "Canal-side bookshop in Castello that TikTok videos turned into a must-see.",
+    "hu": "Csatorna-parti könyvesbolt a Castello negyedben, a TikTok-videók tették kihagyhatatlanná.",
+    "src": "https://www.nationalgeographic.com/travel/article/libreria-acqua-alta-venice-italy",
+    "srcName": "National Geographic"
+   }
+  ],
+  "bucharest": [
+   {
+    "name": "Cărturești Carusel",
+    "lat": 44.4319,
+    "lon": 26.1017,
+    "e": "📚",
+    "en": "Bright, white bookshop in the old town, seventh on a list of the world's most Instagrammed bookshops.",
+    "hu": "Világos, fehér könyvesbolt az óvárosban, hetedik a világ legtöbbet instázott könyvesboltjainak listáján.",
+    "src": "https://bookriot.com/most-instagrammed-bookstores/",
+    "srcName": "Book Riot"
+   }
+  ],
+  "rotterdam": [
+   {
+    "name": "Cube Houses",
+    "lat": 51.9203,
+    "lon": 4.4895,
+    "e": "🧊",
+    "en": "Tilted yellow cube homes; videos of them have drawn hundreds of thousands of views on TikTok.",
+    "hu": "Megdöntött, sárga kockaházak; a róluk készült videókat több százezren nézték meg a TikTokon.",
+    "src": "https://www.apartmenttherapy.com/dutch-cube-houses-37253590",
+    "srcName": "Apartment Therapy"
+   }
+  ],
+  "bratislava": [
+   {
+    "name": "Blue Church",
+    "lat": 48.1435,
+    "lon": 17.1169,
+    "e": "💙",
+    "en": "Pale-blue Art Nouveau church, the city's most photographed building and a content-creator favourite.",
+    "hu": "Világoskék szecessziós templom, a város legtöbbet fotózott épülete és a tartalomgyártók kedvence.",
+    "src": "https://visitbratislava.com/top10instagram",
+    "srcName": "Visit Bratislava"
+   }
+  ],
+  "palermo": [
+   {
+    "name": "Ballarò Market",
+    "lat": 38.1107,
+    "lon": 13.3629,
+    "e": "🍋",
+    "en": "Street-food market with around 55,000 Instagram posts under its own hashtag.",
+    "hu": "Street food piac, a saját hashtagje alatt nagyjából 55 ezer Instagram-poszttal.",
+    "src": "https://www.balarm.it/news/il-cibo-pronto-i-turisti-e-oltre-50-mila-post-sui-social-come-cambia-il-mercato-di-ballaro-165557",
+    "srcName": "Balarm"
+   }
+  ],
+  "reykjavik": [
+   {
+    "name": "Rainbow Street",
+    "lat": 64.1465,
+    "lon": -21.9329,
+    "e": "🌈",
+    "en": "The rainbow-painted end of Skólavörðustígur, a constant on Instagram.",
+    "hu": "A Skólavörðustígur szivárványszínűre festett vége, az Instagram állandó szereplője.",
+    "src": "https://visitreykjavik.is/index.php/best-reykjavik-places-selfies",
+    "srcName": "Visit Reykjavík"
+   }
+  ],
+  "milan": [
+   {
+    "name": "Umberto 1934",
+    "lat": 45.4619,
+    "lon": 9.2066,
+    "e": "🍨",
+    "en": "Old gelateria whose affogato took off on TikTok and Instagram; expect a queue.",
+    "hu": "Régi fagyizó, amelynek affogatója berobbant a TikTokon és az Instagramon; sorra számíts.",
+    "src": "https://www.gamberorosso.it/notizie/rubriche/storie/affogato-milano-code-gelateria-umberto-1934/",
+    "srcName": "Gambero Rosso"
+   }
+  ],
+  "zurich": [
+   {
+    "name": "Giacometti Hall (Blüemlihalle)",
+    "lat": 47.3752,
+    "lon": 8.5416,
+    "e": "🌺",
+    "en": "A police station's entrance hall with floral frescoes, hyped on social media. Guided visits only.",
+    "hu": "Egy rendőrség virágos freskókkal díszített előcsarnoka, nagy hype a közösségi médiában. Csak vezetéssel látogatható.",
+    "src": "https://www.travelbook.de/attraktionen/polizeiwache-zuerich-bluemlihalle",
+    "srcName": "Travelbook"
+   }
+  ],
+  "hamburg": [
+   {
+    "name": "Elbphilharmonie",
+    "lat": 53.5414,
+    "lon": 9.9842,
+    "e": "🌊",
+    "en": "Wave-roofed concert hall with a viewing plaza, among Germany's ten most Instagrammed sights in 2020.",
+    "hu": "Hullámtetős koncertterem kilátóterasszal, 2020-ban Németország tíz legtöbbet instázott látnivalója között.",
+    "src": "https://www.basicthinking.de/blog/2020/08/21/die-beliebtesten-deutschen-sehenswuerdigkeiten-instagram/",
+    "srcName": "Basic Thinking"
+   }
+  ],
+  "manchester": [
+   {
+    "name": "Gooey (Northern Quarter)",
+    "lat": 53.4851,
+    "lon": -2.2363,
+    "e": "🍪",
+    "en": "Cookie and brunch spot with a cult following, on Manchester's TikTok-famous lists.",
+    "hu": "Kekszes, brunchos hely rajongótáborral, a TikTokon híres manchesteri helyek listáján.",
+    "src": "https://designmynight.com/manchester/blog/tiktok-bars-and-restaurants-manchester",
+    "srcName": "DesignMyNight"
+   }
+  ],
+  "bruges": [
+   {
+    "name": "Rozenhoedkaai",
+    "lat": 51.2074,
+    "lon": 3.2279,
+    "e": "📸",
+    "en": "Canal corner the tourist board calls the city's most popular photo spot.",
+    "hu": "Csatornaparti sarok, a turisztikai hivatal szerint a város legnépszerűbb fotós helye.",
+    "src": "https://www.visitbruges.be/en/rozenhoedkaai",
+    "srcName": "Visit Bruges"
+   }
+  ],
+  "helsinki": [
+   {
+    "name": "Café Regatta",
+    "lat": 60.1802,
+    "lon": 24.9117,
+    "e": "☕",
+    "en": "Tiny red seaside cottage, one of Helsinki's most Instagrammable cafés.",
+    "hu": "Apró, piros tengerparti házikó, Helsinki egyik leginstásabb kávézója.",
+    "src": "https://thirdeyetraveller.com/instagram-cafe-regatta-helsinki/",
+    "srcName": "Third Eye Traveller"
+   }
+  ],
+  "munich": [
+   {
+    "name": "Olympiaberg",
+    "lat": 48.1699,
+    "lon": 11.5515,
+    "e": "⛰️",
+    "en": "Hill in the Olympic Park with city views, a popular Instagram photo spot.",
+    "hu": "Domb az Olimpiai Parkban városi kilátással, népszerű instás fotóhely.",
+    "src": "https://www.munich.travel/artikel/stadt-viertel/instagram-fotospots",
+    "srcName": "München Tourismus"
    }
   ]
  }
