@@ -46,7 +46,7 @@ the 🔗 button copies it (or opens the phone's share sheet).
 
 ## Accuracy on more cities (Dec 18)
 `pipeline/eval_more.py` adds hand-written answers for Paris, Rome and Barcelona (never used for tuning).
-Current weights: Paris hit@3 0.81 / MRR 0.63, Rome 0.69 / 0.68, Barcelona 0.94 / 0.81.
+At that time (before the later changes below): Paris hit@3 0.81 / MRR 0.63, Rome 0.69 / 0.68, Barcelona 0.94 / 0.81.
 `pipeline/tune_multi.py` (tune on London+Paris+Rome, test on Berlin+Barcelona, 3 seeds) raised training
 scores but not held-out ones (test 1.110 → 1.115 / 1.002 / 1.084), so the weights were kept as they are.
 
@@ -62,7 +62,13 @@ scores but not held-out ones (test 1.110 → 1.115 / 1.002 / 1.084), so the weig
 - ♡ Save: the selected card can be saved for the current trip city; saved places stay on the map as 💛 markers (localStorage `cm-saved`) and travel in share links as `sv=lat,lon,name|…`.
 - A "?" button reopens the intro with a one-line note on the method and the OpenStreetMap data.
 - City loads retry 3× and fail with a friendly toast (the previous city is kept); a gradient bar shows while loading.
-- Share previews: `web/og.png` (source `pipeline/og/og.html`, rendered with headless Chrome), Open Graph tags and `web/icon.svg` favicon. Use an absolute og:image URL once deployed.
+- Share previews: `web/og.png` (source `pipeline/og/og.html`, rendered with headless Chrome), Open Graph tags and `web/icon.svg` favicon. `og:image` is an absolute URL, so change it if the site moves.
 
 ## Intensity weight (Dec 18)
 Raising `intensity` in `DEFAULT_WEIGHTS` from 1.5 to 4.5: labelled cities (London, Berlin, Paris, Rome, Barcelona) mean MRR@5 0.683 → 0.706, hit@3 0.835 → 0.872, no city worse; round-trip on 10 unlabelled cities 0.51 → 0.57. 6.0 raised MRR a bit more but lowered hit@3, so 4.5 it is.
+
+## Fixed-scale features (Dec 18, evening)
+Pure within-city ranks stretched noise to the full 0–1 range in small towns. `compute.py` now blends busyness 50/50
+with an absolute density scale (`ABS_MIX`) and categories 70% with a fixed location-quotient scale (`CAT_MIX`),
+picked from 12 variants over all 90 cities. Labelled hit@3 0.872 → 0.910, MRR 0.706 → 0.753; round-trip mean
+0.70 → 0.73 over 89 cities, cities below 0.5: 16 → 7.
