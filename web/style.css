@@ -294,6 +294,30 @@ body.loading::after { content: ""; position: fixed; top: 0; left: 0; height: 4px
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* ---------- the guided answer (v41) ---------- */
+.results li.steer { display: block; padding: 6px 2px 8px; background: transparent; box-shadow: none; cursor: default; }
+.steer > span:first-child { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; }
+.steer-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.steer .chip { padding: 6px 13px; font-size: 14px; }
+.results li .kick { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--trip); }
+.results li.guide .rname { white-space: normal; line-height: 1.2; }
+.results li.lead { padding: 16px; }
+.results li.lead .rname { font: 600 22px/1.15 var(--display); }
+.results li .gwhy, .results li .gbut, .results li .starts { grid-column: 1 / -1; }
+.gwhy { margin-top: 4px; }
+.lead .gwhy { font-size: 16px; }
+.gbut { font-size: 14px; color: var(--muted); }
+.starts { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.lead .starts, .results li.on .starts { display: grid; }
+.starts > b { font-size: 13px; }
+.starts a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 3px 6px; margin: 0 -6px; border-radius: 10px; color: var(--ink); font-weight: 600; text-decoration: none; transition: background .15s; }
+.starts a:hover { background: var(--trip-soft); }
+.starts i { font-style: normal; font-size: 18px; }
+.starts small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.more { min-height: 40px; border: 0; border-radius: var(--r-ctl); cursor: pointer; background: transparent; color: var(--trip); font-weight: 700; font-size: 14px; transition: background .15s; }
+.more:hover { background: var(--trip-line); }
+.start-pin { display: grid; place-items: center; border-radius: 50%; background: #fff; border: 2px solid var(--trip); font-size: 14px; box-shadow: 0 2px 6px rgba(42, 33, 64, .25); }
+
 /* ---------- partner links, votes, twin card (v39) ---------- */
 /* Two choices that lead somewhere first, quiet tools after them. */
 .results li .acts { grid-column: 1 / -1; display: none; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }

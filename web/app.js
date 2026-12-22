@@ -21,6 +21,12 @@ const T = {
     voteQ: "Good match?", voteUp: "Good match", voteDown: "Not a good match", voteThanks: "Thanks! 💛",
     cardTitle: "Your twin card", cardSave: "Download", cardShare: "Share", close: "Close", cardErr: "Couldn't make the picture 🙈",
     capSpot: "My favourite place", capTwin: "Its twin", capMood: "I'm in the mood for", capGo: "Where I'd go", cardCredit: "Data © OpenStreetMap contributors",
+    resGuide: "Our pick", kickMain: "Start here", kickClosest: "The closest match", steerLabel: "Not quite it? Make it…",
+    whySpot: l => `Like your place, it has ${l}.`, whyOverall: "Overall, this is the area most like your place.",
+    whyMood: l => `Here you get ${l}.`, whyMoodOverall: "Overall, this fits your mood best in the city.",
+    unlike: l => `Unlike home: ${l}.`, noDiff: "We see no big difference in the data.", weakMood: l => `Weaker here: ${l}.`,
+    expectTourists: "Expect a touristy area with many hotels and sights.", expectQuiet: "A quiet area, with places further apart.",
+    startAt: "Start your walk", onStreet: (n, w) => `${n} ${w} within about 400 m`, showMore: "Show more like this", showLess: "Show fewer",
     about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
   },
   hu: {
@@ -42,6 +48,12 @@ const T = {
     voteQ: "Jó találat?", voteUp: "Jó találat", voteDown: "Nem jó találat", voteThanks: "Köszi! 💛",
     cardTitle: "Az ikerkártyád", cardSave: "Letöltés", cardShare: "Megosztás", close: "Bezárás", cardErr: "Nem sikerült elkészíteni a képet 🙈",
     capSpot: "A kedvenc helyem", capTwin: "Az ikerhelye", capMood: "Ehhez van kedvem", capGo: "Ide mennék", cardCredit: "Adatok: © OpenStreetMap közreműködői",
+    resGuide: "Az ajánlásunk", kickMain: "Ezt nézd meg először", kickClosest: "A legközelebbi párja", steerLabel: "Mást keresel? Legyen inkább…",
+    whySpot: l => `Itt is ${l}.`, whyOverall: "Összességében ez a környék hasonlít a helyedre a legjobban.",
+    whyMood: l => `Itt ${l}.`, whyMoodOverall: "Összességében ez illik a legjobban a hangulatodhoz a városban.",
+    unlike: l => `Más, mint otthon: ${l}.`, noDiff: "Nagy különbséget nem látunk az adatokban.", weakMood: l => `Ebben gyengébb: ${l}.`,
+    expectTourists: "Turistás környék, sok szállodával és látnivalóval.", expectQuiet: "Csendes környék, a helyek távolabb vannak egymástól.",
+    startAt: "Innen indulj", onStreet: (n, w) => `${n} ${w} nagyjából 400 méteren`, showMore: "Mutass még hasonlókat", showLess: "Mutass kevesebbet",
     about: "Rólunk", aboutUrl: "rolunk.html", twins: "Híres ikrek", twinsUrl: "ikrek/",
   },
 };
@@ -118,6 +130,7 @@ const S = {
   query: "",
   meta: null, cities: {},
   active: -1,
+  pick: { key: "", dir: null, more: false },  // how the visitor shaped the answer to the current question
 };
 try { S.lang = localStorage.getItem("cm-lang") || S.lang; } catch (e) {}
 const t = k => T[S.lang][k];
@@ -266,6 +279,7 @@ const renderer = L.canvas({ padding: 0.3 });
 let hexLayer = L.layerGroup().addTo(map);
 let pinLayer = L.layerGroup().addTo(map);
 const savedLayer = L.layerGroup().addTo(map);
+const startLayer = L.layerGroup().addTo(map);
 let miniLayer = L.layerGroup().addTo(mini);
 const polys = new Map();
 
@@ -300,14 +314,14 @@ function paint(scores) {
   }
 }
 
-function pins(list, { maxZoom = 14, names = [] } = {}) {
+function pins(list, { maxZoom = 14, names = [], fit = list } = {}) {
   pinLayer.clearLayers();
   list.forEach((c, i) => {
     L.marker([c.lat, c.lon], { icon: L.divIcon({ className: `pin${i ? "" : " first"}`, html: `<b style="--i:${i}"><span>${i + 1}</span></b>` }), riseOnHover: true,
       title: `${i + 1}. ${names[i] || ""}`.trim() })
       .on("click", () => focus(i)).addTo(pinLayer);
   });
-  const b = L.latLngBounds(list.map(c => [c.lat, c.lon]));
+  const b = L.latLngBounds(fit.map(c => [c.lat, c.lon]));
   if (list.length) map.flyToBounds(b.pad(0.35), { duration: 0.7, ...fitPad(), maxZoom });
 }
 const isMobile = () => innerWidth <= 720;
@@ -323,19 +337,33 @@ function focus(i) {
   if (S.mode === "next") return focusCity(i);
   S.active = i;
   const c = S.results[i];
-  document.querySelectorAll(".results li").forEach((li, j) => li.classList.toggle("on", j === i));
+  document.querySelectorAll(".results li[data-i]").forEach((li, j) => li.classList.toggle("on", j === i));
   // Bring the whole card (with its action row) into view once it has expanded.
-  setTimeout(() => document.querySelectorAll(".results li")[i]?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 350);
+  setTimeout(() => document.querySelectorAll(".results li[data-i]")[i]?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 350);
   pinLayer.getLayers().forEach((m, j) => m.getElement()?.classList.toggle("on", j === i));
   // Centre the spot in the part of the map not covered by the panel.
   if (isMobile()) setSheet(false);
   map.flyTo(visibleCenter(c.lat, c.lon, 15), 15, { duration: 0.6 });
   polys.get(c.id)?.openTooltip([c.lat, c.lon]);
+  drawStarts(i);
 }
 
 // ---------- modes ----------
+let runSeq = 0;
+const guided = () => CONFIG.guided.includes(S.target);
+const prepareGuide = () => (guided() ? Promise.all([loadStarts(S.target), loadTrending()]) : null);
+// The visitor's choice of direction belongs to one question; a new question starts from our own answer.
+const questionKey = () => [S.mode, S.home, S.target, S.mode === "vibe" ? [...S.vibes].sort() : S.spot && [S.spot.lat.toFixed(4), S.spot.lon.toFixed(4)]].join();
+function currentPick() {
+  const key = questionKey();
+  if (S.pick.key !== key) S.pick = { key, dir: null, more: false };
+  return S.pick;
+}
+
 async function runSpot() {
-  const [home, target] = await Promise.all([loadCity(S.home), loadCity(S.target)]);
+  const seq = ++runSeq;
+  const [home, target] = await Promise.all([loadCity(S.home), loadCity(S.target), prepareGuide()]);
+  if (seq !== runSeq) return;  // another question was asked meanwhile
   if (!S.spot) { const s = S.meta.spots[S.home][0]; S.spot = { ...s }; renderStatic(); }
   const h = cellAt(home, S.spot.lat, S.spot.lon);
   S.spot.name = S.spot.name || placeName(home, h);
@@ -347,43 +375,60 @@ async function runSpot() {
   scored.sort((a, b) => a[1] - b[1]);
   const dmin = scored[0][1], dmax = scored[scored.length - 1][1];
   paint(new Map(scored.map(([c, d]) => [c.id, 1 - (d - dmin) / (dmax - dmin)])));
-  const top = topDiverse(scored.map(([c]) => c));
   const dOf = new Map(scored.map(([c, d]) => [c.id, d]));
-  renderResults(target, top, c => matchPct(dOf.get(c.id)));
+  renderResults(target, scored.map(([c]) => c), c => matchPct(dOf.get(c.id)), h);
   $("sel-name").textContent = S.spot.name ? S.spot.name : "";
   trackOnce(`match/${S.home}/${S.target}`);
 }
 
 async function runVibe() {
-  const target = await loadCity(S.target);
+  const seq = ++runSeq;
+  const [target] = await Promise.all([loadCity(S.target), prepareGuide()]);
+  if (seq !== runSeq) return;
   const fs = VIBES.filter(v => S.vibes.has(v.k));
   if (!fs.length) {
-    paint(new Map()); pinLayer.clearLayers(); $("results").innerHTML = `<li class="empty">${t("pickVibe")}</li>`;
+    paint(new Map()); pinLayer.clearLayers(); startLayer.clearLayers(); $("more").hidden = true; $("results").innerHTML = `<li class="empty">${t("pickVibe")}</li>`;
     return;
   }
   // Geometric mean: a cell has to fit *every* chosen vibe, not just one of them.
   const sc = new Map(target.cells.map(c => [c.id, Math.exp(fs.reduce((s, v) => s + Math.log(0.02 + v.f(c)), 0) / fs.length)]));
   paint(sc);
-  const top = topDiverse([...target.cells].sort((a, b) => sc.get(b.id) - sc.get(a.id)));
-  renderResults(target, top, c => Math.round(100 * sc.get(c.id)));
+  renderResults(target, [...target.cells].sort((a, b) => sc.get(b.id) - sc.get(a.id)), c => Math.round(100 * sc.get(c.id)), null);
   $("sel-name").textContent = "";
 }
 
 const SMALL_TOWN = 200;
-function renderResults(city, top, pct) {
+// ranked: every cell, best first. home: the cell it is compared with, or null in mood mode.
+function renderResults(city, ranked, pct, home) {
+  let top = topDiverse(ranked), notes = [];
+  const pick = currentPick(), guide = guided() ? guidedAnswer(ranked, pct, pick.dir) : null;
+  if (guide) {
+    const mine = guide.list.map(o => o.c);
+    const rest = top.filter(c => !mine.some(o => o.id === c.id || (c.p >= 0 && o.p === c.p)));
+    notes = guide.list.map(({ c, dir }, i) => {
+      const traits = sharedTraits(home, c, dir);
+      return { kick: dir ? DIRS[dir][S.lang][1] : t(i ? "kickClosest" : "kickMain"), why: whyText(home, traits), but: catchText(home, c, traits), starts: startsNear(city, c, traits) };
+    });
+    top = pick.more ? [...mine, ...rest] : mine;
+    $("more").hidden = !rest.length;
+    $("more").textContent = t(pick.more ? "showLess" : "showMore");
+    $("more").onclick = () => { pick.more = !pick.more; renderResults(city, ranked, pct, home); };
+  } else $("more").hidden = true;
+  S.notes = notes;
   S.results = top; S.active = -1;
-  $("res-title").textContent = t(S.mode === "spot" ? "resSpot" : "resVibe");
+  $("res-title").textContent = t(guide ? "resGuide" : S.mode === "spot" ? "resSpot" : "resVibe");
   // Under ~200 hexes (Andorra, Ohrid, Kotor…) a town has too few distinct quarters to
   // mirror a big city closely (round-trip check, Dec 18): say so instead of overselling.
   $("small-note").hidden = city.cells.length >= SMALL_TOWN;
   $("small-note").textContent = t("smallTown");
   $("results").innerHTML = top.map((c, i) => {
-    const p = pct(c);
-    return `<li data-i="${i}" tabindex="0" role="button" aria-label="${i + 1}. ${esc(placeName(city, c) || "")} – ${p}%" style="--i:${i}">
+    const p = pct(c), g = notes[i];
+    return `<li data-i="${i}" class="${g ? (i ? "guide" : "guide lead") : ""}" tabindex="0" role="button" aria-label="${i + 1}. ${esc(placeName(city, c) || "")} – ${p}%" style="--i:${i}">
+      ${g ? `<span class="kick">${g.kick}</span>` : ""}
       <span class="num">${i + 1}</span>
       <span class="rname">${placeName(city, c) || "—"}${isSaved(c) ? " 💛" : ""}</span>
       <span class="pct">${p}%</span>
-      <span class="tags">${tags(c) || ""}</span>
+      ${g ? guideBody(g) : `<span class="tags">${tags(c) || ""}</span>`}
       <span class="acts">
         ${partnerLink("stays", city, c)}${partnerLink("tours", city, c)}
         <a class="nav" data-ev="directions" href="${gmaps(c)}" target="_blank" rel="noopener">${ico("route")}${t("navigate")}</a>
@@ -394,9 +439,10 @@ function renderResults(city, top, pct) {
           <button data-i="${i}" data-v="-1" aria-label="${t("voteDown")}" aria-pressed="${voteOf(c) === -1}">👎</button>
         </span>
       </span>
-    </li>`;
+    </li>${g && !i ? steerRow(guide, pick) : ""}`;
   }).join("");
-  $("results").querySelectorAll("li").forEach(li => li.onclick = e => { if (!e.target.closest(".acts")) focus(+li.dataset.i); });
+  if (guide) wireSteer(pick, () => renderResults(city, ranked, pct, home));
+  $("results").querySelectorAll("li[data-i]").forEach(li => li.onclick = e => { if (!e.target.closest(".acts, .starts a")) focus(+li.dataset.i); });
   $("results").querySelectorAll(".acts a[data-ev]").forEach(a => a.onclick = () => track(`${a.dataset.ev}/${S.target}`));
   $("results").querySelectorAll(".mkcard").forEach(b => b.onclick = () => openCard(city, S.results[+b.dataset.i], pct(S.results[+b.dataset.i])));
   $("results").querySelectorAll(".vote button").forEach(b => b.onclick = () => {
@@ -413,11 +459,44 @@ function renderResults(city, top, pct) {
     nm.textContent = (placeName(city, c) || "—") + (on ? " 💛" : "");
     if (on) { toast(t("savedToast")); track(`save/${S.target}`); }
   });
-  pins(top, { names: top.map(c => placeName(city, c)) });
+  // A phone has little map left above the sheet: show our pick and its surroundings, not the whole city.
+  pins(top, { names: top.map(c => placeName(city, c)), fit: guide && isMobile() ? [top[0], ...notes[0].starts] : top });
   reflect();
   S.demo = { trip: placeName(city, top[0]), pct: pct(top[0]) };
   // Desktop has room to show the best twin's actions straight away; the map stays on the overview.
   if (!isMobile()) { $("results").firstElementChild?.classList.add("on"); pinLayer.getLayers()[0]?.getElement()?.classList.add("on"); }
+  drawStarts(0);
+}
+
+// Reasons, the honest difference and where to start, inside a result card.
+function guideBody(g) {
+  return `<span class="gwhy">${g.why}</span>${g.but ? `<span class="gbut">${g.but}</span>` : ""}
+    ${g.starts.length ? `<span class="starts"><b>${t("startAt")}</b>${g.starts.map(s =>
+      `<a href="${gmaps(s)}" target="_blank" rel="noopener"><i aria-hidden="true">${s.e}</i><span>${esc(s.label)}<small>${esc(s.why)}</small></span></a>`).join("")}</span>` : ""}`;
+}
+// Small dots on the map for the starting places of the open card.
+function drawStarts(i) {
+  startLayer.clearLayers();
+  for (const s of S.notes?.[i]?.starts || []) {
+    L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "start-pin", html: s.e, iconSize: [28, 28] }), title: s.label, keyboard: false, zIndexOffset: -100 })
+      .bindTooltip(`<b>${esc(s.label)}</b>${esc(s.why)}`, { className: "tip", direction: "top", offset: [0, -14] }).addTo(startLayer);
+  }
+}
+// "Make it calmer / greener…": the visitor shapes the answer; tapping again returns to ours.
+// Only directions with a good enough match are offered.
+function steerRow(guide, pick) {
+  return guide.can.length ? `<li class="steer"><span id="steer-label">${t("steerLabel")}</span><span class="steer-chips" role="group" aria-labelledby="steer-label">${guide.can.map(d =>
+    `<button class="chip" data-d="${d}" aria-pressed="${pick.dir === d}">${DIRS[d][S.lang][0]}</button>`).join("")}</span></li>` : "";
+}
+function wireSteer(pick, redraw) {
+  $("results").querySelectorAll(".steer button").forEach(b => b.onclick = () => {
+    const d = b.dataset.d;
+    pick.dir = pick.dir === d ? null : d;
+    if (pick.dir) track(`steer/${d}/${S.target}`);
+    redraw(); writeHash();
+    $("results").querySelector(`[data-d="${d}"]`)?.focus({ preventScroll: true });
+    $("results").firstElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
 }
 
 // The one signature movement: the pin's reflection unfolds from the mirror line when new twins arrive.
@@ -558,6 +637,8 @@ function recommend(db) {
 
 let cityPinLayer = L.layerGroup();
 async function runNext() {
+  runSeq++;
+  $("more").hidden = true; startLayer.clearLayers();
   const db = await loadCityDB();
   renderBuckets(db);
   const recs = recommend(db);
@@ -609,9 +690,9 @@ async function runNext() {
 function focusCity(i) {
   S.active = i;
   const c = S.results[i];
-  document.querySelectorAll(".results li").forEach((li, j) => li.classList.toggle("on", j === i));
+  document.querySelectorAll(".results li[data-i]").forEach((li, j) => li.classList.toggle("on", j === i));
   // Bring the whole card (with its action row) into view once it has expanded.
-  setTimeout(() => document.querySelectorAll(".results li")[i]?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 350);
+  setTimeout(() => document.querySelectorAll(".results li[data-i]")[i]?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 350);
   pinLayer.getLayers().forEach((m, j) => m.getElement()?.classList.toggle("on", j === i));
   if (isMobile()) setSheet(false);
   map.flyTo(visibleCenter(c.lat, c.lon, 7), 7, { duration: 0.8 });
@@ -658,9 +739,12 @@ let TREND = null, trendOn = false;
 const trendLayer = L.layerGroup();
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
+async function loadTrending() {
+  return (TREND ??= await (await fetch("data/trending.json", { cache: "no-cache" })).json());
+}
 async function renderTrending(fly = false) {
   trendLayer.clearLayers();
-  if (!TREND) TREND = await (await fetch("data/trending.json", { cache: "no-cache" })).json();
+  await loadTrending();
   const list = TREND.cities[S.target] || [];
   $("trend-btn").setAttribute("aria-pressed", trendOn);
   // Only offer the button where we actually have a trending list.
@@ -733,6 +817,7 @@ function writeHash() {
     if (pick(1)) q.set("love", pick(1));
     if (pick(-1)) q.set("meh", pick(-1));
   }
+  if (S.mode !== "next" && guided() && currentPick().dir) q.set("d", S.pick.dir);
   if (trendOn) q.set("hot", "1");
   const sv = S.saved[S.target] || [];
   if (sv.length) q.set("sv", sv.map(x => `${x.lat.toFixed(4)},${x.lon.toFixed(4)},${x.n}`).join("|"));
@@ -755,6 +840,7 @@ function readHash() {
     for (const [key, v] of [["love", 1], ["meh", -1]])
       for (const n of (q.get(key) || "").split(",").filter(Boolean)) S.visited.set(n, v);
   }
+  if (DIRS[q.get("d")]) S.pick = { key: questionKey(), dir: q.get("d"), more: false };
   if (q.get("hot") === "1") trendOn = true;
   // Saved places travel with the link: merge them into this trip's list.
   if (q.get("sv")) {

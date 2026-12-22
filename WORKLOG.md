@@ -130,3 +130,12 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 ## Dec 22 – egy név: CityMirror (még nem éles)
 
 40. **Névváltás**: A tulajdonos döntése szerint magyarul is CityMirror az oldal neve. Átírva az alkalmazásban, a Rólunk oldalon, a Híres ikrek lapjain, a megosztási képen és a telefonos ikon nevében. A repó és a jelenlegi cím a domain megvételéig marad.
+
+## Dec 22 – határozottabb, mégis alakítható ajánlás (próba, nem éles)
+
+41. **Egy ajánlás öt egyforma találat helyett**, hat úti célnál (Budapest, London, Berlin, Párizs, Róma, Barcelona). A kód: `web/guide.js`.
+    - **Fő ajánlás**: megmondja, miben hasonlít az otthoni helyre, és miben más.
+    - **Két másik irány** ugyanarra a kérdésre, például nyugisabb és kevésbé turistás. Gombbal bármelyik fő ajánlássá tehető, a link is megőrzi. Csak olyan irány látszik, amelyre van elég jó találat.
+    - **Kezdőpontok**: két-három név szerinti hely. Az utcáknál megszámolt helyek állnak („12 bár nagyjából 400 méteren”), a látnivalók ismertségét az OSM-fordítások száma becsli. Forrás: `pipeline/starts.py`.
+    - **Olcsóbb irány nincs**, mert környékenkénti áradatunk nincs.
+    - A korábbi öt találat többi tagja a „Mutass még hasonlókat” gomb alatt van, a Híres ikrek linkjei ezért ott is mutathatnak rá.

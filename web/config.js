@@ -1,6 +1,8 @@
 // Site settings that depend on outside accounts. Everything here is public.
 // Empty values are safe: no visitor counting, and partner links work as ordinary links.
 const CONFIG = {
+  // Trip cities with the guided answer (guide.js). Each needs data/starts/<city>.json from pipeline/starts.py.
+  guided: ["budapest", "london", "berlin", "paris", "rome", "barcelona"],
   // GoatCounter site code ("citymirror" for citymirror.goatcounter.com). Empty = nothing is counted.
   goatcounter: "",
   // {q} = "neighbourhood, city". When a partner agreement starts, put the tracked link in `url`
