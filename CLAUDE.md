@@ -40,5 +40,5 @@ near 0.3 because they have too few distinct quarters; that is a limit, not a bug
 
 ## Open threads
 - Zagreb still uses its old, smaller box: Overpass returned 504 both times.
-- No trending places yet for many cities; Copenhagen, Milan, Munich and Stockholm had no well-sourced ones.
+- Trending covers 29 of 90 cities. Searched without a well-sourced place: Copenhagen, Stockholm, Warsaw, Krakow (the Colourful Stairs may have faded), Naples, Athens. Les Goudes (Marseille) is well sourced but lies outside the city box.
 - Auto-picked starting spots are only hand-checked for the bigger cities.

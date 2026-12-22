@@ -103,3 +103,8 @@
 32. **Zágráb:** az új határral az adatszerver kétszer is 504-es hibát adott, ezért a régi határ maradt. Az új számítással így is 0,75.
 
 Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `data/roundtrip_v2.txt`.
+
+## Dec 22 – felkapott helyek, 3. kör
+
+33. **Felkapott**: 14 új város, 16 hely (Porto, Velence, Bukarest, Rotterdam, Pozsony, Palermo, Reykjavík, Milánó, Zürich, Hamburg, Manchester, Brugge, Helsinki, München) → összesen 29 város, 64 hely.
+    Kimaradt, mert nem volt elég jó forrás: Koppenhága, Stockholm, Varsó, Nápoly, Athén. Krakkóban a színes lépcső a források szerint megkopott; Marseille-ben Les Goudes kívül esik a város határán.
