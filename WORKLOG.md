@@ -108,3 +108,13 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 
 33. **Felkapott**: 14 új város, 16 hely (Porto, Velence, Bukarest, Rotterdam, Pozsony, Palermo, Reykjavík, Milánó, Zürich, Hamburg, Manchester, Brugge, Helsinki, München) → összesen 29 város, 64 hely.
     Kimaradt, mert nem volt elég jó forrás: Koppenhága, Stockholm, Varsó, Nápoly, Athén. Krakkóban a színes lépcső a források szerint megkopott; Marseille-ben Les Goudes kívül esik a város határán.
+
+## Dec 22 – új arculat hatás alapján (még nem éles)
+
+34. **A panel maga a tükör**: felül koralszínben az otthon és a választásaid, alul ibolyában az ikerhelyek, középen a gombostű és a tükörképe.
+    - **Szín**: minden színnek egy jelentése van. A régi öt rangszín kikerült; az első találat tömör, a többi visszafogott. A piros hőtérkép ibolya lett, mert a piros veszélyt is jelenthet, a kék a víz, a zöld a park.
+    - **Olvashatóság**: a régi feliratok kontrasztja 1,6–3,5 volt, az újaké legalább 5,3 (elvárás: 4,5).
+    - **Mozgás**: kikerültek a végtelenített animációk; a tükörkép új találatnál egyszer kihajlik.
+    - **Elrendezés**: gépen az első találat nyitva van; a „Szállások itt” a fő gomb, a többi halkabb.
+    - **Betű**: Gabarito + Figtree. **Ikonok**: a gombokon egységes vonalas ikonok, az emojik a tartalomban maradtak.
+    - Az üdvözlő ablak valódi ikerpárt mutat. Új ikon, megosztási kép és ikerkártya-színek.

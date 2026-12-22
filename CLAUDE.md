@@ -11,6 +11,8 @@ Talk to the owner in Hungarian. Code, comments, README and commits are in Englis
 - Three modes: 📍 Helyem (`spot`), ✨ Hangulat (`vibe`), 💘 Városmatch (`next`, city recommender). Plus 🔥 Felkapott (trending).
 - Every UI string exists in English and Hungarian, in natural Hungarian (vowel harmony helpers are in `app.js`).
 - Look: modern, clean, friendly, uplifting, playful, on a calm Apple-Maps-like base map. The logo is a pin and its reflection.
+- Colour has one meaning each: coral = home / what the visitor chooses, violet = the trip / what we find, yellow = special (trending, saved). No rank rainbow.
+- Motion answers an action and stops; no endless animations. Controls use the line icons in `index.html`, emoji stay in the content. Text contrast is at least 4.5:1.
 - Be honest about limits: towns under 200 cells show a "small town" note.
 
 ## Layout
