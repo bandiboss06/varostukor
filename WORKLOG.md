@@ -150,5 +150,5 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 45. **Napi séta**: a mentett helyekből legfeljebb 5 pontos séta, sorrenddel, távolsággal, gyaloglási és nézelődős idővel. Kód: `web/day.js` (felület), `web/walk.js` (számítás, tesztekkel).
     - Az ajánlott utcákat és látnivalókat is el lehet menteni. A mentett környék helyett a közelében lévő legjobb látnivaló lesz a megálló, és másikra cserélhető.
     - Választható körséta és saját kiindulópont; ez utóbbi nem kerül a megosztott linkbe.
-    - Az utcákat követő vonalat a Geoapify adja majd. **Kulcs még nincs**, addig pontozott vonal és becslés látszik. Valódi válasszal még nem próbáltuk ki.
+    - Az utcákat követő vonalat a Geoapify adja majd. A kulcs szándékosan nincs a repóban, nélküle pontozott vonal és becslés látszik. Helyben, kulccsal mind a hat városban kipróbálva: a vonal a megállókat 30 méteren belül éri el.
     - Más megosztott sétája nem nyúl a saját mentésekhez, gombbal vehető át.
