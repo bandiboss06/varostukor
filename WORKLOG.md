@@ -144,3 +144,11 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 43. **Fotók a megállókhoz** a Wikimedia Commonsból (`pipeline/photos.py`), csak üzleti célra is használható licenccel, a szerző és a licenc feltüntetésével. Képlista: Berlin 268, Párizs 205, London 171, Barcelona 153, Róma 85, Budapest 76 hely. A lekérdezés a repó címét adja meg kapcsolatként.
     - A képtár a felhős gépről a tömeges képletöltést így is visszautasítja, ezért a képek többségét még senki nem nézte át. A fájlnév alapján nem odaillőket (festmény, tüntetés, személy, archív kép) a `pipeline/photos_skip.json` zárja ki. Élesítés előtt át kell nézni őket.
 44. **Hiba javítva**: beágyazott keretben (`about:srcdoc`, így nyílik meg a próbafájl a Claude felületén) a böngésző nem engedi a cím módosítását, ezért a `writeHash()` hibát dobott. Most csendben kihagyja; a rendes oldalon a cím továbbra is frissül.
+
+## Dec 23 – Napi séta (a hat próbavárosban, nem éles)
+
+45. **Napi séta**: a mentett helyekből legfeljebb 5 pontos séta, sorrenddel, távolsággal, gyaloglási és nézelődős idővel. Kód: `web/day.js` (felület), `web/walk.js` (számítás, tesztekkel).
+    - Az ajánlott utcákat és látnivalókat is el lehet menteni. A mentett környék helyett a közelében lévő legjobb látnivaló lesz a megálló, és másikra cserélhető.
+    - Választható körséta és saját kiindulópont; ez utóbbi nem kerül a megosztott linkbe.
+    - Az utcákat követő vonalat a Geoapify adja majd. **Kulcs még nincs**, addig pontozott vonal és becslés látszik. Valódi válasszal még nem próbáltuk ki.
+    - Más megosztott sétája nem nyúl a saját mentésekhez, gombbal vehető át.

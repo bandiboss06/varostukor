@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Figtree:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
 <!-- line icons for the controls; emoji stay in the content (tags, moods, flags) -->
@@ -114,6 +114,7 @@
     <path class="seam-mirror" d="M14 23c-5 3.5-9 7.2-9 11.5 0 4.5 4 7.5 9 7.5s9-3 9-7.5c0-4.3-4-8-9-11.5z"/>
     <circle cx="14" cy="9.5" r="2.8" fill="#fff1ea"/><circle class="seam-mirror" style="fill:#f1effc" cx="14" cy="34.5" r="2.8"/>
   </svg>
+  <button class="day-btn" id="day-btn" hidden></button>
   <div class="results-head">
     <span id="res-title"></span>
     <span class="sel" id="sel-name"></span>
@@ -122,6 +123,7 @@
   <ol class="results" id="results"></ol>
   <button class="more" id="more" hidden></button>
   <p class="small-note" id="small-note" hidden></p>
+  <section class="day" id="day" hidden></section>
   <div class="note"><span data-i18n="note"></span><br><a id="l-twins" href="twins/"></a> · <a id="l-about" href="about.html"></a></div>
   </div>
 </section>
@@ -131,7 +133,7 @@
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
 <script src="mapstyle.js?v=5"></script>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="card.js?v=2"></script>
 <div class="toast" id="toast" role="status"></div>
 <dialog class="photo-dlg" id="photo-dlg" aria-labelledby="photo-title">
@@ -166,7 +168,9 @@
     <button id="intro-go" data-i18n="introGo"></button>
   </div>
 </div>
-<script src="guide.js?v=2"></script>
-<script src="app.js?v=52"></script>
+<script src="guide.js?v=3"></script>
+<script src="walk.js?v=1"></script>
+<script src="day.js?v=1"></script>
+<script src="app.js?v=53"></script>
 </body>
 </html>

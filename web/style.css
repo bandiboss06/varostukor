@@ -378,3 +378,41 @@ body.loading::after { content: ""; position: fixed; top: 0; left: 0; height: 4px
   .acts .nav, .acts .save, .acts .mkcard { min-height: 42px; }
   .vote button { width: 42px; height: 42px; }
 }
+
+/* ---------- the day walk (v43) ---------- */
+.day-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 0; border-radius: var(--r-ctl); cursor: pointer; background: var(--sun); color: var(--ink); font-weight: 700; transition: background .15s; }
+.day-btn:hover { background: #ffd566; }
+.day-btn:disabled { background: #fff3cf; font-weight: 600; font-size: 14px; cursor: default; }
+.stoprow { display: flex; align-items: center; gap: 4px; }
+.stoprow .stop { flex: 1; min-width: 0; margin-right: 0; }
+.starts .keep { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--trip); }
+.starts .keep:hover { background: var(--trip-soft); }
+.keep[aria-pressed="true"] .ico { fill: var(--sun); }
+.day-open .you, .day-open .seam, .day-open .day-btn, .day-open .results-head, .day-open .results, .day-open .more, .day-open .small-note, .day-open .trend-btn { display: none; }
+.day-picking #map { cursor: crosshair; }
+.day { display: flex; flex-direction: column; gap: 12px; }
+.day p, .day h2, .day h3 { margin: 0; }
+.day h2 { font: 600 27px/1.12 var(--display); }
+.day h3 { font: 600 16px/1.2 var(--display); }
+.day button { cursor: pointer; }
+.dtop { display: flex; align-items: center; justify-content: space-between; }
+.dtop [data-act="close"] { min-height: 40px; margin-left: -10px; padding: 6px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--trip); font-weight: 700; }
+.dtop [data-act="close"]:hover { background: var(--trip-line); }
+.dsum { display: grid; gap: 2px; font-size: 15px; }
+.dsum b { font: 600 19px/1.25 var(--display); }
+.dlong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: var(--r-ctl); background: #fff3cf; font-size: 14px; font-weight: 600; }
+.dlong button { min-height: 36px; padding: 6px 11px; border: 0; border-radius: 10px; background: var(--sun); font-weight: 700; text-align: left; }
+.dopts, .dextras { display: flex; flex-wrap: wrap; gap: 8px; }
+.dextra { max-width: 100%; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+.dlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dstop { padding: 10px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--trip-line); }
+.dgo { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; }
+.dgo b { display: block; line-height: 1.25; }
+.dgo small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.dacts { display: flex; flex-wrap: wrap; gap: 2px; margin: 6px 0 -4px -4px; }
+.dacts button { min-height: 36px; padding: 5px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--trip); font-size: 13.5px; font-weight: 600; }
+.dacts button:hover { background: var(--trip-soft); }
+.day .walk, .dmain { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border: 0; border-radius: var(--r-ctl); background: var(--trip); color: #fff; font-weight: 700; text-decoration: none; }
+.day .walk:hover, .dmain:hover { background: var(--trip-deep); }
+@media (max-width: 720px) { .day-open .stop-pin > b { display: none; } } /* no room: the names are in the list */
+.dnote, .dwithout { font-size: 13px; color: var(--muted); }

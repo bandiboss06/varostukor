@@ -119,6 +119,8 @@ const SIGHT = {
   market: ["🧺", "market", "piac"], green: ["🌳", "green space", "zöldterület"],
 };
 const upper = s => s.charAt(0).toUpperCase() + s.slice(1);
+// The name of a row of `sights` in the visitor's language, in Latin letters.
+const sightLabel = (x, cc) => upper((S.lang === "hu" ? x[2] : x[1])?.replace(/^az? /, "") || latin(x[0], cc));
 
 // Up to four named places within a short walk: the fullest streets for what the two places share,
 // a trending place if one is near, and sights (one we can show a photo of goes first).
@@ -140,8 +142,7 @@ function startsNear(city, c, traits) {
   const sight = kinds => {
     const o = near(sights.filter(s => !kinds || kinds.includes(s[5])), 0.8, s => ({ lat: s[3], lon: s[4] }), s => Math.log(s[6]));
     if (!o) return null;
-    const name = (S.lang === "hu" ? o.x[2] : o.x[1])?.replace(/^az? /, "");
-    return { n: o.x[0], label: upper(name || latin(o.x[0], cc)), e: SIGHT[o.x[5]][0], why: SIGHT[o.x[5]][L], ...o.p };
+    return { n: o.x[0], label: sightLabel(o.x, cc), e: SIGHT[o.x[5]][0], why: SIGHT[o.x[5]][L], ...o.p };
   };
   const mine = [...new Set(traits.map(tr => STREET_OF[tr.k]).filter(Boolean))], sees = traits.map(tr => SIGHT_OF[tr.k]).filter(Boolean);
   if (mine.length) add(street([mine[0]]));

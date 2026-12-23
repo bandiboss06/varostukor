@@ -27,6 +27,11 @@ const T = {
     unlike: l => `Unlike home: ${l}.`, noDiff: "We see no big difference in the data.", weakMood: l => `Weaker here: ${l}.`,
     expectTourists: "Expect a touristy area with many hotels and sights.", expectQuiet: "A quiet area, with places further apart.",
     walk: (n, m) => n > 1 ? `A walk with ${n} stops, about ${m} min` : "Start here", openWalk: "Open the walk in Google Maps", among: l => `Among them: ${l}`, photo: "Photo", photos: "Photos", enlarge: n => `Larger photo: ${n}`, onStreet: (n, w) => `${n} ${w} within about 400 m`, showMore: "Show more like this", showLess: "Show fewer",
+    dayBtn: n => `Day walk (${n} stops)`, dayMore: "Save one more place for a day walk", dayTitle: "Day walk", daySharedTitle: "Shared walk", dayBack: "Back", dayShare: "Share this walk",
+    dayStops: n => `${n} ${n === 1 ? "stop" : "stops"}`, about5: "about", dayWalk: x => `Walking: about ${x}`, dayTotal: x => `With visits: about ${x}`, dayUnits: ["h", "min"],
+    dayVisits: "Visits are counted as half an hour a stop.", dayEst: "The distance is an estimate; the line only shows the order.", dayDown: "The route planner can't be reached right now, so the distance is an estimate and the line only shows the order.", dayWait: "Finding the way along the streets…",
+    dayFew: "Put back at least two stops.", dayLong: "That's a long walk.", dayLeave: n => `Leave out ${n}`, dayLoop: "Round trip", dayStart: "My own start", dayTap: "Tap the map…", dayTapToast: "Tap the map where you start", dayOwn: "My own start", dayNoStart: "Remove my own start",
+    dayFrom: n => `From your saved area: ${n}`, dayOther: "Another sight", dayFirst: "Make it first", dayDrop: "Leave out", dayExtra: "More from your saved places", dayWithout: l => `No well-known sight nearby, so left out: ${l}.`, dayTake: "Add to my saved places",
     about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
   },
   hu: {
@@ -54,6 +59,11 @@ const T = {
     unlike: l => `Más, mint otthon: ${l}.`, noDiff: "Nagy különbséget nem látunk az adatokban.", weakMood: l => `Ebben gyengébb: ${l}.`,
     expectTourists: "Turistás környék, sok szállodával és látnivalóval.", expectQuiet: "Csendes környék, a helyek távolabb vannak egymástól.",
     walk: (n, m) => n > 1 ? `Séta ${n} megállóval, kb. ${m} perc` : "Innen indulj", openWalk: "Séta megnyitása a Google Térképen", among: l => `Köztük: ${l}`, photo: "Fotó", photos: "Fotók", enlarge: n => `Nagyobb kép: ${n}`, onStreet: (n, w) => `${n} ${w} nagyjából 400 méteren`, showMore: "Mutass még hasonlókat", showLess: "Mutass kevesebbet",
+    dayBtn: n => `Napi séta (${n} megálló)`, dayMore: "Ments még egy helyet a Napi sétához", dayTitle: "Napi séta", daySharedTitle: "Megosztott séta", dayBack: "Vissza", dayShare: "Séta megosztása",
+    dayStops: n => `${n} megálló`, about5: "kb.", dayWalk: x => `Gyaloglás: kb. ${x}`, dayTotal: x => `Nézelődéssel: kb. ${x}`, dayUnits: ["óra", "perc"],
+    dayVisits: "A nézelődésnél megállónként fél órával számolunk.", dayEst: "A távolság becslés, a vonal csak a sorrendet mutatja.", dayDown: "Az útvonaltervező most nem érhető el, ezért a távolság becslés, a vonal csak a sorrendet mutatja.", dayWait: "Keressük az utat az utcákon…",
+    dayFew: "Tegyél vissza legalább két megállót.", dayLong: "Ez hosszú séta.", dayLeave: n => `Hagyjuk ki: ${n}`, dayLoop: "Körséta", dayStart: "Saját kiindulópont", dayTap: "Koppints a térképre…", dayTapToast: "Koppints a térképen oda, ahonnan indulsz", dayOwn: "Saját kiindulópont", dayNoStart: "Saját kiindulópont törlése",
+    dayFrom: n => `A mentett környéked: ${n}`, dayOther: "Másik látnivaló", dayFirst: "Legyen az első", dayDrop: "Kihagyom", dayExtra: "Még a mentéseidből", dayWithout: l => `Nincs ismert látnivaló a közelében, ezért kimaradt: ${l}.`, dayTake: "Átveszem a mentéseim közé",
     about: "Rólunk", aboutUrl: "rolunk.html", twins: "Híres ikrek", twinsUrl: "ikrek/",
   },
 };
@@ -445,6 +455,12 @@ function renderResults(city, ranked, pct, home) {
   if (guide) wireSteer(pick, () => renderResults(city, ranked, pct, home));
   $("results").querySelectorAll("li[data-i]").forEach(li => li.onclick = e => { if (!e.target.closest(".acts, .starts, .hero")) focus(+li.dataset.i); });
   $("results").querySelectorAll(".stop").forEach(b => b.onclick = () => showStop(+b.closest("li").dataset.i, +b.dataset.s));
+  $("results").querySelectorAll(".keep").forEach(b => b.onclick = () => {
+    const s = notes[+b.closest("li").dataset.i].starts[+b.dataset.s];
+    toggleSave(s, s.label, { p: 1, e: s.e, o: s.n });
+    b.setAttribute("aria-pressed", isSaved(s));
+    if (isSaved(s)) { toast(t("savedToast")); track(`save-stop/${S.target}`); }
+  });
   $("results").querySelectorAll(".hero").forEach(b => b.onclick = () => openPhoto(notes[+b.closest("li").dataset.i].starts[+b.dataset.s]));
   $("results").querySelectorAll(".walk").forEach(a => a.onclick = () => track(`walk/${S.target}`));
   $("results").querySelectorAll(".acts a[data-ev]").forEach(a => a.onclick = () => track(`${a.dataset.ev}/${S.target}`));
@@ -479,8 +495,9 @@ function guideBody(g) {
   return `${lead ? `<button class="hero" data-s="${st.indexOf(lead)}" aria-label="${esc(t("enlarge")(lead.label))}"><img src="${esc(photoUrl(lead.photo))}" alt="" loading="lazy"><b>${st.indexOf(lead) + 1}. ${esc(lead.label)}</b></button>` : ""}
     <span class="gwhy">${g.why}</span>${g.but ? `<span class="gbut">${g.but}</span>` : ""}
     ${st.length ? `<span class="starts"><b>${t("walk")(st.length, walkMin(st))}</b>${st.map((s, j) =>
-      `<button class="stop" data-s="${j}"><span class="thumb"><i aria-hidden="true">${s.e}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="" loading="lazy">` : ""}<em>${j + 1}</em></span>
-        <span>${esc(s.label)}<small>${esc(s.why)}</small>${s.among ? `<small>${esc(s.among)}</small>` : ""}</span></button>`).join("")}
+      `<span class="stoprow"><button class="stop" data-s="${j}"><span class="thumb"><i aria-hidden="true">${s.e}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="" loading="lazy">` : ""}<em>${j + 1}</em></span>
+        <span>${esc(s.label)}<small>${esc(s.why)}</small>${s.among ? `<small>${esc(s.among)}</small>` : ""}</span></button>
+        <button class="keep" data-s="${j}" aria-pressed="${isSaved(s)}" title="${t("save")}" aria-label="${esc(`${t("save")}: ${s.label}`)}">${ico("heart")}</button></span>`).join("")}
       <a class="walk" href="${esc(st.length > 1 ? walkUrl(st) : gmaps(st[0]))}" target="_blank" rel="noopener">${ico("route")}${t("openWalk")}</a>
       ${shot.length ? `<small class="credits">${t("photos")}: ${shot.map(s => creditOf(s.photo)).join("; ")}</small>` : ""}</span>` : ""}`;
 }
@@ -513,12 +530,12 @@ function drawStarts(i) {
   const mid = st.reduce((s, p) => s + p.lon, 0) / st.length;
   st.forEach((s, j) => {
     // Names point away from the middle of the walk, so they rarely cover each other.
-    L.marker([s.lat, s.lon], { icon: L.divIcon({ className: `stop-pin${s.lon < mid ? " left" : ""}`, iconSize: [44, 44],
-      html: `<span class="thumb"><i>${s.e}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="">` : ""}<em>${j + 1}</em></span><b>${esc(s.label)}</b>` }),
-      title: `${j + 1}. ${s.label}`, zIndexOffset: 400, riseOnHover: true })
+    L.marker([s.lat, s.lon], { icon: stopIcon(s, j, s.lon < mid), title: `${j + 1}. ${s.label}`, zIndexOffset: 400, riseOnHover: true })
       .on("click", () => showStop(i, j)).addTo(startLayer);
   });
 }
+const stopIcon = (s, j, left) => L.divIcon({ className: `stop-pin${left ? " left" : ""}`, iconSize: [44, 44],
+  html: `<span class="thumb"><i>${s.e}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="">` : ""}<em>${j + 1}</em></span><b>${esc(s.label)}</b>` });
 const walkRenderer = L.svg({ padding: 0.5 });
 const fitWalk = i => {
   const st = S.notes[i].starts, c = S.results[i];
@@ -822,15 +839,18 @@ S.saved = {};
 try { S.saved = JSON.parse(localStorage.getItem("cm-saved") || "{}"); } catch (e) {}
 const savedKey = c => `${c.lat.toFixed(4)},${c.lon.toFixed(4)}`;
 const isSaved = c => (S.saved[S.target] || []).some(x => x.k === savedKey(c));
-function toggleSave(c, name) {
+const storeSaved = () => { try { localStorage.setItem("cm-saved", JSON.stringify(S.saved)); } catch (e) {} };
+// extra: {p: 1, e: emoji, o: name in the data} for a concrete place; an area is saved without it.
+function toggleSave(c, name, extra = {}) {
   const list = S.saved[S.target] = S.saved[S.target] || [];
   const k = savedKey(c), j = list.findIndex(x => x.k === k);
-  if (j >= 0) list.splice(j, 1); else list.push({ k, n: name || "", lat: c.lat, lon: c.lon });
-  try { localStorage.setItem("cm-saved", JSON.stringify(S.saved)); } catch (e) {}
+  if (j >= 0) list.splice(j, 1); else list.push({ k, n: name || "", lat: c.lat, lon: c.lon, ...extra });
+  storeSaved();
   renderSaved();
   writeHash();
 }
 function renderSaved() {
+  updateDayBtn();
   savedLayer.clearLayers();
   (S.saved[S.target] || []).forEach(x => {
     L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "saved-pin", html: "💛", iconSize: [26, 26] }), title: x.n, zIndexOffset: 300 })
@@ -840,6 +860,7 @@ function renderSaved() {
           <button class="unsave">${t("unsave")}</button></div>`;
         d.querySelector(".unsave").onclick = () => {
           map.closePopup(); toggleSave(x, x.n);
+          $("results").querySelectorAll(".keep").forEach(b => b.setAttribute("aria-pressed", isSaved(S.notes[+b.closest("li").dataset.i].starts[+b.dataset.s])));
           $("results").querySelectorAll("li[data-i]").forEach(li => {
             const c = S.results[+li.dataset.i];
             if (c && savedKey(c) === x.k) { const b = li.querySelector(".save"); b.querySelector("span").textContent = t("save"); b.setAttribute("aria-pressed", false); li.querySelector(".rname").textContent = x.n || "—"; }
@@ -868,7 +889,8 @@ function writeHash() {
   if (S.mode !== "next" && guided() && currentPick().dir) q.set("d", S.pick.dir);
   if (trendOn) q.set("hot", "1");
   const sv = S.saved[S.target] || [];
-  if (sv.length) q.set("sv", sv.map(x => `${x.lat.toFixed(4)},${x.lon.toFixed(4)},${x.n}`).join("|"));
+  if (Day.shared) { q.set("walk", Walk.encode(Day.shared)); if (Day.loop) q.set("loop", "1"); }  // a shared walk stays apart from the own places
+  else if (sv.length) q.set("sv", sv.map(x => `${x.lat.toFixed(4)},${x.lon.toFixed(4)},${x.p ? "~" : ""}${x.n}`).join("|"));  // ~ marks a place, not an area
   // an embedded copy (about:srcdoc) may not change its address; the page works without it
   try { history.replaceState(null, "", "#" + q.toString().replace(/%2C/g, ",")); } catch (e) {}
 }
@@ -891,6 +913,10 @@ function readHash() {
   }
   if (DIRS[q.get("d")]) S.pick = { key: questionKey(), dir: q.get("d"), more: false };
   if (q.get("hot") === "1") trendOn = true;
+  if (q.get("walk")) {
+    const stops = Walk.decode(q.get("walk"));
+    if (stops.length > 1) Object.assign(Day, { shared: stops, loop: q.get("loop") === "1", open: true, city: S.target });
+  }
   // Saved places travel with the link: merge them into this trip's list.
   if (q.get("sv")) {
     const list = S.saved[S.target] = S.saved[S.target] || [];
@@ -899,7 +925,10 @@ function readHash() {
       const lat = +la, lon = +lo;
       if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
       const k = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-      if (!list.some(x => x.k === k)) list.push({ k, n: rest.join(",").slice(0, 80), lat, lon });
+      if (!list.some(x => x.k === k)) {
+        const n = rest.join(",");
+        list.push({ k, n: n.replace(/^~/, "").slice(0, 80), lat, lon, ...(n.startsWith("~") ? { p: 1 } : {}) });
+      }
     }
     try { localStorage.setItem("cm-saved", JSON.stringify(S.saved)); } catch (e) {}
   }
@@ -924,15 +953,24 @@ async function copyText(text) {
 $("share").onclick = async () => {
   writeHash();
   track(`share/${S.mode}`);
-  const url = location.href;
+  shareUrl(location.href);
+};
+async function shareUrl(url) {
   if (navigator.share && isMobile()) {
     try { await navigator.share({ title: t("brand"), url }); return; } catch (e) { if (e.name === "AbortError") return; }
   }
   if (await copyText(url)) toast(t("copied"));
   else toast(url);
-};
+}
 
-function run() { renderTrending(); setTimeout(writeHash, 0); return S.mode === "spot" ? runSpot() : S.mode === "vibe" ? runVibe() : runNext(); }
+$("day-btn").onclick = openDay;
+map.on("click", dayMapClick);
+function run() {
+  if (Day.open) { setTimeout(writeHash, 0); return loadSights(S.target).then(() => { if (Day.open) renderDay(); }); }
+  renderTrending(); updateDayBtn();
+  setTimeout(writeHash, 0);
+  return S.mode === "spot" ? runSpot() : S.mode === "vibe" ? runVibe() : runNext();
+}
 
 // ---------- UI ----------
 function renderStatic() {
@@ -1095,6 +1133,7 @@ $("swap").onclick = swapCities;
 async function setTarget(key) {
   const prev = S.target;
   S.target = key;
+  if (Day.open && Day.city !== key) closeDay();
   saveRoute();
   renderStatic();
   document.body.classList.add("loading");

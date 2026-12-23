@@ -194,6 +194,9 @@ def main(*keys):
         out.write_text(json.dumps({"streets": streets, "sights": sorted(sights.values(), key=lambda s: (-s[6], s[0]))},
                                   separators=(",", ":"), ensure_ascii=False))
         print(f"{k}: {len(tiles)} tiles, {len(streets)} streets, {len(sights)} sights, {out.stat().st_size // 1024} KB", flush=True)
+    # The site offers the day walk where there is a list.
+    done = sorted(p.stem for p in (WEB / "starts").glob("*.json") if p.stem != "index")
+    (WEB / "starts" / "index.json").write_text(json.dumps(done))
 
 
 if __name__ == "__main__":
