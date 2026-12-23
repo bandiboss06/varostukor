@@ -152,3 +152,16 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
     - Választható körséta és saját kiindulópont; ez utóbbi nem kerül a megosztott linkbe.
     - Az utcákat követő vonalat a Geoapify adja majd. A kulcs szándékosan nincs a repóban, nélküle pontozott vonal és becslés látszik. Helyben, kulccsal mind a hat városban kipróbálva: a vonal a megállókat 30 méteren belül éri el.
     - Más megosztott sétája nem nyúl a saját mentésekhez, gombbal vehető át.
+
+## Dec 23 – Prémium kinézet (nem éles)
+
+46. **Az egész oldal új kinézetet kapott**, mert a tulajdonos szerint a régi nem volt elég szép és prémium. A korall és az ibolya maradt, de csak hangsúlynak.
+    - **Felületek**: fehér és halványszürke panel, finom árnyékok; eltűntek a barack- és levendulaszínű hátterek, a színes keretek és a sárga gomb.
+    - **Ikonok**: sehol nincs többé emoji, mindent egységes vonalas ikon jelöl (Lucide). A zászlók kerek képek, mert a Windows a zászlóemojit két betűként mutatja.
+    - **Betű**: Bricolage Grotesque és Instrument Sans, a saját oldalunkról töltve, így a betűszolgáltató nem kap adatot a látogatóról.
+    - **Ajánlás**: a hely neve és az egyezés felül, alatta a fotó a kártya teljes szélességében, a megállókat pontozott vonal fűzi össze.
+    - **Napi séta**: táv, gyaloglás és teljes idő egy sorban; a megállók műveletei kis ikongombok (súgószöveggel és felolvasható névvel).
+    - **Térkép**: halványabb alap, egy név helyenként (latin betűvel), vékonyabb útvonal, és hely a megállók nevének, hogy ne takarja ki őket a panel.
+    - **Mobil**: a panel kicsit magasabbra nyílik, így az ajánlás eleje is látszik.
+    - A megosztható kártya, az `og.png`, a bemutatkozó oldal és az ikeroldalak ugyanezt a kinézetet kapták.
+    - Ellenőrizve: 28 teszt, a Napi séta teljes böngészős próbája, 320, 375 és 1280 képpontos szélesség kilógó elem nélkül, a szövegszínek kontrasztja legalább 4,5:1.

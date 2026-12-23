@@ -77,12 +77,12 @@ PAGES = {
 CITY_HU = {"paris": "Párizs", "copenhagen": "Koppenhága", "rome": "Róma", "prague": "Prága", "vienna": "Bécs",
            "lisbon": "Lisszabon", "amsterdam": "Amszterdam"}
 # Labels and threshold as in app.js: tags().
-TAGS = {"cafe": ("☕ cafés", "☕ kávézók"), "bar": ("🍸 bars", "🍸 bárok"), "club": ("💃 clubs", "💃 klubok"),
-        "restaurant": ("🍽️ restaurants", "🍽️ éttermek"), "streetfood": ("🌮 street food", "🌮 street food"),
-        "culture": ("🎭 culture", "🎭 kultúra"), "history": ("🏛️ history", "🏛️ történelem"),
-        "landmark": ("⭐ sights", "⭐ látnivalók"), "alternative": ("🎨 indie", "🎨 alternatív"),
-        "fashion": ("🛍️ shopping", "🛍️ shopping"), "green": ("🌳 green", "🌳 zöld"), "water": ("🌊 waterside", "🌊 vízpart"),
-        "intensity": ("⚡ buzzing", "⚡ nyüzsgés")}
+TAGS = {"cafe": ("cafés", "kávézók"), "bar": ("bars", "bárok"), "club": ("clubs", "klubok"),
+        "restaurant": ("restaurants", "éttermek"), "streetfood": ("street food", "street food"),
+        "culture": ("culture", "kultúra"), "history": ("history", "történelem"),
+        "landmark": ("sights", "látnivalók"), "alternative": ("indie", "alternatív"),
+        "fashion": ("shopping", "shopping"), "green": ("green", "zöld"), "water": ("waterside", "vízpart"),
+        "intensity": ("buzzing", "nyüzsgés")}
 UI = {
     "en": dict(dir="twins", brand="CityMirror", other="Magyarul", q="Where is the {n} of other cities?",
                lead="These are the areas that feel most like {n} in {k} other European cities.",
@@ -154,9 +154,8 @@ def page_html(lang, title, desc, path, alt, body):
 <meta property="og:image" content="{SITE}og.png">
 <meta property="og:url" content="{SITE}{path}">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Figtree:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=43">
-<link rel="stylesheet" href="../pages.css?v=2">
+<link rel="stylesheet" href="../style.css?v=44">
+<link rel="stylesheet" href="../pages.css?v=3">
 </head>
 <body>
 <main class="page">

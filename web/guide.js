@@ -111,12 +111,12 @@ const photoUrl = ph => CONFIG.photoBase + ph[0];
 const STREET_OF = { bar: "bar", cafe: "cafe", restaurant: "food", streetfood: "food", alternative: "alt", fashion: "shop" };
 const SIGHT_OF = { culture: "culture", history: "history", landmark: "sight", green: "green", streetfood: "market" };
 const COUNTED = {
-  bar: ["🍸", "bars", "bár"], cafe: ["☕", "cafés", "kávézó"], food: ["🍽️", "places to eat", "étkezőhely"],
-  shop: ["🛍️", "fashion shops", "divatüzlet"], alt: ["🎨", "art, book and second-hand shops", "művészeti, könyves- és használtcikkbolt"],
+  bar: ["bar", "bars", "bár"], cafe: ["coffee", "cafés", "kávézó"], food: ["food", "places to eat", "étkezőhely"],
+  shop: ["bag", "fashion shops", "divatüzlet"], alt: ["art", "art, book and second-hand shops", "művészeti, könyves- és használtcikkbolt"],
 };
 const SIGHT = {
-  culture: ["🎭", "arts and culture", "kulturális hely"], history: ["🏛️", "historic sight", "történelmi hely"], sight: ["📸", "sight", "látnivaló"],
-  market: ["🧺", "market", "piac"], green: ["🌳", "green space", "zöldterület"],
+  culture: ["culture", "arts and culture", "kulturális hely"], history: ["history", "historic sight", "történelmi hely"], sight: ["camera", "sight", "látnivaló"],
+  market: ["basket", "market", "piac"], green: ["tree", "green space", "zöldterület"],
 };
 const upper = s => s.charAt(0).toUpperCase() + s.slice(1);
 // The name of a row of `sights` in the visitor's language, in Latin letters.
@@ -195,6 +195,6 @@ function whyText(home, traits) {
 function catchText(home, c, named) {
   if (home) { const d = contrasts(home, c, named); return d.length ? t("unlike")(joinWords(d)) : t("noDiff"); }
   const weak = VIBES.filter(v => S.vibes.has(v.k) && !hasTrait(TRAITS.find(tr => tr.k === VIBE_TRAIT[v.k]), c));
-  if (weak.length) return t("weakMood")(joinWords(weak.map(v => v[S.lang].replace(/^\S+ /, "").toLowerCase())));
+  if (weak.length) return t("weakMood")(joinWords(weak.map(v => v[S.lang].toLowerCase())));
   return touristy(c) > 0.62 ? t("expectTourists") : busy(c) < 0.4 ? t("expectQuiet") : "";
 }

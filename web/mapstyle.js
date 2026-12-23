@@ -1,28 +1,28 @@
-// A calm, minimal base map in the spirit of Apple Maps: warm cream land, soft green
-// parks, light blue water, white streets and quiet labels.
+// A quiet base map: near-white land, soft green parks, pale blue water, white streets and
+// grey labels, so that the pins, the photos and the walk are the only strong colours.
 // Built on OpenFreeMap's free "positron" vector style (no API key needed).
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 
 const PALETTE = {
-  land: "#f7f3ec",
-  residential: "#f2ede4",
-  park: "#d3eac4",
-  wood: "#cbe4bb",
-  water: "#a9d6f3",
-  waterLabel: "#4f8fbf",
-  building: "#ece6dc",
-  buildingLine: "#e2dbcf",
+  land: "#f5f4f1",
+  residential: "#f1f0ec",
+  park: "#dcead0",
+  wood: "#d3e4c6",
+  water: "#b9d9ea",
+  waterLabel: "#54849f",
+  building: "#ebe9e4",
+  buildingLine: "#e2e0da",
   street: "#ffffff",
-  streetCasing: "#ebe4d8",
+  streetCasing: "#e8e6e0",
   major: "#ffffff",
-  majorCasing: "#e6ddcf",
-  motorway: "#fde3a1",
-  motorwayCasing: "#f2cf7c",
-  rail: "#ddd5c8",
-  label: "#7d7590",
-  placeLabel: "#4e4762",
-  halo: "#fbf8f3",
+  majorCasing: "#e2dfd8",
+  motorway: "#f7ecd2",
+  motorwayCasing: "#e6d9ba",
+  rail: "#dcdad4",
+  label: "#7f7b88",
+  placeLabel: "#4a4555",
+  halo: "#faf9f7",
 };
 
 // Layers that add clutter without helping here.
@@ -55,6 +55,8 @@ function loadBaseStyle() {
 
         if (l.type === "symbol") {
           const isPlace = /^label_/.test(id), isWater = /water/.test(id);
+          // One name per place, in Latin letters: the second script only doubles the clutter.
+          if (/nonlatin/.test(JSON.stringify(l.layout?.["text-field"] || ""))) l.layout["text-field"] = ["coalesce", ["get", "name:latin"], ["get", "name"]];
           p["text-color"] = isWater ? P.waterLabel : isPlace ? P.placeLabel : P.label;
           p["text-halo-color"] = P.halo;
           p["text-halo-width"] = 1.4;

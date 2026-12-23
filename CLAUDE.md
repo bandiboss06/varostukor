@@ -12,14 +12,16 @@ Talk to the owner in Hungarian. Code, comments, README and commits are in Englis
 - Europe only: 90 cities (capitals + tourist magnets). Any of them can be home. Moscow, Minsk and Ankara are left out on purpose.
 - Three modes: 📍 Helyem (`spot`), ✨ Hangulat (`vibe`), 💘 Városmatch (`next`, city recommender). Plus 🔥 Felkapott (trending).
 - Every UI string exists in English and Hungarian, in natural Hungarian (vowel harmony helpers are in `app.js`).
-- Look: modern, clean, friendly, uplifting, playful, on a calm Apple-Maps-like base map. The logo is a pin and its reflection.
-- Colour has one meaning each: coral = home / what the visitor chooses, violet = the trip / what we find, yellow = special (trending, saved). No rank rainbow.
-- Motion answers an action and stops; no endless animations. Controls use the line icons in `index.html`, emoji stay in the content. Text contrast is at least 4.5:1.
+- Look (owner, Dec 23, 2026: "premium, aesthetic, easy to use, modern", nothing that looks cheap): white and quiet surfaces, soft depth instead of coloured fills and outlines, photos and the map carry the colour. The logo is a pin and its reflection.
+- Colour has one meaning each: coral = home / what the visitor chooses (a chosen chip, a saved heart), violet = the trip / what we find, amber = trending. Each is an accent, never a panel fill. No rank rainbow.
+- Motion answers an action and stops; no endless animations. No emoji anywhere on the page: icons come from the sprite in `index.html` (Lucide), flags from `web/flags`. Text contrast is at least 4.5:1.
 - Be honest about limits: towns under 200 cells show a "small town" note.
 
 ## Layout
 - `web/` is the site: `index.html`, `app.js`, `style.css`, `data/<city>.json`, `data/meta.json`, `data/cities.json`, `data/trending.json`. `web/v1/` is the old prototype.
 - `web/config.js` holds the partner links and the GoatCounter code (empty = no counting). `web/card.js` draws the shareable twin card.
+- `web/icons.js` turns the emoji in the data files into sprite icons (`DATA_ICON`); `tests/icons.test.js` fails if an icon, a flag or a mapping is missing.
+- Fonts are self-hosted in `web/fonts` (Bricolage Grotesque for headings, Instrument Sans for text; latin and latin-ext).
 - `web/guide.js` is the guided answer (one pick with reasons, two other directions, an honest difference, places to start). On trial for the trip cities in `CONFIG.guided`; the rest keep the list of five.
 - `web/data/starts/<city>.json` comes from `pipeline/starts.py` (OpenStreetMap via OpenFreeMap tiles; needs no `data/raw`, about 20 s of work per city). To add a city: run it, then add the key to `CONFIG.guided`.
 - `web/data/photos/<city>.json` comes from `pipeline/photos.py`: Wikimedia Commons photos for the stops, only with licences that allow commercial use, always shown with author and licence. Look at new photos before use; bad ones go in `pipeline/photos_skip.json`. The files stay on Wikimedia (`CONFIG.photoBase`).

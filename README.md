@@ -52,20 +52,20 @@ scores but not held-out ones (test 1.110 → 1.115 / 1.002 / 1.084), so the weig
 
 ## Business features (Dec 22)
 - Result cards link to places to stay and things to do nearby (`web/config.js`). They are ordinary links until a partner agreement exists.
-- 👍/👎 on results is stored in `localStorage["cm-votes"]`; with a GoatCounter code set, votes and other button presses are also counted, without cookies or coordinates.
-- 🖼️ turns a match into a 1080×1350 PNG to share (`web/card.js`).
+- Thumbs up/down on results is stored in `localStorage["cm-votes"]`; with a GoatCounter code set, votes and other button presses are also counted, without cookies or coordinates.
+- "Picture" turns a match into a 1080×1350 PNG to share (`web/card.js`).
 - `python pipeline/pages.py` builds 12 searchable "famous twins" pages per language from the site data, plus the sitemap.
 
 ## Small touches (Dec 18)
 - First visit shows a three-step intro (skipped for people arriving from a shared link); stored in `localStorage["cm-seen"]`.
-- Result cards and map tooltips show labelled tags ("🍸 bars · ⚡ buzzing") instead of bare emoji.
-- The selected card has a 🧭 Directions link (Google Maps, coordinates only).
-- City picker: arrow keys + Enter, a "no such city" message, and 🎲 Surprise me for the trip city.
+- Result cards and map tooltips show labelled tags (bars, buzzing) with line icons.
+- The selected card has a Directions link (Google Maps, coordinates only).
+- City picker: arrow keys + Enter, a "no such city" message, and Surprise me for the trip city.
 - Auto-picked starting spots (`export.py: auto_spots`) now look for the historic core by sight density and scale the distance penalty by city size, so they land on names visitors know.
 
 ## Round-trip check
 `python pipeline/roundtrip.py [home]` maps each starting spot of the home city into every ready city (top 1) and back (top 3), and counts how often it returns within 1.5 km. No hand labels needed, so it covers every city. Dec 18, home = Budapest, 25 cities: mean 0.73; weakest Dubrovnik/Venice 0.12 (small), Zagreb 0.25, Lisbon 0.38 (box half river), Florence 0.44.
-- ♡ Save: the selected card can be saved for the current trip city; saved places stay on the map as 💛 markers (localStorage `cm-saved`) and travel in share links as `sv=lat,lon,name|…`.
+- ♡ Save: the selected card can be saved for the current trip city; saved places stay on the map as heart markers (localStorage `cm-saved`) and travel in share links as `sv=lat,lon,name|…`.
 - A "?" button reopens the intro with a one-line note on the method and the OpenStreetMap data.
 - City loads retry 3× and fail with a friendly toast (the previous city is kept); a gradient bar shows while loading.
 - Share previews: `web/og.png` (source `pipeline/og/og.html`, rendered with headless Chrome), Open Graph tags and `web/icon.svg` favicon. `og:image` is an absolute URL, so change it if the site moves.
@@ -78,3 +78,6 @@ Pure within-city ranks stretched noise to the full 0–1 range in small towns. `
 with an absolute density scale (`ABS_MIX`) and categories 70% with a fixed location-quotient scale (`CAT_MIX`),
 picked from 12 variants over all 90 cities. Labelled hit@3 0.872 → 0.910, MRR 0.706 → 0.753; round-trip mean
 0.70 → 0.73 over 89 cities, cities below 0.5: 16 → 7.
+
+## Third-party files in the site
+Icons: [Lucide](https://lucide.dev) (ISC). Flags: [circle-flags](https://github.com/HatScripts/circle-flags) (MIT). Fonts: Bricolage Grotesque and Instrument Sans (SIL OFL). The licences are next to the files in `web/icons`, `web/flags` and `web/fonts`.

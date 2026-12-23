@@ -5,21 +5,21 @@ const T = {
   en: {
     brand: "CityMirror", from: "Home", to: "Trip",
     modeSpot: "My spot", modeVibe: "Mood", modeNext: "City match",
-    loved: "Cities I loved", notForMe: "Not my thing", optional: "optional", addCity: "+ Add a city",
-    popular: "Been to any of these?", resNext: "Your city matches ✨",
+    loved: "Cities I loved", notForMe: "Not my thing", optional: "optional", addCity: "Add a city",
+    popular: "Been to any of these?", resNext: "Your city matches",
     emptyTitle: "Which cities stole your heart?", emptyText: "Add at least one and we'll find its match.",
-    likeX: c => `Feels like ${c}`, trending: "Trending", watchTT: "▶ Watch on TikTok", source: "Source",
-    trendNote: d => `Spotted in articles & TikTok lists · ${d}`, explore: "Explore →", nextTag: "Which city is your <em>match</em>?",
+    likeX: c => `Feels like ${c}`, trending: "Trending", watchTT: "Watch on TikTok", source: "Source",
+    trendNote: d => `Spotted in articles & TikTok lists · ${d}`, explore: "Explore", nextTag: "Which city is your <em>match</em>?",
     introTitle: "Your favourite place has a twin", intro1: "Pick your home & your trip", intro2: "Tap a spot you love at home", intro3: "See its twin on the map",
     introGo: "Show me the map",
     tapHint: "Tap your favourite spot", resSpot: "Your twins", resVibe: "Go here",
-    pickVibe: "Pick a mood or two!", note: "Made with OpenStreetMap data 💛", smallTown: "🏘️ Small town: fewer distinct neighbourhoods, so matches are looser.",
-    tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet 🤷", navigate: "Directions", surprise: "Surprise me!", swapCities: "Swap cities", help: "How it works", save: "Save", saved: "Saved", unsave: "Remove", savedToast: "Saved for this trip 💛", introNote: "We compare what's around each spot (cafés, bars, parks, history…) using OpenStreetMap data, then find the most similar area. 💛", loadErr: "Oops, couldn't load that 🙈 Check your connection and try again.", share: "Share this view", copied: "Link copied! 🎉",
+    pickVibe: "Pick a mood or two!", note: "Made with OpenStreetMap data", smallTown: "Small town: fewer distinct neighbourhoods, so matches are looser.",
+    tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet", navigate: "Directions", surprise: "Surprise me!", swapCities: "Swap cities", help: "How it works", save: "Save", saved: "Saved", unsave: "Remove", savedToast: "Saved for this trip", introNote: "We compare what's around each spot (cafés, bars, parks, history…) using OpenStreetMap data, then find the most similar area.", loadErr: "Oops, couldn't load that. Check your connection and try again.", share: "Share this view", copied: "Link copied!",
     moreSoon: n => `${n} more cities on the way…`, soon: "soon",
     quiet: "quiet area", near: "near",
     stays: "Stays here", tours: "Things to do", ad: "ad", card: "Picture",
-    voteQ: "Good match?", voteUp: "Good match", voteDown: "Not a good match", voteThanks: "Thanks! 💛",
-    cardTitle: "Your twin card", cardSave: "Download", cardShare: "Share", close: "Close", cardErr: "Couldn't make the picture 🙈",
+    voteQ: "Good match?", voteUp: "Good match", voteDown: "Not a good match", voteThanks: "Thanks!",
+    cardTitle: "Your twin card", cardSave: "Download", cardShare: "Share", close: "Close", cardErr: "Couldn't make the picture",
     capSpot: "My favourite place", capTwin: "Its twin", capMood: "I'm in the mood for", capGo: "Where I'd go", cardCredit: "Data © OpenStreetMap contributors",
     resGuide: "Our pick", kickMain: "Start here", kickClosest: "The closest match", steerLabel: "Not quite it? Make it…",
     whySpot: l => `Like your place, it has ${l}.`, whyOverall: "Overall, this is the area most like your place.",
@@ -28,30 +28,30 @@ const T = {
     expectTourists: "Expect a touristy area with many hotels and sights.", expectQuiet: "A quiet area, with places further apart.",
     walk: (n, m) => n > 1 ? `A walk with ${n} stops, about ${m} min` : "Start here", openWalk: "Open the walk in Google Maps", among: l => `Among them: ${l}`, photo: "Photo", photos: "Photos", enlarge: n => `Larger photo: ${n}`, onStreet: (n, w) => `${n} ${w} within about 400 m`, showMore: "Show more like this", showLess: "Show fewer",
     dayBtn: n => `Day walk (${n} stops)`, dayMore: "Save one more place for a day walk", dayTitle: "Day walk", daySharedTitle: "Shared walk", dayBack: "Back", dayShare: "Share this walk",
-    dayStops: n => `${n} ${n === 1 ? "stop" : "stops"}`, about5: "about", dayWalk: x => `Walking: about ${x}`, dayTotal: x => `With visits: about ${x}`, dayUnits: ["h", "min"],
-    dayVisits: "Visits are counted as half an hour a stop.", dayEst: "The distance is an estimate; the line only shows the order.", dayDown: "The route planner can't be reached right now, so the distance is an estimate and the line only shows the order.", dayWait: "Finding the way along the streets…",
+    dayStops: n => `${n} ${n === 1 ? "stop" : "stops"}`, about5: "about", dayKm: "distance", dayWalk: "walking", dayTotal: "with visits", dayUnits: ["h", "min"],
+    dayVisits: "Times are approximate, with half an hour for each stop.", dayEst: "The distance is an estimate; the line only shows the order.", dayDown: "The route planner can't be reached right now, so the distance is an estimate and the line only shows the order.", dayWait: "Finding the way along the streets…",
     dayFew: "Put back at least two stops.", dayLong: "That's a long walk.", dayLeave: n => `Leave out ${n}`, dayLoop: "Round trip", dayStart: "My own start", dayTap: "Tap the map…", dayTapToast: "Tap the map where you start", dayOwn: "My own start", dayNoStart: "Remove my own start",
     dayFrom: n => `From your saved area: ${n}`, dayOther: "Another sight", dayFirst: "Make it first", dayDrop: "Leave out", dayExtra: "More from your saved places", dayWithout: l => `No well-known sight nearby, so left out: ${l}.`, dayTake: "Add to my saved places",
     about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
   },
   hu: {
-    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk 🤷", navigate: "Útvonal", surprise: "Lepj meg!", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra 💛", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket. 💛", loadErr: "Hoppá, ez most nem töltött be 🙈 Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva! 🎉",
+    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk", navigate: "Útvonal", surprise: "Lepj meg!", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket.", loadErr: "Hoppá, ez most nem töltött be. Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva!",
     moreSoon: n => `Még ${n} város úton van…`, soon: "hamarosan",
     modeSpot: "Helyem", modeVibe: "Hangulat", modeNext: "Városmatch",
-    loved: "Ezeket imádtam", notForMe: "Nem az én világom", optional: "nem kötelező", addCity: "+ Város hozzáadása",
-    popular: "Jártál már valamelyikben?", resNext: "Ezek a városok illenek hozzád ✨",
+    loved: "Ezeket imádtam", notForMe: "Nem az én világom", optional: "nem kötelező", addCity: "Város hozzáadása",
+    popular: "Jártál már valamelyikben?", resNext: "Ezek a városok illenek hozzád",
     emptyTitle: "Melyik városba szerettél bele?", emptyText: "Adj hozzá legalább egyet, és megkeressük a párját.",
-    likeX: c => `Olyan, mint ${c}`, trending: "Felkapott", watchTT: "▶ Nézd meg TikTokon", source: "Forrás",
-    trendNote: d => `Cikkekből és TikTok-listákból · ${d}`, explore: "Felfedezem →", nextTag: "Melyik város <em>illik</em> hozzád?",
+    likeX: c => `Olyan, mint ${c}`, trending: "Felkapott", watchTT: "Nézd meg TikTokon", source: "Forrás",
+    trendNote: d => `Cikkekből és TikTok-listákból · ${d}`, explore: "Felfedezem", nextTag: "Melyik város <em>illik</em> hozzád?",
     introTitle: "A kedvenc helyednek van ikre", intro1: "Válaszd ki, hol laksz és hova mész", intro2: "Koppints egy otthoni kedvenc helyedre", intro3: "A térképen ott az ikerhelye",
     introGo: "Mutasd a térképet",
     tapHint: "Koppints a kedvenc helyedre", resSpot: "Az ikerhelyeid", resVibe: "Ide menj",
-    pickVibe: "Válassz egy-két hangulatot!", note: "OpenStreetMap-adatokból, szeretettel 💛", smallTown: "🏘️ Kis város: kevesebb a különböző környék, így a találatok lazábbak lehetnek.",
+    pickVibe: "Válassz egy-két hangulatot!", note: "OpenStreetMap-adatokból, szeretettel", smallTown: "Kis város: kevesebb a különböző környék, így a találatok lazábbak lehetnek.",
     tagline: (h, t) => `${/^[aáeéiíoóöőuúüű]/i.test(adjHu(h)) ? "Az" : "A"} <em>${adjHu(h)}</em> kedvenceid <em>${inessive(t)}</em>`,
     quiet: "csendes környék", near: "",
     stays: "Szállások itt", tours: "Programok", ad: "hirdetés", card: "Kép",
-    voteQ: "Jó találat?", voteUp: "Jó találat", voteDown: "Nem jó találat", voteThanks: "Köszi! 💛",
-    cardTitle: "Az ikerkártyád", cardSave: "Letöltés", cardShare: "Megosztás", close: "Bezárás", cardErr: "Nem sikerült elkészíteni a képet 🙈",
+    voteQ: "Jó találat?", voteUp: "Jó találat", voteDown: "Nem jó találat", voteThanks: "Köszi!",
+    cardTitle: "Az ikerkártyád", cardSave: "Letöltés", cardShare: "Megosztás", close: "Bezárás", cardErr: "Nem sikerült elkészíteni a képet",
     capSpot: "A kedvenc helyem", capTwin: "Az ikerhelye", capMood: "Ehhez van kedvem", capGo: "Ide mennék", cardCredit: "Adatok: © OpenStreetMap közreműködői",
     resGuide: "Az ajánlásunk", kickMain: "Ezt nézd meg először", kickClosest: "A legközelebbi párja", steerLabel: "Mást keresel? Legyen inkább…",
     whySpot: l => `Itt is ${l}.`, whyOverall: "Összességében ez a környék hasonlít a helyedre a legjobban.",
@@ -60,8 +60,8 @@ const T = {
     expectTourists: "Turistás környék, sok szállodával és látnivalóval.", expectQuiet: "Csendes környék, a helyek távolabb vannak egymástól.",
     walk: (n, m) => n > 1 ? `Séta ${n} megállóval, kb. ${m} perc` : "Innen indulj", openWalk: "Séta megnyitása a Google Térképen", among: l => `Köztük: ${l}`, photo: "Fotó", photos: "Fotók", enlarge: n => `Nagyobb kép: ${n}`, onStreet: (n, w) => `${n} ${w} nagyjából 400 méteren`, showMore: "Mutass még hasonlókat", showLess: "Mutass kevesebbet",
     dayBtn: n => `Napi séta (${n} megálló)`, dayMore: "Ments még egy helyet a Napi sétához", dayTitle: "Napi séta", daySharedTitle: "Megosztott séta", dayBack: "Vissza", dayShare: "Séta megosztása",
-    dayStops: n => `${n} megálló`, about5: "kb.", dayWalk: x => `Gyaloglás: kb. ${x}`, dayTotal: x => `Nézelődéssel: kb. ${x}`, dayUnits: ["óra", "perc"],
-    dayVisits: "A nézelődésnél megállónként fél órával számolunk.", dayEst: "A távolság becslés, a vonal csak a sorrendet mutatja.", dayDown: "Az útvonaltervező most nem érhető el, ezért a távolság becslés, a vonal csak a sorrendet mutatja.", dayWait: "Keressük az utat az utcákon…",
+    dayStops: n => `${n} megálló`, about5: "kb.", dayKm: "táv", dayWalk: "gyaloglás", dayTotal: "nézelődéssel", dayUnits: ["óra", "perc"],
+    dayVisits: "Az idők közelítő értékek, megállónként fél óra nézelődéssel.", dayEst: "A távolság becslés, a vonal csak a sorrendet mutatja.", dayDown: "Az útvonaltervező most nem érhető el, ezért a távolság becslés, a vonal csak a sorrendet mutatja.", dayWait: "Keressük az utat az utcákon…",
     dayFew: "Tegyél vissza legalább két megállót.", dayLong: "Ez hosszú séta.", dayLeave: n => `Hagyjuk ki: ${n}`, dayLoop: "Körséta", dayStart: "Saját kiindulópont", dayTap: "Koppints a térképre…", dayTapToast: "Koppints a térképen oda, ahonnan indulsz", dayOwn: "Saját kiindulópont", dayNoStart: "Saját kiindulópont törlése",
     dayFrom: n => `A mentett környéked: ${n}`, dayOther: "Másik látnivaló", dayFirst: "Legyen az első", dayDrop: "Kihagyom", dayExtra: "Még a mentéseidből", dayWithout: l => `Nincs ismert látnivaló a közelében, ezért kimaradt: ${l}.`, dayTake: "Átveszem a mentéseim közé",
     about: "Rólunk", aboutUrl: "rolunk.html", twins: "Híres ikrek", twinsUrl: "ikrek/",
@@ -94,15 +94,13 @@ const adjHu = w => {
   return a.replace(/^./, ch => ch.toLowerCase());
 };
 
-// Line icons come from the sprite in index.html.
-const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 // One colour per meaning: warm = home (what you love), violet = the trip (its twin).
 const HOME_C = "#e2532f", TRIP_C = "#5b3fd6";
 
 const ICON = {
-  cafe: "☕", bar: "🍸", club: "💃", restaurant: "🍽️", streetfood: "🌮", culture: "🎭",
-  history: "🏛️", tourism: "📸", landmark: "⭐", hotel: "🏨", alternative: "🎨", fashion: "🛍️",
-  green: "🌳", water: "🌊", intensity: "⚡",
+  cafe: "coffee", bar: "bar", club: "club", restaurant: "food", streetfood: "snack", culture: "culture",
+  history: "history", tourism: "camera", landmark: "star", hotel: "bed", alternative: "art", fashion: "bag",
+  green: "tree", water: "waves", intensity: "zap",
 };
 const SKIP_ICON = new Set(["daily", "family", "hotel", "tourism"]);
 const ICON_LABEL = {
@@ -119,14 +117,14 @@ const life = c => 0.12 + 0.88 * ((c.i + c.ci) / 2) ** 0.9;
 const greenOf = c => Math.min(1, (c.f.green * 2 + c.c.green) / 2.2);
 
 const VIBES = [
-  { k: "cafe", en: "☕ Coffee",      hu: "☕ Kávé",        f: c => (c.f.cafe * 2 + c.c.cafe) / 3 * life(c) },
-  { k: "party", en: "🍸 Night out",   hu: "🍸 Buli",        f: c => (c.f.bar + c.f.club) / 2 * life(c) ** 1.5 },
-  { k: "hist", en: "🏛️ History",     hu: "🏛️ Történelem",  f: c => (c.f.history + c.f.landmark + c.c.history + c.c.landmark) / 4 * life(c) },
-  { k: "green", en: "🌳 Green",       hu: "🌳 Zöld",        f: greenOf },
-  { k: "food", en: "🌮 Street food", hu: "🌮 Street food", f: c => (c.f.streetfood * 2 + c.f.restaurant) / 3 * life(c) },
-  { k: "alt", en: "🎨 Alternative", hu: "🎨 Alternatív",  f: c => (c.f.alternative * 2 + c.c.alternative + c.f.culture) / 4 * life(c) },
-  { k: "shop", en: "🛍️ Shopping",    hu: "🛍️ Shopping",    f: c => c.f.fashion * life(c) ** 1.5 },
-  { k: "water", en: "🌊 Waterside",   hu: "🌊 Vízpart",     f: c => Math.min(1, c.c.water * 1.5) },
+  { k: "cafe", ico: "coffee", en: "Coffee",      hu: "Kávé",        f: c => (c.f.cafe * 2 + c.c.cafe) / 3 * life(c) },
+  { k: "party", ico: "bar", en: "Night out",   hu: "Buli",        f: c => (c.f.bar + c.f.club) / 2 * life(c) ** 1.5 },
+  { k: "hist", ico: "history", en: "History",     hu: "Történelem",  f: c => (c.f.history + c.f.landmark + c.c.history + c.c.landmark) / 4 * life(c) },
+  { k: "green", ico: "tree", en: "Green",       hu: "Zöld",        f: greenOf },
+  { k: "food", ico: "snack", en: "Street food", hu: "Street food", f: c => (c.f.streetfood * 2 + c.f.restaurant) / 3 * life(c) },
+  { k: "alt", ico: "art", en: "Alternative", hu: "Alternatív",  f: c => (c.f.alternative * 2 + c.c.alternative + c.f.culture) / 4 * life(c) },
+  { k: "shop", ico: "bag", en: "Shopping",    hu: "Shopping",    f: c => c.f.fashion * life(c) ** 1.5 },
+  { k: "water", ico: "waves", en: "Waterside",   hu: "Vízpart",     f: c => Math.min(1, c.c.water * 1.5) },
 ];
 
 // ---------- state ----------
@@ -241,7 +239,8 @@ function topDiverse(sorted, n = 5, minKm) {
   return out;
 }
 
-function icons(c, n = 4) {
+// What a cell is strongest in, best first.
+function strengths(c, n = 3) {
   // Point features are within-city ranks (0..1); green/water are area shares,
   // so they get their own thresholds and a boost to sort alongside the ranks.
   const val = k => k === "intensity" ? c.i
@@ -251,20 +250,10 @@ function icons(c, n = 4) {
   return Object.keys(ICON)
     .map(k => [k, val(k)])
     .filter(([k, v]) => !SKIP_ICON.has(k) && v >= 0.72)
-    .sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => ICON[k]).join("");
+    .sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k);
 }
-// Same ranking as icons(), as small labelled tags ("☕ kávézók").
-function tags(c, n = 3) {
-  const val = k => k === "intensity" ? c.i
-    : k === "green" ? Math.max(c.f.green, c.c.green) * 1.6
-    : k === "water" ? c.c.water * 1.8
-    : c.f[k];
-  return Object.keys(ICON)
-    .map(k => [k, val(k)])
-    .filter(([k, v]) => !SKIP_ICON.has(k) && v >= 0.72)
-    .sort((a, b) => b[1] - a[1]).slice(0, n)
-    .map(([k]) => `<i>${ICON[k]} ${ICON_LABEL[k][S.lang === "hu" ? 1 : 0]}</i>`).join("");
-}
+const strengthName = k => ICON_LABEL[k][S.lang === "hu" ? 1 : 0];
+const tags = (c, n) => strengths(c, n).map(k => `<i>${ico(ICON[k])}${strengthName(k)}</i>`).join("");
 
 // Anything else that fails to load: say so kindly instead of failing silently.
 window.addEventListener("unhandledrejection", () => {
@@ -338,8 +327,9 @@ const isMobile = () => innerWidth <= 720;
 const panelWidth = () => (isMobile() ? 0 : $("panel").offsetWidth + 16);
 // Space the panel covers: on desktop a column on the left, on mobile a sheet at the bottom.
 const sheetH = () => (isMobile()
-  ? Math.min($("panel").scrollHeight, innerHeight * (document.body.classList.contains("sheet-full") ? 0.86 : 0.46)) + 8 : 0);
-const fitPad = () => ({ paddingTopLeft: [panelWidth(), isMobile() ? 60 : 0], paddingBottomRight: [0, sheetH()] });
+  ? Math.min($("panel").scrollHeight, innerHeight * (document.body.classList.contains("sheet-full") ? 0.86 : 0.52)) + 8 : 0);
+// names = room at the sides for the names beside the stops of a walk.
+const fitPad = (names = 0) => ({ paddingTopLeft: [panelWidth() + names, isMobile() ? 72 : 60], paddingBottomRight: [names, sheetH() + 10] });
 // Map centre that puts a point in the middle of the visible (uncovered) part of the map.
 const visibleCenter = (lat, lon, z) => map.unproject(map.project([lat, lon], z).subtract([panelWidth() / 2, -sheetH() / 2]), z);
 
@@ -379,7 +369,7 @@ async function runSpot() {
   const h = cellAt(home, S.spot.lat, S.spot.lon);
   S.spot.name = S.spot.name || placeName(home, h);
   miniLayer.clearLayers();
-  L.polygon(h3.cellToBoundary(h.id), { color: HOME_C, weight: 3, fillOpacity: 0.25, interactive: false }).addTo(miniLayer);
+  L.polygon(h3.cellToBoundary(h.id), { color: HOME_C, stroke: false, fillOpacity: 0.28, interactive: false }).addTo(miniLayer);
   L.marker([S.spot.lat, S.spot.lon], { icon: L.divIcon({ className: "home-pin" }), interactive: false, keyboard: false }).addTo(miniLayer);
 
   const scored = target.cells.map(c => [c, dist(h.v, c.v, target.w)]);
@@ -437,17 +427,17 @@ function renderResults(city, ranked, pct, home) {
     return `<li data-i="${i}" class="${g ? (i ? "guide" : "guide lead") : ""}" tabindex="0" role="button" aria-label="${i + 1}. ${esc(placeName(city, c) || "")} – ${p}%" style="--i:${i}">
       ${g ? `<span class="kick">${g.kick}</span>` : ""}
       <span class="num">${guide ? "ABCDEFGH"[i] : i + 1}</span>
-      <span class="rname">${placeName(city, c) || "—"}${isSaved(c) ? " 💛" : ""}</span>
+      <span class="rname">${placeName(city, c) || "—"}</span>
       <span class="pct">${p}%</span>
       ${g ? guideBody(g) : `<span class="tags">${tags(c) || ""}</span>`}
       <span class="acts">
         ${partnerLink("stays", city, c)}${partnerLink("tours", city, c)}
-        <a class="nav" data-ev="directions" href="${gmaps(c)}" target="_blank" rel="noopener">${ico("route")}${t("navigate")}</a>
+        <a class="nav" data-ev="directions" href="${gmaps(c)}" target="_blank" rel="noopener">${ico("go")}${t("navigate")}</a>
         <button class="save" data-i="${i}" aria-pressed="${isSaved(c)}">${ico("heart")}<span>${isSaved(c) ? t("saved") : t("save")}</span></button>
         <button class="mkcard" data-i="${i}">${ico("image")}${t("card")}</button>
         <span class="vote">${t("voteQ")}
-          <button data-i="${i}" data-v="1" aria-label="${t("voteUp")}" aria-pressed="${voteOf(c) === 1}">👍</button>
-          <button data-i="${i}" data-v="-1" aria-label="${t("voteDown")}" aria-pressed="${voteOf(c) === -1}">👎</button>
+          <button data-i="${i}" data-v="1" aria-label="${t("voteUp")}" aria-pressed="${voteOf(c) === 1}">${ico("up")}</button>
+          <button data-i="${i}" data-v="-1" aria-label="${t("voteDown")}" aria-pressed="${voteOf(c) === -1}">${ico("down")}</button>
         </span>
       </span>
     </li>${g && !i ? steerRow(guide, pick) : ""}`;
@@ -475,8 +465,6 @@ function renderResults(city, ranked, pct, home) {
     toggleSave(c, placeName(city, c));
     const on = isSaved(c);
     b.querySelector("span").textContent = on ? t("saved") : t("save"); b.setAttribute("aria-pressed", on);
-    const nm = b.closest("li").querySelector(".rname");
-    nm.textContent = (placeName(city, c) || "—") + (on ? " 💛" : "");
     if (on) { toast(t("savedToast")); track(`save/${S.target}`); }
   });
   // The answer is a walk, so the map opens on it; the other picks are a tap away.
@@ -495,7 +483,7 @@ function guideBody(g) {
   return `${lead ? `<button class="hero" data-s="${st.indexOf(lead)}" aria-label="${esc(t("enlarge")(lead.label))}"><img src="${esc(photoUrl(lead.photo))}" alt="" loading="lazy"><b>${st.indexOf(lead) + 1}. ${esc(lead.label)}</b></button>` : ""}
     <span class="gwhy">${g.why}</span>${g.but ? `<span class="gbut">${g.but}</span>` : ""}
     ${st.length ? `<span class="starts"><b>${t("walk")(st.length, walkMin(st))}</b>${st.map((s, j) =>
-      `<span class="stoprow"><button class="stop" data-s="${j}"><span class="thumb"><i aria-hidden="true">${s.e}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="" loading="lazy">` : ""}<em>${j + 1}</em></span>
+      `<span class="stoprow"><button class="stop" data-s="${j}"><span class="thumb"><i aria-hidden="true">${ico(iconOf(s.e))}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="" loading="lazy">` : ""}<em>${j + 1}</em></span>
         <span>${esc(s.label)}<small>${esc(s.why)}</small>${s.among ? `<small>${esc(s.among)}</small>` : ""}</span></button>
         <button class="keep" data-s="${j}" aria-pressed="${isSaved(s)}" title="${t("save")}" aria-label="${esc(`${t("save")}: ${s.label}`)}">${ico("heart")}</button></span>`).join("")}
       <a class="walk" href="${esc(st.length > 1 ? walkUrl(st) : gmaps(st[0]))}" target="_blank" rel="noopener">${ico("route")}${t("openWalk")}</a>
@@ -511,7 +499,7 @@ function openPhoto(s) {
   $("photo-dlg").showModal();
 }
 $("photo-dlg").onclick = e => { if (!e.target.closest("a, p")) $("photo-dlg").close(); };
-// A photo that fails to load leaves its emoji (or nothing) behind, never a broken picture.
+// A photo that fails to load leaves its icon (or nothing) behind, never a broken picture.
 document.addEventListener("error", e => { if (e.target.tagName === "IMG") (e.target.closest(".hero") || e.target).remove(); }, true);
 
 // The walk of the open card on the map: numbered stops with their names, the streets worth walking down
@@ -524,7 +512,7 @@ function drawStarts(i) {
   L.polyline(st.map(s => [s.lat, s.lon]), { renderer: walkRenderer, color: TRIP_C, weight: 3, opacity: .8, dashArray: "1 9", lineCap: "round", interactive: false }).addTo(startLayer);
   for (const s of st) {
     const lines = (s.line || []).map(l => l.reduce((o, v, k) => (k % 2 ? o[o.length - 1].push(v) : o.push([v]), o), []));
-    for (const [weight, color] of [[11, "#fff"], [7, TRIP_C]])
+    for (const [weight, color] of [[9, "#fff"], [5, TRIP_C]])
       if (lines.length) L.polyline(lines, { renderer: walkRenderer, color, weight, opacity: 1, lineCap: "round", interactive: false }).addTo(startLayer);
   }
   const mid = st.reduce((s, p) => s + p.lon, 0) / st.length;
@@ -535,11 +523,12 @@ function drawStarts(i) {
   });
 }
 const stopIcon = (s, j, left) => L.divIcon({ className: `stop-pin${left ? " left" : ""}`, iconSize: [44, 44],
-  html: `<span class="thumb"><i>${s.e}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="">` : ""}<em>${j + 1}</em></span><b>${esc(s.label)}</b>` });
+  html: `<span class="thumb"><i>${ico(iconOf(s.e))}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="">` : ""}<em>${j + 1}</em></span><b>${esc(s.label)}</b>` });
+const nameRoom = () => (isMobile() ? 84 : 130);
 const walkRenderer = L.svg({ padding: 0.5 });
 const fitWalk = i => {
   const st = S.notes[i].starts, c = S.results[i];
-  map.flyToBounds(L.latLngBounds((st.length > 1 ? st : [c, ...st]).map(p => [p.lat, p.lon])).pad(0.25), { duration: 0.7, ...fitPad(), maxZoom: 16 });
+  map.flyToBounds(L.latLngBounds((st.length > 1 ? st : [c, ...st]).map(p => [p.lat, p.lon])).pad(0.16), { duration: 0.7, ...fitPad(nameRoom()), maxZoom: 16 });
 };
 function showStop(i, j) {
   const s = S.notes[i].starts[j];
@@ -579,7 +568,7 @@ function partnerLink(kind, city, c) {
     CONFIG.partners[kind].paid ? ` <small>(${t("ad")})</small>` : ""}</a>`;
 }
 
-// ---------- 👍 / 👎 on a result (kept in localStorage, counted by name when counting is on) ----------
+// ---------- thumbs up / down on a result (kept in localStorage, counted by name when counting is on) ----------
 let VOTES = {};
 try { VOTES = JSON.parse(localStorage.getItem("cm-votes") || "{}"); } catch (e) {}
 // A vote belongs to the question asked (this spot, or these moods) and the answer given.
@@ -603,14 +592,13 @@ function castVote(c, v, name) {
 let cardUrl = null;
 async function openCard(city, c, pct) {
   const vibe = S.mode === "vibe";
-  const plain = s => s.replace(/<\/?i>/g, "|").split("|").map(x => x.trim()).filter(Boolean);
   let blob;
   try {
     blob = await drawCard({
-      brand: t("brand"), pct, tags: plain(tags(c)), credit: t("cardCredit"),
+      brand: t("brand"), pct, tags: strengths(c).map(strengthName), credit: t("cardCredit"),
       topCap: t(vibe ? "capMood" : "capSpot"), botCap: t(vibe ? "capGo" : "capTwin"),
-      topName: vibe ? VIBES.filter(v => S.vibes.has(v.k)).map(v => v[S.lang].replace(/^\S+ /, "")).join(" + ") : S.spot.name || keyLabel(S.home),
-      topSub: vibe ? "✨" : keyLabel(S.home),
+      topName: vibe ? VIBES.filter(v => S.vibes.has(v.k)).map(v => v[S.lang]).join(" + ") : S.spot.name || keyLabel(S.home),
+      topSub: vibe ? "" : keyLabel(S.home),
       botName: placeName(city, c) || keyLabel(S.target), botSub: keyLabel(S.target),
       url: (location.host + location.pathname).replace(/(index\.html)?$/, "").replace(/\/$/, ""),
     });
@@ -647,15 +635,14 @@ const NAME_HU = {
 };
 const cityLabel = n => (S.lang === "hu" && NAME_HU[n]) || n;
 const keyLabel = k => cityLabel(S.meta.cities[k].name);
-const flag = cc => String.fromCodePoint(...[...cc].map(ch => 0x1f1e6 + ch.charCodeAt(0) - 65));
 const REASON = {
-  size: ["🏙️", "big city", "nagyváros"], night: ["🍸", "nightlife", "buli"], hist: ["🏛️", "history", "történelem"],
-  food: ["🍝", "food", "gasztró"], beach: ["🏖️", "beach", "tengerpart"], nature: ["🌲", "nature", "természet"],
-  culture: ["🎭", "culture", "kultúra"], walk: ["🚶", "walkable", "sétálós"], warm: ["☀️", "sunshine", "napsütés"],
-  alt: ["🎨", "indie vibe", "alternatív"], charm: ["🏰", "old town", "óváros"], chill: ["😌", "laid-back", "laza tempó"],
-  cafe: ["☕", "cafés", "kávézók"], cheap: ["🪙", "budget-friendly", "pénztárcabarát"],
+  size: ["city", "big city", "nagyváros"], night: ["bar", "nightlife", "buli"], hist: ["history", "history", "történelem"],
+  food: ["food", "food", "gasztró"], beach: ["beach", "beach", "tengerpart"], nature: ["mountain", "nature", "természet"],
+  culture: ["culture", "culture", "kultúra"], walk: ["route", "walkable", "sétálós"], warm: ["sun", "sunshine", "napsütés"],
+  alt: ["art", "indie vibe", "alternatív"], charm: ["castle", "old town", "óváros"], chill: ["smile", "laid-back", "laza tempó"],
+  cafe: ["coffee", "cafés", "kávézók"], cheap: ["coins", "budget-friendly", "pénztárcabarát"],
 };
-const reasonTag = k => { const r = REASON[k]; return `${r[0]} ${S.lang === "hu" ? r[2] : r[1]}`; };
+const reasonTag = k => { const r = REASON[k]; return `${ico(r[0])}${S.lang === "hu" ? r[2] : r[1]}`; };
 const POPULAR = ["Lisbon", "Rome", "Barcelona", "Paris", "Prague", "Vienna", "Amsterdam", "Berlin",
                  "Athens", "Copenhagen", "Kraków", "Porto", "London", "Florence", "Split", "Munich"];
 
@@ -715,17 +702,17 @@ async function runNext() {
   for (const [name, v] of S.visited) {
     const c = db.byName.get(name);
     if (!c) continue;
-    L.marker([c.lat, c.lon], { icon: L.divIcon({ className: "city-pin", html: v > 0 ? "🧡" : "🙅", iconSize: [24, 24] }), interactive: false, keyboard: false })
+    L.marker([c.lat, c.lon], { icon: L.divIcon({ className: `city-pin${v > 0 ? "" : " no"}`, html: ico(v > 0 ? "heart" : "ban"), iconSize: [28, 28] }), interactive: false, keyboard: false })
       .addTo(cityPinLayer);
   }
   pinLayer.clearLayers();
   if (!recs.length) {
     const quick = POPULAR.filter(n => !S.visited.has(n) && db.byName.has(n)).slice(0, 10);
     $("results").innerHTML = `<li class="empty next-empty">
-      <span class="suitcase">🧳</span><b>${t("emptyTitle")}</b><span>${t("emptyText")}</span>
+      <span class="suitcase">${ico("luggage")}</span><b>${t("emptyTitle")}</b><span>${t("emptyText")}</span>
       <div class="quick-label">${t("popular")}</div>
       <div class="chips wrap quick">${quick.map(n =>
-        `<button class="chip" data-n="${n}">${flag(db.byName.get(n).cc)} ${cityLabel(n)}</button>`).join("")}</div>
+        `<button class="chip" data-n="${n}">${flag(db.byName.get(n).cc)}${cityLabel(n)}</button>`).join("")}</div>
     </li>`;
     $("results").querySelectorAll(".quick .chip").forEach(b => b.onclick = () => setVisited(b.dataset.n, 1));
     map.flyTo([49, 11], 4.4, { duration: 0.7 });
@@ -736,11 +723,11 @@ async function runNext() {
     const key = Object.keys(S.meta.cities).find(k => S.meta.cities[k].name === r.c.name && k !== S.home);
     return `<li class="rec" data-i="${i}" tabindex="0" role="button" style="--i:${i}">
       <span class="num">${i + 1}</span>
-      <span class="rname"><span class="flag">${flag(r.c.cc)}</span>${cityLabel(r.c.name)}</span>
+      <span class="rname">${flag(r.c.cc)}${cityLabel(r.c.name)}</span>
       <span class="pct">${pct}%</span>
       <span class="tags">${r.reasons.map(k => `<i>${reasonTag(k)}</i>`).join("")}</span>
-      <span class="why">🧡 ${t("likeX")(cityLabel(r.like))}</span>
-      ${key ? `<button class="go" data-key="${key}">${t("explore")}</button>` : ""}
+      <span class="why">${ico("heart")}${t("likeX")(cityLabel(r.like))}</span>
+      ${key ? `<button class="go" data-key="${key}">${t("explore")}${ico("next")}</button>` : ""}
     </li>`;
   }).join("");
   $("results").querySelectorAll("li").forEach(li => li.onclick = e => {
@@ -777,7 +764,7 @@ function renderBuckets(db) {
     const keepQuery = body.querySelector("input")?.value || "";
     const hadFocus = document.activeElement === body.querySelector("input");
     body.innerHTML = mine.map(c =>
-      `<span class="pill">${flag(c.cc)} ${cityLabel(c.name)}<button aria-label="remove" data-n="${c.name}">×</button></span>`).join("") +
+      `<span class="pill">${flag(c.cc)}${cityLabel(c.name)}<button aria-label="${t("unsave")}: ${cityLabel(c.name)}" data-n="${c.name}">${ico("x")}</button></span>`).join("") +
       `<span class="adder"><input type="text" placeholder="${t("addCity")}" autocomplete="off" value="${esc(keepQuery)}"><span class="sugg"></span></span>`;
     body.querySelectorAll(".pill button").forEach(b => b.onclick = () => setVisited(b.dataset.n, 0));
     const input = body.querySelector("input"), sugg = body.querySelector(".sugg");
@@ -786,7 +773,7 @@ function renderBuckets(db) {
       if (!q) { sugg.innerHTML = ""; return; }
       const hits = db.cities.filter(c => !S.visited.has(c.name) &&
         (c.name.toLowerCase().includes(q) || cityLabel(c.name).toLowerCase().includes(q))).slice(0, 6);
-      sugg.innerHTML = hits.map(c => `<button data-n="${c.name}">${flag(c.cc)} ${cityLabel(c.name)}</button>`).join("");
+      sugg.innerHTML = hits.map(c => `<button data-n="${c.name}">${flag(c.cc)}${cityLabel(c.name)}</button>`).join("");
       sugg.querySelectorAll("button").forEach(b => b.onmousedown = e => { e.preventDefault(); input.value = ""; setVisited(b.dataset.n, kind); });
     };
     input.oninput = show;
@@ -818,9 +805,9 @@ async function renderTrending(fly = false) {
   list.forEach((p, i) => {
     const tt = `https://www.tiktok.com/search?q=${encodeURIComponent(p.name + " " + S.meta.cities[S.target].name)}`;
     L.marker([p.lat, p.lon], {
-      icon: L.divIcon({ className: "trend-pin", html: `<div style="--i:${i}">${p.e}</div>` }), riseOnHover: true, zIndexOffset: 500, title: p.name,
+      icon: L.divIcon({ className: "trend-pin", html: `<div style="--i:${i}">${ico(iconOf(p.e))}</div>` }), riseOnHover: true, zIndexOffset: 500, title: p.name,
     }).bindPopup(`<h4>${esc(p.name)}</h4><p>${esc(p[S.lang])}</p>
-      <div class="links"><a href="${tt}" target="_blank" rel="noopener">${t("watchTT")}</a>
+      <div class="links"><a href="${tt}" target="_blank" rel="noopener">${ico("play")}${t("watchTT")}</a>
       <a class="src" href="${esc(p.src)}" target="_blank" rel="noopener">${t("source")}: ${esc(p.srcName)}</a></div>
       <small>${t("trendNote")(TREND.updated)}</small>`, { className: "trend", maxWidth: 260 })
       .addTo(trendLayer);
@@ -840,7 +827,7 @@ try { S.saved = JSON.parse(localStorage.getItem("cm-saved") || "{}"); } catch (e
 const savedKey = c => `${c.lat.toFixed(4)},${c.lon.toFixed(4)}`;
 const isSaved = c => (S.saved[S.target] || []).some(x => x.k === savedKey(c));
 const storeSaved = () => { try { localStorage.setItem("cm-saved", JSON.stringify(S.saved)); } catch (e) {} };
-// extra: {p: 1, e: emoji, o: name in the data} for a concrete place; an area is saved without it.
+// extra: {p: 1, e: icon, o: name in the data} for a concrete place; an area is saved without it.
 function toggleSave(c, name, extra = {}) {
   const list = S.saved[S.target] = S.saved[S.target] || [];
   const k = savedKey(c), j = list.findIndex(x => x.k === k);
@@ -853,10 +840,10 @@ function renderSaved() {
   updateDayBtn();
   savedLayer.clearLayers();
   (S.saved[S.target] || []).forEach(x => {
-    L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "saved-pin", html: "💛", iconSize: [26, 26] }), title: x.n, zIndexOffset: 300 })
+    L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "saved-pin", html: ico("heart"), iconSize: [28, 28] }), title: x.n, zIndexOffset: 300 })
       .bindPopup(() => {
         const d = document.createElement("div");
-        d.innerHTML = `<h4>💛 ${esc(x.n)}</h4><div class="links"><a href="${gmaps(x)}" target="_blank" rel="noopener">${t("navigate")}</a>
+        d.innerHTML = `<h4>${esc(x.n)}</h4><div class="links"><a href="${gmaps(x)}" target="_blank" rel="noopener">${t("navigate")}</a>
           <button class="unsave">${t("unsave")}</button></div>`;
         d.querySelector(".unsave").onclick = () => {
           map.closePopup(); toggleSave(x, x.n);
@@ -994,7 +981,7 @@ function renderStatic() {
   $("vibe-ui").hidden = S.mode !== "vibe";
 
   $("spots").innerHTML = (S.meta.spots[S.home] || []).map((s, i) =>
-    `<button class="chip" data-i="${i}" aria-pressed="${S.spot && S.spot.name === s.name}">${s.e ? s.e + " " : ""}${(s[S.lang]) || s.name}</button>`).join("");
+    `<button class="chip" data-i="${i}" aria-pressed="${S.spot && S.spot.name === s.name}">${s.e ? ico(iconOf(s.e)) : ""}${(s[S.lang]) || s.name}</button>`).join("");
   $("spots").querySelectorAll(".chip").forEach(b => b.onclick = () => {
     const s = S.meta.spots[S.home][+b.dataset.i];
     S.spot = { ...s };
@@ -1003,7 +990,7 @@ function renderStatic() {
   });
 
   $("vibes").innerHTML = VIBES.map(v =>
-    `<button class="chip" data-k="${v.k}" aria-pressed="${S.vibes.has(v.k)}">${v[S.lang]}</button>`).join("");
+    `<button class="chip" data-k="${v.k}" aria-pressed="${S.vibes.has(v.k)}">${ico(v.ico)}${v[S.lang]}</button>`).join("");
   $("vibes").querySelectorAll(".chip").forEach(b => b.onclick = () => {
     S.vibes.has(b.dataset.k) ? S.vibes.delete(b.dataset.k) : S.vibes.add(b.dataset.k);
     renderStatic(); runVibe();
@@ -1043,7 +1030,7 @@ function setSheet(full) {
 function renderRoute() {
   for (const w of ["home", "target"]) {
     const c = S.meta.cities[S[w]];
-    $(w).querySelector(".cname").textContent = `${c.cc ? flag(c.cc) + " " : ""}${keyLabel(S[w])}`;
+    $(w).querySelector(".cname").innerHTML = `${c.cc ? flag(c.cc) : ""}<b>${keyLabel(S[w])}</b>`;
   }
 }
 let picking = null;
@@ -1078,12 +1065,12 @@ function renderPickList() {
     .sort((a, b) => cityLabel(a.name).localeCompare(cityLabel(b.name), S.lang));
   const pool = Object.keys(S.meta.cities).filter(k => k !== S.home && k !== S.target);
   const lucky = !q && picking === "target" && pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
-  $("pick-list").innerHTML = (lucky ? `<button data-k="${lucky}" class="lucky">🎲 ${t("surprise")}</button>` : "") + keys.map((k, i) => {
+  $("pick-list").innerHTML = (lucky ? `<button data-k="${lucky}" class="lucky">${ico("dice")}${t("surprise")}</button>` : "") + keys.map((k, i) => {
     const c = S.meta.cities[k];
     return `<button data-k="${k}" class="${i === 0 && q ? "kb" : ""}" aria-selected="${k === S[picking]}">
-      <span class="fl">${c.cc ? flag(c.cc) : "🏙️"}</span>${keyLabel(k)}${k === other ? `<small>${picking === "home" ? t("to") : t("from")}</small>` : ""}</button>`;
-  }).join("") + (pending.length ? `<div class="soon">⏳ ${t("moreSoon")(pending.length)}</div>` +
-    pending.map(c => `<div class="pending"><span class="fl">${flag(c.cc)}</span>${cityLabel(c.name)}<small>${t("soon")}</small></div>`).join("") : "")
+      ${c.cc ? flag(c.cc) : ico("city")}${keyLabel(k)}${k === other ? `<small>${picking === "home" ? t("to") : t("from")}</small>` : ""}</button>`;
+  }).join("") + (pending.length ? `<div class="soon">${t("moreSoon")(pending.length)}</div>` +
+    pending.map(c => `<div class="pending">${flag(c.cc)}${cityLabel(c.name)}<small>${t("soon")}</small></div>`).join("") : "")
     + (!keys.length && !pending.length ? `<div class="soon">${t("noCity")}</div>` : "");
   $("pick-list").querySelectorAll("button").forEach(b => b.onclick = () => choose(b.dataset.k));
 }

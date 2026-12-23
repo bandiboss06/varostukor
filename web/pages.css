@@ -1,24 +1,29 @@
 /* Reading pages (about, famous twins). Loaded after style.css, whose variables it uses. */
 html, body { height: auto; }
 body { background: var(--paper); }
-.page { max-width: 720px; margin: 0 auto; padding: 24px 20px 56px; font-size: 17px; line-height: 1.6; }
-.page a { color: var(--trip); }
-.top { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; }
+.page { max-width: 720px; margin: 0 auto; padding: 24px 20px 72px; font-size: 17px; line-height: 1.65; }
+.page a { color: var(--trip); text-underline-offset: 3px; text-decoration-color: #c4b8f0; }
+.page a:hover { text-decoration-color: currentColor; }
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 64px; }
 .page .top a { color: var(--ink); text-decoration: none; }
-.top .home { display: flex; align-items: center; gap: 10px; font: 700 21px var(--display); }
-.top img { width: 36px; height: 36px; }
-.top .other { margin-left: auto; font-weight: 600; font-size: 14px; border-radius: 999px; padding: 8px 15px; box-shadow: inset 0 0 0 1px var(--line); }
-.top .other:hover { background: var(--trip-soft); }
-.page h1 { font: 600 clamp(30px, 6vw, 42px)/1.12 var(--display); margin: 0 0 14px; text-wrap: balance; }
-.page h2 { font: 600 24px/1.25 var(--display); margin: 38px 0 8px; }
-.page p { margin: 0 0 14px; }
+.top .home { display: flex; align-items: center; gap: 10px; font: 600 18px var(--display); letter-spacing: -.01em; }
+.top img { width: 32px; height: 32px; }
+.top .other { margin-left: auto; font-weight: 500; font-size: 14.5px; line-height: 1.4; border-radius: 999px; padding: 10px 17px; background: var(--mist); transition: background .15s; }
+.top .other:hover { background: var(--press); }
+.page h1 { font: 600 clamp(36px, 7vw, 54px)/1.04 var(--display); letter-spacing: -.035em; margin: 0 0 18px; text-wrap: balance; }
+.page h1 + p { font-size: 19px; line-height: 1.55; color: var(--muted); }
+.page h2 { font: 600 26px/1.2 var(--display); letter-spacing: -.025em; margin: 48px 0 10px; }
+.page p { margin: 0 0 16px; }
+.page b, .page strong { font-weight: 600; }
 .soft { color: var(--muted); }
-.twins { list-style: none; margin: 26px 0; padding: 0; display: grid; gap: 8px; }
-.twins li { background: var(--trip-soft); border-radius: var(--r-card); }
-.page .twins a { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center; padding: 15px 18px; color: var(--ink); text-decoration: none; border-radius: inherit; transition: box-shadow .15s; }
-.page .twins a:hover { box-shadow: inset 0 0 0 2px var(--trip); }
-.twins b { font-size: 18px; font-weight: 700; }
-.twins .n { font: 600 20px var(--display); color: var(--trip); }
-.twins small { grid-column: 1 / -1; font-size: 14.5px; }
-.page .cta { display: inline-block; margin: 6px 0 4px; background: var(--trip); color: #fff; font-weight: 700; text-decoration: none; border-radius: 14px; padding: 13px 22px; transition: background .15s; }
+.page p.soft { font-size: 15px; }
+.twins { list-style: none; margin: 36px 0; padding: 0; border-top: 1px solid var(--line); }
+.twins li { border-bottom: 1px solid var(--line); }
+.page .twins a { display: grid; grid-template-columns: 1fr auto; gap: 1px 16px; align-items: center; padding: 17px 14px; margin: 0 -14px; color: var(--ink); text-decoration: none; border-radius: 16px; transition: background .15s; }
+.page .twins a:hover { background: var(--mist); }
+.twins b { font: 600 20px/1.35 var(--display); letter-spacing: -.02em; }
+.twins .n { font: 600 21px var(--display); letter-spacing: -.02em; color: var(--trip); }
+.twins small { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; }
+.page .cta { display: inline-flex; align-items: center; min-height: 54px; margin: 8px 0 4px; background: var(--trip); color: #fff; font-weight: 600; text-decoration: none; border-radius: 18px; padding: 12px 26px; transition: background .15s; }
 .page .cta:hover { background: var(--trip-deep); }
+@media (max-width: 720px) { .top { margin-bottom: 40px; } }
