@@ -154,8 +154,8 @@ def page_html(lang, title, desc, path, alt, body, pair=("budapest", "london")):
 <meta property="og:image" content="{SITE}og.png">
 <meta property="og:url" content="{SITE}{path}">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=48">
-<link rel="stylesheet" href="../pages.css?v=6">
+<link rel="stylesheet" href="../style.css?v=49">
+<link rel="stylesheet" href="../pages.css?v=7">
 </head>
 <body>
 <main class="page">
@@ -165,7 +165,7 @@ def page_html(lang, title, desc, path, alt, body, pair=("budapest", "london")):
   <p class="soft"><a href="../{u['abouturl']}">{u['about']}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 </main>
 <script src="../scene.js?v=2"></script>
-<script src="../config.js?v=8"></script>
+<script src="../config.js?v=9"></script>
 </body>
 </html>
 """

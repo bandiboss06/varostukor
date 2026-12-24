@@ -506,6 +506,7 @@ function openPhoto(s) {
   $("photo-img").src = photoUrl(s.photo);
   $("photo-img").alt = s.label;
   $("photo-title").textContent = s.label;
+  $("photo-text").textContent = s.text || "";
   $("photo-credit").innerHTML = `${t("photo")}: ${creditOf(s.photo)}, Wikimedia Commons`;
   $("photo-dlg").showModal();
 }

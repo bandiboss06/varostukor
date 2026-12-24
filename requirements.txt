@@ -1,4 +1,5 @@
 h3==4.5.1
 numpy==2.5.5
+pillow==13.0.0
 requests==2.34.2
 mapbox-vector-tile==2.3.0

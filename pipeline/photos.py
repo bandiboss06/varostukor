@@ -3,7 +3,7 @@
 Usage: [ONLY=names.json] python photos.py berlin [city ...]      (run starts.py first; resumable, answers are cached)
 
 Place name -> Wikipedia article of that title -> its Wikidata item (accepted only if it lies where the
-place lies) -> its picture on Wikimedia Commons -> author and licence. Writes web/data/photos/<city>.json:
+place lies) -> its picture on Wikimedia Commons -> author and licence. Writes pipeline/photo_candidates/<city>.json:
   {place name: [thumbnail path, file page name, author, licence, licence url]}
 Only licences that allow use on a site with income are kept. Wikimedia limits anonymous callers hard, so
 requests go one at a time and wait as long as the server asks (5 or so a minute from a shared address).
@@ -26,6 +26,7 @@ from similarity import km
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web" / "data"
 CACHE = ROOT / "data" / "raw" / "photos"
+OUT = Path(__file__).resolve().parent / "photo_candidates"  # nobody has looked at these yet; photo_pack.py takes the good ones
 WIDTH = 500  # one of Wikimedia's standard thumbnail widths
 WIKIS = {"budapest": ["hu", "en"], "london": ["en"], "berlin": ["de", "en"], "paris": ["fr", "en"],
          "rome": ["it", "en"], "barcelona": ["ca", "en"]}
@@ -111,7 +112,7 @@ def credits(files):
 
 def main(*keys):
     CACHE.mkdir(parents=True, exist_ok=True)
-    (WEB / "photos").mkdir(exist_ok=True)
+    OUT.mkdir(exist_ok=True)
     for k in keys:
         d = json.loads((WEB / "starts" / f"{k}.json").read_text())
         city = {"rome": "Roma", "barcelona": "Barcelona"}.get(k, k.capitalize())
@@ -134,7 +135,7 @@ def main(*keys):
             print(f"{k} {wiki}: {len(found)} of {len(places)}", flush=True)
         info = credits(set(found.values()))
         out = {n: info[f] for n, f in sorted(found.items()) if f in info}
-        (WEB / "photos" / f"{k}.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
+        (OUT / f"{k}.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
         print(f"{k}: {len(out)} photos", flush=True)
 
 

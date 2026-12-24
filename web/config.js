@@ -3,10 +3,6 @@
 const CONFIG = {
   // GoatCounter site code ("citymirror" for citymirror.goatcounter.com). Empty = nothing is counted.
   goatcounter: "bandiboss06",
-  // Stop photos stay off until someone has looked through the lists in data/photos/.
-  photos: false,
-  // Photos come straight from Wikimedia Commons; authors and licences are in data/photos/ and shown with them.
-  photoBase: "https://upload.wikimedia.org/wikipedia/commons/",
   // Walking routes for the day walk (day.js). Get the key at myprojects.geoapify.com and limit it there to our own
   // address: it is public here. Empty = nothing is sent, and the walk shows a dotted line with an estimate.
   routing: { url: "https://api-eu.geoapify.com/v1/routing", key: "" },

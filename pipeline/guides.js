@@ -22,7 +22,7 @@ const UI = {
     desc: (k, l) => `${DAYS} days in ${UI.en.name(k)}, day by day: ${l}. With a map, closing days and what to book ahead.`,
     cta: "Open this plan on the map", day: n => `Day ${n}`, min: m => `about ${m} min`, price: { free: "free", paid: "ticket needed", part: "partly free" },
     closed: { mon: "closed on Mondays", tue: "closed on Tuesdays", wed: "closed on Wednesdays", thu: "closed on Thursdays", fri: "closed on Fridays", sat: "closed on Saturdays", sun: "closed on Sundays" },
-    book: "What to book ahead", required: "book ahead", advised: "better to book", site: "official site", more: "Other city plans", all: "All city plans", src: "Sources",
+    book: "What to book ahead", required: "book ahead", advised: "better to book", site: "official site", more: "Other city plans", all: "All city plans", src: "Sources", pics: "Photos",
     how: "The sights with a description were checked by hand against the sources below. Visit times are estimates. Check opening hours before you go.",
     index: "City break plans", indexlead: `Ready plans for ${DAYS} days in Europe's most visited cities. Open one on the map and change the days, the sights and the date.`,
     kinds: { culture: "Arts and culture.", history: "Historic sight.", sight: "Sight.", market: "Market.", green: "Green space." } },
@@ -31,7 +31,7 @@ const UI = {
     desc: (k, l) => `${DAYS} nap ${HU[k][1]}, napokra bontva: ${l}. Térképpel, zárva tartó napokkal és foglalási tudnivalókkal.`,
     cta: "Megnyitom a tervet a térképen", day: n => `${n}. nap`, min: m => `kb. ${m} perc`, price: { free: "ingyenes", paid: "jegyes", part: "részben ingyenes" },
     closed: { mon: "hétfőn zárva", tue: "kedden zárva", wed: "szerdán zárva", thu: "csütörtökön zárva", fri: "pénteken zárva", sat: "szombaton zárva", sun: "vasárnap zárva" },
-    book: "Mit foglalj le előre?", required: "foglald le előre", advised: "érdemes foglalni", site: "hivatalos oldal", more: "További útitervek", all: "Az összes útiterv", src: "Források",
+    book: "Mit foglalj le előre?", required: "foglald le előre", advised: "érdemes foglalni", site: "hivatalos oldal", more: "További útitervek", all: "Az összes útiterv", src: "Források", pics: "Fotók",
     how: "A leírással ellátott látnivalókat kézzel, az alábbi források alapján ellenőriztük. A látogatási idő becslés. A nyitvatartást indulás előtt nézd meg.",
     index: "Városnéző útitervek", indexlead: `Kész tervek ${DAYS} napra Európa leglátogatottabb városaiba. Nyisd meg a térképen, és alakítsd át a napokat, a látnivalókat és a dátumot.`,
     kinds: { culture: "Kulturális hely.", history: "Történelmi hely.", sight: "Látnivaló.", market: "Piac.", green: "Zöldterület." } },
@@ -57,7 +57,7 @@ function page(lang, { title, desc, file, alt, body, trip }) {
 <meta property="og:url" content="${url}">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../${css}">
-<link rel="stylesheet" href="../pages.css?v=6">
+<link rel="stylesheet" href="../pages.css?v=7">
 </head>
 <body>
 <main class="page">
@@ -67,7 +67,7 @@ ${body}
   <p class="soft"><a href="../${u.about[0]}">${u.about[1]}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 </main>
 <script src="../scene.js?v=2"></script>
-<script src="../config.js?v=8"></script>
+<script src="../config.js?v=9"></script>
 </body>
 </html>
 `;
@@ -82,6 +82,8 @@ for (const lang of ["en", "hu"]) {
   cities.forEach((k, i) => {
     const guide = read(`data/guide/${k}.json`), plan = Plan.build(Plan.pool(guide, read(`data/starts/${k}.json`)), { days: DAYS });
     const stops = plan.flatMap(d => d.stops), top = stops.filter(s => s.info?.must).slice(0, 3).map(name).join(", ");
+    const photos = fs.existsSync(path.join(WEB, `photos/${k}.json`)) ? read(`photos/${k}.json`) : {}, photo = s => photos[s.info ? `#${s.info.id}` : s.name.local];
+    const credit = p => `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[1])}" rel="noopener">${e(p[2] || "Wikimedia Commons")}</a> (${/^https?:/.test(p[4]) ? `<a href="${e(p[4])}" rel="noopener">${e(p[3])}</a>` : e(p[3])})`;
     const facts = s => [u.min(s.min), u.price[s.info?.price], u.closed[s.info?.closed], u[s.info?.booking]].filter(Boolean).join(" · ");
     const text = s => (s.info ? [s.info.short, s.info.more, s.info.tip].map(x => x?.[lang]).filter(Boolean).join(" ") : u.kinds[s.kind]);
     const warn = s => (s.info?.alert && (!s.info.alert.until || s.info.alert.until >= today) ? `<br><strong>${e(s.info.alert[lang])}</strong>` : "");
@@ -92,10 +94,11 @@ for (const lang of ["en", "hu"]) {
     const body = `  <h1>${e(u.title(k))}</h1>
   <p>${e(u.lead(k))}</p>
   <p><a class="cta" href="${link}">${u.cta}</a></p>
-${plan.map((d, n) => `  <h2>${u.day(n + 1)}</h2>\n  <ol class="stops">\n${d.stops.map(s => `    <li><b>${e(name(s))}</b> <small class="soft">${facts(s)}</small><br>${e(text(s))}${warn(s)}</li>`).join("\n")}\n  </ol>`).join("\n")}
+${plan.map((d, n) => `  <h2>${u.day(n + 1)}</h2>\n  <ol class="stops">\n${d.stops.map(s => `    <li${photo(s) ? ' class="pic"' : ""}><span><b>${e(name(s))}</b> <small class="soft">${facts(s)}</small><br>${e(text(s))}${warn(s)}</span>${photo(s) ? `<img src="../photos/${e(photo(s)[0])}" alt="${e(name(s))}" loading="lazy">` : ""}</li>`).join("\n")}\n  </ol>`).join("\n")}
 ${book.length ? `  <h2>${u.book}</h2>\n  <ul>\n${book.map(s => `    <li>${e(name(s))}: ${u[s.info.booking]} (<a href="${e(s.info.official)}" rel="noopener">${u.site}</a>)</li>`).join("\n")}\n  </ul>\n` : ""}${guide.guide.map(g => `  <h2>${e(g.title[lang])}</h2>\n  <ul>\n${g.items.map(x => `    <li>${e(x[lang])}</li>`).join("\n")}\n  </ul>`).join("\n")}
   <p><a class="cta" href="${link}">${u.cta}</a></p>
   <p class="soft">${u.how}</p>
+${stops.some(photo) ? `  <p class="soft">${u.pics}: ${stops.map(photo).filter(Boolean).map(credit).join("; ")}.</p>\n` : ""}
   <details class="soft"><summary>${u.src}</summary><ul>${sources.map(x => `<li><a href="${e(x)}" rel="noopener">${e(decodeURI(x).replace(/^https:\/\/(www\.)?/, "").slice(0, 80))}</a></li>`).join("")}</ul></details>
   <h2>${u.more}</h2>
   <p>${others.map(x => `<a href="${u.file(x)}.html">${e(u.name(x))}</a>`).join(" · ")} · <a href="./">${u.all}</a></p>`;

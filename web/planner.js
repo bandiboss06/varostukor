@@ -5,7 +5,7 @@ const PLAN_T = {
     modePlan: "Plan", planTitle: (n, c) => `${n} ${n === 1 ? "day" : "days"} in ${c}`, planDays: "How many days?", planLikes: "What do you like most?", planWhen: "When do you arrive?", planWhenWhy: "With a date we keep closed sights off your days.",
     planEdit: "Change", planDone: "Done", planDay: n => `Day ${n}`, planN: n => `${n} ${n === 1 ? "day" : "days"}`, planFrom: d => `from ${d}`, planAll: "a bit of everything",
     planTime: "with visits", planWalk: "on foot", planHop: "One leg is too long to walk: take public transport.", planMap: "Open this day in Google Maps", planPrint: "Print or save as PDF", planShare: "Share this plan",
-    planSwap: "Swap for another sight", planDrop: "Leave out", planUndo: "Undo my changes", planMore: "Good to know", planLunch: "Food on the way", planEvening: "In the evening", planPlaces: (n, w) => `${n} ${w} within about 400 m`,
+    planShow: "Show on the map", planSwap: "Swap for another sight", planDrop: "Leave out", planUndo: "Undo my changes", planMore: "Good to know", planLunch: "Food on the way", planEvening: "In the evening", planPlaces: (n, w) => `${n} ${w} within about 400 m`,
     planMin: m => `about ${m} min`, planFree: "free", planPaid: "ticket needed", planPart: "partly free", planMust: "Must-see", planClosed: d => `closed on ${d}`, planBookReq: "Book ahead", planBookAdv: "Better to book",
     planBook: "Sort these out before you go", planBookWhy: "Tickets or time slots can run out.", planOfficial: "Official site", planGone: l => `Closed that day, so we left it out: ${l}.`, planChecked: d => `Checked: ${d}`, planSource: "source",
     planStay: "Where to stay", planStayWhy: (n, km) => `${n} is central for this plan: the middle of your days is about ${km} away on average, and it has many places to stay.`, planStayGo: "See stays here", planTours: "Guided tours",
@@ -20,7 +20,7 @@ const PLAN_T = {
     modePlan: "Útiterv", planTitle: (n, c) => `${n} nap ${inessive(c)}`, planDays: "Hány napra mész?", planLikes: "Mi érdekel a legjobban?", planWhen: "Mikor érkezel?", planWhenWhy: "Dátummal úgy osztjuk be a napokat, hogy ne menj zárt ajtókhoz.",
     planEdit: "Módosítom", planDone: "Kész", planDay: n => `${n}. nap`, planN: n => `${n} nap`, planFrom: d => `érkezés: ${d}`, planAll: "mindenből egy kicsi",
     planTime: "nézelődéssel", planWalk: "gyalog", planHop: "Az egyik szakasz gyalog túl hosszú, oda tömegközlekedéssel menj.", planMap: "A nap megnyitása a Google Térképen", planPrint: "Nyomtatás vagy mentés PDF-be", planShare: "Terv megosztása",
-    planSwap: "Cseréld másik látnivalóra", planDrop: "Kihagyom", planUndo: "Módosításaim visszavonása", planMore: "Jó tudni", planLunch: "Étkezés útközben", planEvening: "Estére", planPlaces: (n, w) => `${n} ${w} nagyjából 400 méteren`,
+    planShow: "Mutasd a térképen", planSwap: "Cseréld másik látnivalóra", planDrop: "Kihagyom", planUndo: "Módosításaim visszavonása", planMore: "Jó tudni", planLunch: "Étkezés útközben", planEvening: "Estére", planPlaces: (n, w) => `${n} ${w} nagyjából 400 méteren`,
     planMin: m => `kb. ${m} perc`, planFree: "ingyenes", planPaid: "jegyes", planPart: "részben ingyenes", planMust: "Ezt ne hagyd ki", planClosed: d => `${d} zárva`, planBookReq: "Foglald le előre", planBookAdv: "Érdemes foglalni",
     planBook: "Ezeket intézd el indulás előtt", planBookWhy: "A jegyek és az időpontok elfogyhatnak.", planOfficial: "Hivatalos oldal", planGone: l => `Aznap zárva van, ezért kihagytuk: ${l}.`, planChecked: d => `Ellenőrizve: ${d}`, planSource: "forrás",
     planStay: "Itt érdemes megszállni", planStayWhy: (n, km) => `${n} jó kiindulópont ehhez a tervhez: a napjaid közepe átlagosan kb. ${km} távolságra van, és sok a szállás.`, planStayGo: "Szállások itt", planTours: "Vezetett programok",
@@ -161,28 +161,39 @@ function drawPlan() {
   box.querySelectorAll("a[data-ev]").forEach(a => a.addEventListener("click", () => track(`${a.dataset.ev}/${key}`)));
   drawPlanMap();
 }
+const stopPhoto = s => photoOf(S.target, s.info ? `#${s.info.id}` : s.name.local);
+// The day in pictures: the sight to see first in large, up to two more beside it.
+function shotsHtml(d) {
+  const all = d.stops.map((s, j) => ({ s, j, ph: stopPhoto(s) })).filter(x => x.ph), first = all.find(x => x.s.info?.must) || all[0];
+  if (!first) return "";
+  return `<div class="pshots n${Math.min(3, all.length)}">${[first, ...all.filter(x => x !== first).sort((a, b) => !!b.s.info?.must - !!a.s.info?.must).slice(0, 2)].map(({ s, j, ph }) =>
+    `<button data-act="photo" data-k="${s.id}" aria-label="${esc(t("enlarge")(stopName(s)))}"><img src="${esc(photoUrl(ph))}" alt="" loading="lazy"><b>${j + 1}. ${esc(stopName(s))}</b></button>`).join("")}</div>`;
+}
 function dayHtml(d, i) {
   const key = S.target, meal = (m, word) => {
     if (!m) return "";
     const L = S.lang === "hu" ? 2 : 1, cc = S.meta.cities[key].cc;
     return `<li class="pmeal"><span class="thumb">${ico(m.kind === "bar" ? "bar" : "food")}</span><span><small>${t(word)}</small><a href="${gmaps(m)}" target="_blank" rel="noopener">${esc(latin(m.name, cc))}</a><small>${t("planPlaces")(m.count, COUNTED[m.kind][L])}</small></span></li>`;
   };
+  const shots = d.stops.map(stopPhoto).filter(Boolean);
   const mid = Math.floor((d.stops.length - 1) / 2);
   return `<article class="pday${i === P.day ? " on" : ""}">
     <h3 class="pdate">${t("planDay")(i + 1)}${d.date ? `, ${dayDate(d.date, true)}` : ""}</h3>
+    ${shotsHtml(d)}
     <p class="pstat"><span>${t("about5")} <b>${timeText(Math.max(30, Math.round(d.min / 30) * 30))}</b> ${t("planTime")}</span>${d.km ? `<span><b>${kmText(d.km)}</b> ${t("planWalk")}</span>` : ""}</p>
     <ol class="plist">${d.stops.map((s, j) => stopHtml(s, j) + (j === mid ? meal(d.lunch, "planLunch") : "")).join("")}${meal(d.evening, "planEvening")}</ol>
     ${d.hop ? `<p class="pnote">${t("planHop")}</p>` : ""}
     ${d.closed ? `<p class="pnote">${esc(t("planGone")(d.closed.map(stopName).join(", ")))}</p>` : ""}
     <a class="pgo" href="${esc(Plan.mapUrl(d))}" target="_blank" rel="noopener">${ico("route")}${t("planMap")}</a>
+    ${shots.length ? `<small class="credits">${t("photos")}: ${shots.map(creditOf).join("; ")}</small>` : ""}
   </article>`;
 }
 function stopHtml(s, j) {
-  const x = s.info, name = stopName(s), warn = alertOf(s), home = inLang(x?.home?.[S.home]);
+  const x = s.info, ph = stopPhoto(s), name = stopName(s), warn = alertOf(s), home = inLang(x?.home?.[S.home]);
   const facts = [t("planMin")(s.min), x?.price && t({ free: "planFree", paid: "planPaid", part: "planPart" }[x.price]), x?.closed && t("planClosed")(t("week")[x.closed])].filter(Boolean).join(" · ");
   const more = x ? [inLang(x.more), inLang(x.fact), inLang(x.tip), home].filter(Boolean) : [];
-  return `<li class="pstop"><button class="thumb" data-act="show" data-k="${s.id}" aria-label="${j + 1}. ${esc(name)}">${ico(PLAN_ICON[s.kind])}<em>${j + 1}</em></button>
-    <div><span class="phd"><b class="pname">${esc(name)}</b>${x?.must ? `<span class="pmust">${t("planMust")}</span>` : ""}</span>
+  return `<li class="pstop"><button class="thumb" data-act="${ph ? "photo" : "show"}" data-k="${s.id}" aria-label="${j + 1}. ${esc(ph ? t("enlarge")(name) : name)}">${ico(PLAN_ICON[s.kind])}${ph ? `<img src="${esc(photoUrl(ph))}" alt="" loading="lazy">` : ""}<em>${j + 1}</em></button>
+    <div><span class="phd"><button class="pname" data-act="show" data-k="${s.id}" title="${t("planShow")}">${esc(name)}</button>${x?.must ? `<span class="pmust">${t("planMust")}</span>` : ""}</span>
       <p>${x ? esc(inLang(x.short)) : t("kinds")[s.kind]}</p><small>${facts}</small>
       ${["required", "advised"].includes(x?.booking) ? `<small class="pbook">${ico("ticket")}${t(x.booking === "required" ? "planBookReq" : "planBookAdv")}</small>` : ""}
       ${warn ? `<p class="palert">${ico("info")}<span>${esc(warn)}</span></p>` : ""}
@@ -197,6 +208,7 @@ function planAct(act, k) {
   if (act === "share") { writeHash(); track(`plan-share/${S.target}`); shareUrl(location.href); return; }
   if (act === "twin") { S.mode = "spot"; enterMode(); run(); $("panel").scrollTop = 0; return; }
   if (act === "day") { P.day = +k; drawPlan(); $("plan").querySelector(`.ptabs [data-k="${k}"]`)?.focus({ preventScroll: true }); return; }
+  if (act === "photo") { const s = P.plan.flatMap(d => d.stops).find(x => x.id === k); openPhoto({ photo: stopPhoto(s), label: stopName(s), text: s.info ? inLang(s.info.short) : "" }); return; }
   if (act === "show") { const s = P.plan.flatMap(d => d.stops).find(x => x.id === k); if (isMobile()) setSheet(false); map.flyTo(visibleCenter(s.lat, s.lon, 16), 16, { duration: 0.6 }); return; }
   if (act === "undo") P.edits = [];
   if (act === "swap" || act === "drop") P.edits.push({ id: k, how: act });
@@ -215,7 +227,7 @@ function drawPlanMap(route) {
   else if (d.stops.length > 1) line(d.stops.map(s => [s.lat, s.lon]), { color: TRIP_C, weight: 3, opacity: .8, dashArray: "1 9" });
   // A name points away from the closest other stop, so two neighbours do not cover each other.
   const next = s => d.stops.filter(o => o !== s).sort((a, b) => Plan.km(s, a) - Plan.km(s, b))[0];
-  d.stops.forEach((s, j) => L.marker([s.lat, s.lon], { icon: stopIcon({ e: PLAN_ICON[s.kind], label: stopName(s) }, j, d.stops.length > 1 && s.lon < next(s).lon), title: `${j + 1}. ${stopName(s)}`, zIndexOffset: 400, riseOnHover: true })
+  d.stops.forEach((s, j) => L.marker([s.lat, s.lon], { icon: stopIcon({ e: PLAN_ICON[s.kind], label: stopName(s), photo: stopPhoto(s) }, j, d.stops.length > 1 && s.lon < next(s).lon), title: `${j + 1}. ${stopName(s)}`, zIndexOffset: 400, riseOnHover: true })
     .on("click", () => planAct("show", s.id)).addTo(g));
   setAttribution(!!route);
   if (route) return;
