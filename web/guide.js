@@ -101,7 +101,7 @@ const STARTS = {}, PHOTOS = {};
 async function loadStarts(key) {
   // Without the list the answer still stands, so a failed download is not worth an error.
   // The same goes for the photos.
-  await Promise.all([[STARTS, "starts"], [PHOTOS, "photos"]].map(async ([store, dir]) => {
+  await Promise.all([[STARTS, "starts"], ...(CONFIG.photos ? [[PHOTOS, "photos"]] : [])].map(async ([store, dir]) => {
     try { store[key] ??= await getJSON(`data/${dir}/${key}.json`); } catch (e) {}
   }));
 }
