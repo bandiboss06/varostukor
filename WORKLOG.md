@@ -192,3 +192,7 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 50. **A rajzok passzolnak a helyhez** (Andris kérése, dec. 24.): a házikók mellé kávéscsésze, koktél, hangjegy (klubok), tányér, stand, múzeum, vár, fényképezőgép, paletta, bevásárlótáska, park és hajó került.
     - Távolról a rajz azt mutatja, miben erős a környék; ház csak ott van, ahol egyszerűen nyüzsgés van. A szomszédok lehetőleg mást mutatnak, Hangulat módban a választott hangulat rajza kap előnyt.
     - Nagyításkor korábban minden eltűnt. Most 14-es nagyítástól a rajzok valódi utcákra és látnivalókra kerülnek (`data/starts`), rámutatva vagy koppintva a név és a darabszám is látszik. A séta megállóit nem takarják.
+
+## Dec 24 – látogatottságmérés
+
+- A GoatCounter bekötve (`web/config.js`). Süti nélkül számolja a látogatásokat és a gombnyomásokat; a Rólunk oldal szövege magától átvált.

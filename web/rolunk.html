@@ -41,7 +41,7 @@
   <p><a class="cta" href="./">Keresek egy ikerhelyet</a></p>
 </main>
 <script src="scene.js?v=2"></script>
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <script>
   const paid = Object.values(CONFIG.partners).some(p => p.paid);
   document.querySelectorAll("[data-paid]").forEach(e => e.hidden = (e.dataset.paid === "yes") !== paid);

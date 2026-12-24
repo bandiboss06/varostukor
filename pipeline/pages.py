@@ -165,7 +165,7 @@ def page_html(lang, title, desc, path, alt, body, pair=("budapest", "london")):
   <p class="soft"><a href="../{u['abouturl']}">{u['about']}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 </main>
 <script src="../scene.js?v=2"></script>
-<script src="../config.js?v=1"></script>
+<script src="../config.js?v=2"></script>
 </body>
 </html>
 """

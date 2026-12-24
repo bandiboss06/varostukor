@@ -4,7 +4,7 @@ const CONFIG = {
   // Trip cities with the guided answer (guide.js). Each needs data/starts/<city>.json from pipeline/starts.py.
   guided: ["budapest", "london", "berlin", "paris", "rome", "barcelona"],
   // GoatCounter site code ("citymirror" for citymirror.goatcounter.com). Empty = nothing is counted.
-  goatcounter: "",
+  goatcounter: "bandiboss06",
   // Stop photos stay off until someone has looked through the lists in data/photos/.
   photos: false,
   // Photos come straight from Wikimedia Commons; authors and licences are in data/photos/ and shown with them.
