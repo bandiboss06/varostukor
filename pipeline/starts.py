@@ -57,8 +57,8 @@ FAMOUS_KINDS = {
 }
 # Landmarks filed as offices, next to hundreds of real offices: named one by one.
 LANDMARKS = {"Országház": "history", "Assemblée nationale": "history"}
-# Widely translated names that are not a sight to visit: the metre as a unit, and a library for scholars only.
-SKIP = {"Mètre étalon", "Biblioteca Apostolica Vaticana"}
+# Entries that turned out not to be a sight when looked at (a grave, an embassy, a monument long gone): {city: [names]}.
+SKIP = json.loads((Path(__file__).parent / "starts_skip.json").read_text())
 MIN_COUNT = 5       # fewer than this is not a "street full of cafés"
 STREET_M = 35       # a place belongs to a street this close to it
 REACH_KM = 0.2      # half the stretch
@@ -96,6 +96,15 @@ def seg_dist(p, a, b):
     return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
 
 
+def inside(p, rings):
+    hit = False
+    for ring in rings:
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+            if (y1 > p[1]) != (y2 > p[1]) and p[0] < (x2 - x1) * (p[1] - y1) / (y2 - y1) + x1:
+                hit = not hit
+    return hit
+
+
 def read_tile(url, x, y):
     """Places on streets [(street, kind, lat, lon, place name)], sights and named street lines of one tile."""
     p = CACHE / f"{x}_{y}.pbf"
@@ -113,6 +122,9 @@ def read_tile(url, x, y):
             for part in ([g["coordinates"]] if g["type"] == "LineString" else
                          g["coordinates"] if g["type"] == "MultiLineString" else []):
                 lines.append((name, part))
+    # Every enclosure of a zoo is mapped as an attraction of its own; the zoo itself is enough.
+    zoos = [part for f in d.get("landuse", {}).get("features", []) if f["properties"].get("class") == "zoo"
+            for part in ([f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"])]
     on_street, sights = [], []
     for f in d["poi"]["features"]:
         px, py = f["geometry"]["coordinates"] if f["geometry"]["type"] == "Point" else f["geometry"]["coordinates"][0]
@@ -129,7 +141,7 @@ def read_tile(url, x, y):
                     on_street.append((best[1], kind, lat, lon, name))
         kind, least = FAMOUS_KINDS.get(sub, (SIGHT_KINDS.get(sub) or LANDMARKS.get(name), 0))
         fame = sum(k.startswith("name:") for k in pr)
-        if name and kind and fame >= least and name not in SKIP:
+        if name and kind and fame >= least and not (sub == "attraction" and any(inside((px, py), z) for z in zoos)):
             sights.append([name, pr.get("name:en"), pr.get("name:hu"), round(lat, 5), round(lon, 5), kind, fame])
     return on_street, sights, [(n, [to_latlon(x, y, px, py, ext) for px, py in l]) for n, l in lines]
 
@@ -187,6 +199,7 @@ def main(*keys):
         la, lo = [c[1] for c in cells], [c[2] for c in cells]
         (x0, y1), (x1, y0) = tile_xy(min(la), min(lo)), tile_xy(max(la), max(lo))
         tiles = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
+        skip = set(SKIP["*"] + SKIP.get(k, []))
         by_street, sights, lines = collections.defaultdict(list), {}, collections.defaultdict(list)
         with cf.ThreadPoolExecutor(8) as ex:
             for on, si, li in ex.map(lambda q: read_tile(url, *q), tiles):
@@ -195,7 +208,7 @@ def main(*keys):
                 for name, part in li:
                     lines[name].append(part)
                 for s in si:
-                    if s[6] >= MIN_FAME:
+                    if s[6] >= MIN_FAME and s[0] not in skip and s[1] not in skip:
                         old = sights.get(s[0])
                         if not old or s[6] > old[6]:
                             sights[s[0]] = s
