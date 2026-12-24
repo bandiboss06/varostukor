@@ -187,7 +187,7 @@ const MARKS = {
 // ---------- the 90 cities: house style | what stands behind | landmarks from left to right ----------
 // The first landmarks stand left of the middle, where the city's name is, so tall ones come later.
 const CITY_ART = {
-  budapest: "mansard||chain parliament", london: "flat||towerbridge westminster bigben wheel", berlin: "flat||brandenburg tv", lisbon: "tile|hillhouses|tram belem", porto: "tile|hillhouses|ironbridge clerigos",
+  budapest: "mansard||chain parliament", london: "flat||towerbridge westminster bigben wheel", berlin: "flat||brandenburg tv", lisbon: "tile|hillhouses|tram chain belem", porto: "tile|hillhouses|ironbridge clerigos",
   madrid: "mansard||alcala cibeles", barcelona: "mansard||palm sagrada", valencia: "flat||hemis palm", seville: "tile||palm giralda palm", malaga: "cube||boat alcazaba palm", granada: "cube|mountains|alhambra cypress",
   bilbao: "flat|hill|guggenheim", paris: "mansard||arc sacre eiffel", lyon: "tile||fourviere pencil", marseille: "tile||boat garde", nice: "flat||parasol negresco palm", bordeaux: "mansard||bourse monument",
   rome: "tile||cypress colosseum basilica", florence: "tile|hill|cypress duomofi", venice: "tile||gondola sanmarco campanile", milan: "flat||duomomi velasca", naples: "flat|vesuvio|castelnuovo boat", bologna: "tile||arcade twotowers", palermo: "cube||palm reddomes palm",
