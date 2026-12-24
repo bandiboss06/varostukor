@@ -48,6 +48,17 @@ SIGHT_KINDS = {
     "attraction": "sight", "viewpoint": "sight", "marketplace": "market",
     "park": "green", "garden": "green", "nature_reserve": "green", "zoo": "green",
 }
+# Kinds that are mostly ordinary places, so only the widely known ones count: subclass -> (kind, least fame).
+# In the tiles a church has its religion as subclass, and Casa Batlló is filed as an artwork.
+FAMOUS_KINDS = {
+    **{k: ("history", 15) for k in ("christian", "jewish", "muslim", "buddhist", "hindu", "sikh")},
+    "artwork": ("sight", 30), "townhall": ("history", 20), "cemetery": ("green", 25), "library": ("culture", 36),
+    "water_park": ("sight", 20),
+}
+# Landmarks filed as offices, next to hundreds of real offices: named one by one.
+LANDMARKS = {"Országház": "history", "Assemblée nationale": "history"}
+# Widely translated names that are not a sight to visit: the metre as a unit, and a library for scholars only.
+SKIP = {"Mètre étalon", "Biblioteca Apostolica Vaticana"}
 MIN_COUNT = 5       # fewer than this is not a "street full of cafés"
 STREET_M = 35       # a place belongs to a street this close to it
 REACH_KM = 0.2      # half the stretch
@@ -116,9 +127,10 @@ def read_tile(url, x, y):
                            default=(1e9, None))
                 if best[0] * metres <= STREET_M:
                     on_street.append((best[1], kind, lat, lon, name))
-        if name and sub in SIGHT_KINDS:
-            fame = sum(k.startswith("name:") for k in pr)
-            sights.append([name, pr.get("name:en"), pr.get("name:hu"), round(lat, 5), round(lon, 5), SIGHT_KINDS[sub], fame])
+        kind, least = FAMOUS_KINDS.get(sub, (SIGHT_KINDS.get(sub) or LANDMARKS.get(name), 0))
+        fame = sum(k.startswith("name:") for k in pr)
+        if name and kind and fame >= least and name not in SKIP:
+            sights.append([name, pr.get("name:en"), pr.get("name:hu"), round(lat, 5), round(lon, 5), kind, fame])
     return on_street, sights, [(n, [to_latlon(x, y, px, py, ext) for px, py in l]) for n, l in lines]
 
 
