@@ -213,3 +213,4 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 53. **Látszanak a látnivalók** (Andris kérése, dec. 24.). A nap terve nagy képekkel nyílik, minden megállónál és a térképen is kis kép van, koppintásra kinagyítható. A városonkénti tervoldalakra is felkerültek.
     - A képek a Wikimedia Commonsból valók, üzleti célra is használható engedéllyel, mindig szerzővel és licenccel. Saját másolatot tárolunk (`web/photos`), így a látogatóról semmi nem jut a Wikimediához.
     - Csak olyan kép kerül ki, amit Claude egyenként megnézett. A képtár lassan enged letölteni, ezért a képek részletekben kerülnek fel; ahol még nincs, ott az eddigi ikon látszik.
+    - Este óta a 305 ellenőrzött látnivalóból 290-nek van képe. Hiányzik 15, köztük a krakkói Mária-templom és a koppenhágai Kis hableány: ezekhez nem volt használható, szabad kép. A többi 70 városnak még nincs képe.
