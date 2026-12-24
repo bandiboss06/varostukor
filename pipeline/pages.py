@@ -154,8 +154,8 @@ def page_html(lang, title, desc, path, alt, body, pair=("budapest", "london")):
 <meta property="og:image" content="{SITE}og.png">
 <meta property="og:url" content="{SITE}{path}">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=47">
-<link rel="stylesheet" href="../pages.css?v=5">
+<link rel="stylesheet" href="../style.css?v=48">
+<link rel="stylesheet" href="../pages.css?v=6">
 </head>
 <body>
 <main class="page">
@@ -165,7 +165,7 @@ def page_html(lang, title, desc, path, alt, body, pair=("budapest", "london")):
   <p class="soft"><a href="../{u['abouturl']}">{u['about']}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 </main>
 <script src="../scene.js?v=2"></script>
-<script src="../config.js?v=2"></script>
+<script src="../config.js?v=8"></script>
 </body>
 </html>
 """
@@ -220,6 +220,8 @@ def main():
         body = f'  <h1>{u["index"]}</h1>\n  <p>{u["indexlead"]}</p>\n  <ul class="twins">\n{"".join(cards.values())}  </ul>\n  <p><a class="cta" href="../">{u["cta"]}</a></p>'
         (out / "index.html").write_text(page_html(lang, u["index"], u["indexlead"], f"{u['dir']}/", f"{o['dir']}/", body))
         paths.append(f"{u['dir']}/")
+    # the city plans come from guides.js; run that first
+    paths += [f"{d}/{'' if f.name == 'index.html' else f.name}" for d in ("plans", "utitervek") for f in sorted((WEB / d).glob("*.html"))]
     (WEB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in paths) + "</urlset>\n")
     print(f"{len(PAGES)} twins, {len(paths)} addresses in the sitemap")

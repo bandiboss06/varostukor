@@ -24,7 +24,8 @@
   "Protestant Church in Switzerland"
  ],
  "bordeaux": [
-  "University of Bordeaux"
+  "University of Bordeaux",
+  "BETASOM"
  ],
  "bucharest": [
   "Aero L-29 Delfin",
@@ -57,7 +58,9 @@
   "Casalnuovo di Napoli"
  ],
  "nuremberg": [
-  "Günther Uecker"
+  "Günther Uecker",
+  "Felsengänge",
+  "Hallerwiese"
  ],
  "oslo": [
   "Edvard Munch's Grave",
@@ -69,7 +72,8 @@
   "Sigurd Hoel"
  ],
  "palermo": [
-  "Lockheed F-104 Starfighter"
+  "Lockheed F-104 Starfighter",
+  "G.59"
  ],
  "prague": [
   "Prague 1",
@@ -102,7 +106,8 @@
   "Colossus of Rhodes"
  ],
  "seville": [
-  "hórreo"
+  "hórreo",
+  "Hungarian Pavilion Expo 92"
  ],
  "skopje": [
   "Skopje"
@@ -111,7 +116,8 @@
   "Катедрален храм “Успение Богородично”"
  ],
  "stockholm": [
-  "Police Helicopter"
+  "Police Helicopter",
+  "Kastellet"
  ],
  "thessaloniki": [
   "innovation"
@@ -120,7 +126,8 @@
   "Albanian Orthodox Church"
  ],
  "valencia": [
-  "Mislata"
+  "Mislata",
+  "Mariano Benlliure"
  ],
  "istanbul": [
   "Üsküdar",
@@ -144,5 +151,35 @@
   "Bir-Hakeim",
   "Radiant Bellevue",
   "Tête d'Or"
+ ],
+ "porto": [
+  "Jardim de João Chagas"
+ ],
+ "verona": [
+  "Chiesa di San Nicolò"
+ ],
+ "vilnius": [
+  "Laisvės kelias"
+ ],
+ "vienna": [
+  "Palais Szeps",
+  "Palais Coburg"
+ ],
+ "ohrid": [
+  "Monuments of Saints Cyril and Methodius"
+ ],
+ "monaco": [
+  "Tropaeum Alpium",
+  "Roquebrune castle",
+  "Villa E-1027"
+ ],
+ "rotterdam": [
+  "Dockyard V"
+ ],
+ "brussels": [
+  "Citizen's Garden"
+ ],
+ "helsinki": [
+  "Finnish Orthodox Church"
  ]
 }

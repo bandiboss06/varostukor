@@ -28,3 +28,11 @@ body { background: var(--paper); }
 .page .cta { display: inline-flex; align-items: center; min-height: 54px; margin: 8px 0 4px; background: var(--trip); color: #fff; font-weight: 600; text-decoration: none; border-radius: 18px; padding: 12px 26px; transition: background .15s; }
 .page .cta:hover { background: var(--trip-deep); }
 @media (max-width: 720px) { .top { margin-bottom: 40px; } .banner { height: 200px; margin: -20px 0 28px; border-radius: 22px; } }
+/* city plans */
+.stops { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 18px; }
+.stops li { counter-increment: s; position: relative; padding-left: 46px; }
+.stops li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--trip); color: #fff; font: 600 15px/1 var(--display); }
+.stops small { font-size: 14.5px; }
+.page ul:not(.twins) { padding-left: 22px; }
+.page details li { font-size: 14px; overflow-wrap: anywhere; }
+.page summary { cursor: pointer; font-weight: 600; margin: 8px 0; }

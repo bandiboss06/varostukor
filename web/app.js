@@ -10,11 +10,9 @@ const T = {
     emptyTitle: "Which cities stole your heart?", emptyText: "Add at least one and we'll find its match.",
     likeX: c => `Feels like ${c}`, trending: "Trending", watchTT: "Watch on TikTok", source: "Source",
     trendNote: d => `Spotted in articles & TikTok lists · ${d}`, explore: "Explore", nextTag: "Which city is your <em>match</em>?",
-    introTitle: "Your favourite place has a twin", intro1: "Pick your home & your trip", intro2: "Tap a spot you love at home", intro3: "See its twin on the map",
-    introGo: "Show me the map",
     tapHint: "Tap your favourite spot", resSpot: "Your twins", resVibe: "Go here",
     pickVibe: "Pick a mood or two!", note: "Made with OpenStreetMap data", smallTown: "Small town: fewer distinct neighbourhoods, so matches are looser.",
-    tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet", navigate: "Directions", surprise: "Surprise me", nextCap: "Your match", swapCities: "Swap cities", help: "How it works", save: "Save", saved: "Saved", unsave: "Remove", savedToast: "Saved for this trip", introNote: "We compare what's around each spot (cafés, bars, parks, history…) using OpenStreetMap data, then find the most similar area.", loadErr: "Oops, couldn't load that. Check your connection and try again.", share: "Share this view", copied: "Link copied!",
+    tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet", navigate: "Directions", surprise: "Surprise me", nextCap: "Your match", swapCities: "Swap cities", help: "How it works", save: "Save", saved: "Saved", unsave: "Remove", savedToast: "Saved for this trip", loadErr: "Oops, couldn't load that. Check your connection and try again.", share: "Share this view", copied: "Link copied!",
     moreSoon: n => `${n} more cities on the way…`, soon: "soon",
     quiet: "quiet area", near: "near",
     stays: "Stays here", tours: "Things to do", ad: "ad", card: "Picture",
@@ -32,10 +30,10 @@ const T = {
     dayVisits: "Times are approximate, with half an hour for each stop.", dayEst: "The distance is an estimate; the line only shows the order.", dayDown: "The route planner can't be reached right now, so the distance is an estimate and the line only shows the order.", dayWait: "Finding the way along the streets…",
     dayFew: "Put back at least two stops.", dayLong: "That's a long walk.", dayLeave: n => `Leave out ${n}`, dayLoop: "Round trip", dayStart: "My own start", dayTap: "Tap the map…", dayTapToast: "Tap the map where you start", dayOwn: "My own start", dayNoStart: "Remove my own start",
     dayFrom: n => `From your saved area: ${n}`, dayOther: "Another sight", dayFirst: "Make it first", dayDrop: "Leave out", dayExtra: "More from your saved places", dayWithout: l => `No well-known sight nearby, so left out: ${l}.`, dayTake: "Add to my saved places",
-    about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
+    sameCity: "Pick two different cities.", about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/", plans: "City plans", plansUrl: "plans/",
   },
   hu: {
-    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk", navigate: "Útvonal", surprise: "Lepj meg!", nextCap: "Hozzád illik", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket.", loadErr: "Hoppá, ez most nem töltött be. Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva!",
+    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk", navigate: "Útvonal", surprise: "Lepj meg!", nextCap: "Hozzád illik", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra", loadErr: "Hoppá, ez most nem töltött be. Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva!",
     moreSoon: n => `Még ${n} város úton van…`, soon: "hamarosan",
     modeSpot: "Helyem", modeVibe: "Hangulat", modeNext: "Városmatch",
     loved: "Ezeket imádtam", notForMe: "Nem az én világom", optional: "nem kötelező", addCity: "Város hozzáadása",
@@ -43,8 +41,6 @@ const T = {
     emptyTitle: "Melyik városba szerettél bele?", emptyText: "Adj hozzá legalább egyet, és megkeressük a párját.",
     likeX: c => `Olyan, mint ${c}`, trending: "Felkapott", watchTT: "Nézd meg TikTokon", source: "Forrás",
     trendNote: d => `Cikkekből és TikTok-listákból · ${d}`, explore: "Felfedezem", nextTag: "Melyik város <em>illik</em> hozzád?",
-    introTitle: "A kedvenc helyednek van ikre", intro1: "Válaszd ki, hol laksz és hova mész", intro2: "Koppints egy otthoni kedvenc helyedre", intro3: "A térképen ott az ikerhelye",
-    introGo: "Mutasd a térképet",
     tapHint: "Koppints a kedvenc helyedre", resSpot: "Az ikerhelyeid", resVibe: "Ide menj",
     pickVibe: "Válassz egy-két hangulatot!", note: "OpenStreetMap-adatokból, szeretettel", smallTown: "Kis város: kevesebb a különböző környék, így a találatok lazábbak lehetnek.",
     tagline: (h, t) => `${/^[aáeéiíoóöőuúüű]/i.test(adjHu(h)) ? "Az" : "A"} <em>${adjHu(h)}</em> kedvenceid <em>${inessive(t)}</em>`,
@@ -64,7 +60,7 @@ const T = {
     dayVisits: "Az idők közelítő értékek, megállónként fél óra nézelődéssel.", dayEst: "A távolság becslés, a vonal csak a sorrendet mutatja.", dayDown: "Az útvonaltervező most nem érhető el, ezért a távolság becslés, a vonal csak a sorrendet mutatja.", dayWait: "Keressük az utat az utcákon…",
     dayFew: "Tegyél vissza legalább két megállót.", dayLong: "Ez hosszú séta.", dayLeave: n => `Hagyjuk ki: ${n}`, dayLoop: "Körséta", dayStart: "Saját kiindulópont", dayTap: "Koppints a térképre…", dayTapToast: "Koppints a térképen oda, ahonnan indulsz", dayOwn: "Saját kiindulópont", dayNoStart: "Saját kiindulópont törlése",
     dayFrom: n => `A mentett környéked: ${n}`, dayOther: "Másik látnivaló", dayFirst: "Legyen az első", dayDrop: "Kihagyom", dayExtra: "Még a mentéseidből", dayWithout: l => `Nincs ismert látnivaló a közelében, ezért kimaradt: ${l}.`, dayTake: "Átveszem a mentéseim közé",
-    about: "Rólunk", aboutUrl: "rolunk.html", twins: "Híres ikrek", twinsUrl: "ikrek/",
+    sameCity: "Két különböző várost válassz.", about: "Rólunk", aboutUrl: "rolunk.html", twins: "Híres ikrek", twinsUrl: "ikrek/", plans: "Útitervek", plansUrl: "utitervek/",
   },
 };
 
@@ -130,7 +126,7 @@ const VIBES = [
 // ---------- state ----------
 const S = {
   lang: (navigator.language || "").startsWith("hu") ? "hu" : "en",
-  mode: "spot",
+  mode: "plan",
   home: "budapest", target: "london",
   spot: null,            // {lat, lon, name}
   vibes: new Set(["cafe", "green"]),
@@ -141,7 +137,7 @@ const S = {
   pick: { key: "", dir: null, more: false },  // how the visitor shaped the answer to the current question
 };
 try { S.lang = localStorage.getItem("cm-lang") || S.lang; } catch (e) {}
-const t = k => T[S.lang][k];
+const t = k => T[S.lang][k] ?? PLAN_T[S.lang][k];
 const $ = id => document.getElementById(id);
 
 // ---------- data ----------
@@ -296,7 +292,7 @@ const tipHtml = (city, c, lead) => {
 function hideTip() { hoverId = null; hoverTip.remove(); }
 function hoverCell(e) {
   const city = S.cities[S.target];
-  const busy = S.mode === "next" || Day.open || !city || e.originalEvent.target.closest?.(".leaflet-marker-icon, .leaflet-control, .leaflet-popup");
+  const busy = S.mode === "next" || S.mode === "plan" || Day.open || !city || e.originalEvent.target.closest?.(".leaflet-marker-icon, .leaflet-control, .leaflet-popup");
   const c = busy ? null : city.byId.get(h3.latLngToCell(e.latlng.lat, e.latlng.lng, S.meta.cities[S.target].res));
   if (!c) return hideTip();
   const place = placeAt(e.latlng), id = place ? `${place.lat},${place.lon}` : c.id;
@@ -327,7 +323,7 @@ const isMobile = () => innerWidth <= 720;
 const panelWidth = () => (isMobile() ? 0 : $("panel").offsetWidth + 16);
 // Space the panel covers: on desktop a column on the left, on mobile a sheet at the bottom.
 const sheetH = () => (isMobile()
-  ? Math.min($("panel").scrollHeight, innerHeight * (document.body.classList.contains("sheet-full") ? 0.86 : 0.52)) + 8 : 0);
+  ? Math.min($("panel").scrollHeight, innerHeight * (document.body.classList.contains("sheet-full") ? 0.86 : S.mode === "plan" ? 0.64 : 0.52)) + 8 : 0);
 // names = room at the sides for the names beside the stops of a walk.
 const fitPad = (names = 0) => ({ paddingTopLeft: [panelWidth() + names, isMobile() ? 72 : 60], paddingBottomRight: [names, sheetH() + 10] });
 // Map centre that puts a point in the middle of the visible (uncovered) part of the map.
@@ -351,8 +347,9 @@ function focus(i) {
 
 // ---------- modes ----------
 let runSeq = 0;
-const guided = () => CONFIG.guided.includes(S.target);
-const prepareGuide = () => (guided() ? Promise.all([loadStarts(S.target), loadTrending()]) : null);
+// The guided answer needs the city's streets and sights (data/starts/); if they fail to load, the plain list stands.
+const guided = () => !!STARTS[S.target];
+const prepareGuide = () => Promise.all([loadStarts(S.target), loadTrending().catch(() => {})]);
 // The visitor's choice of direction belongs to one question; a new question starts from our own answer.
 const questionKey = () => [S.mode, S.home, S.target, S.mode === "vibe" ? [...S.vibes].sort() : S.spot && [S.spot.lat.toFixed(4), S.spot.lon.toFixed(4)]].join();
 function currentPick() {
@@ -382,6 +379,19 @@ async function runSpot() {
   trackOnce(`match/${S.home}/${S.target}`);
 }
 
+// A mood alone would send people to suburbs: scores are ranks within the city, so a quiet quarter with one
+// old wall is as "historic" as the old town. draw (0.35..1) = how much a visitor finds in walking distance.
+const DRAWS = {};
+function drawOf(key, city) {
+  if (DRAWS[key]) return DRAWS[key];
+  const { sights = [], streets = [] } = STARTS[key] || {};
+  if (!sights.length) return new Map(city.cells.map(c => [c.id, 1]));
+  const pts = [...sights.map(s => [s[3], s[4], Math.log(s[6]) ** 2]), ...streets.map(s => [s[1], s[2], Math.sqrt(s[4])])];
+  const raw = city.cells.map(c => pts.reduce((sum, [lat, lon, w]) => { const d = kmBetween(c, { lat, lon }); return d < 1.2 ? sum + w * Math.exp(-d / 0.45) : sum; }, 0));
+  const high = [...raw].sort((a, b) => b - a)[Math.floor(raw.length * 0.03)] || 1;
+  return (DRAWS[key] = new Map(city.cells.map((c, i) => [c.id, 0.35 + 0.65 * Math.min(1, raw[i] / high) ** 0.6])));
+}
+
 async function runVibe() {
   const seq = ++runSeq;
   const [target] = await Promise.all([loadCity(S.target), prepareGuide()]);
@@ -392,9 +402,10 @@ async function runVibe() {
     return;
   }
   // Geometric mean: a cell has to fit *every* chosen vibe, not just one of them.
-  const sc = new Map(target.cells.map(c => [c.id, Math.exp(fs.reduce((s, v) => s + Math.log(0.02 + v.f(c)), 0) / fs.length)]));
+  const draw = drawOf(S.target, target);
+  const sc = new Map(target.cells.map(c => [c.id, Math.exp(fs.reduce((s, v) => s + Math.log(0.02 + v.f(c)), 0) / fs.length) * draw.get(c.id)]));
   showMatch(S.target, target, sc);
-  renderResults(target, [...target.cells].sort((a, b) => sc.get(b.id) - sc.get(a.id)), c => Math.round(100 * sc.get(c.id)), null);
+  renderResults(target, [...target.cells].sort((a, b) => sc.get(b.id) - sc.get(a.id)), c => Math.min(99, Math.round(100 * sc.get(c.id))), null);
   $("sel-name").textContent = "";
 }
 
@@ -471,7 +482,6 @@ function renderResults(city, ranked, pct, home) {
   // The answer is a walk, so the map opens on it; the other picks are a tap away.
   pins(top, { names: top.map(c => placeName(city, c)), letters: !!guide, fit: guide ? [] : top });
   reflect();
-  S.demo = { trip: placeName(city, top[0]), pct: pct(top[0]) };
   // Desktop has room to show the best twin's actions straight away; the map stays on the overview.
   if (!isMobile()) { $("results").firstElementChild?.classList.add("on"); pinLayer.getLayers()[0]?.getElement()?.classList.add("on"); }
   drawStarts(0);
@@ -909,14 +919,20 @@ function writeHash() {
   if (!S.meta) return;
   const q = new URLSearchParams();
   q.set("h", S.home); q.set("t", S.target); q.set("m", S.mode);
-  if (S.mode === "spot" && S.spot) q.set("s", `${S.spot.lat.toFixed(4)},${S.spot.lon.toFixed(4)}`);
+  if (S.mode === "plan") {
+    q.set("n", P.days);
+    if (P.likes.size) q.set("l", [...P.likes].join(","));
+    if (P.date) q.set("on", P.date);
+    if (P.edits.length) q.set("e", Plan.encodeEdits(P.edits));
+  }
+  if (["spot", "plan"].includes(S.mode) && S.spot) q.set("s", `${S.spot.lat.toFixed(4)},${S.spot.lon.toFixed(4)}`);
   if (S.mode === "vibe") q.set("v", [...S.vibes].join(","));
   if (S.mode === "next") {
     const pick = v => [...S.visited].filter(([, x]) => x === v).map(([n]) => n).join(",");
     if (pick(1)) q.set("love", pick(1));
     if (pick(-1)) q.set("meh", pick(-1));
   }
-  if (S.mode !== "next" && guided() && currentPick().dir) q.set("d", S.pick.dir);
+  if (["spot", "vibe"].includes(S.mode) && guided() && currentPick().dir) q.set("d", S.pick.dir);
   if (trendOn) q.set("hot", "1");
   const sv = S.saved[S.target] || [];
   if (Day.shared) { q.set("walk", Walk.encode(Day.shared)); if (Day.loop) q.set("loop", "1"); }  // a shared walk stays apart from the own places
@@ -929,7 +945,12 @@ function readHash() {
   if (!q.has("m")) return;
   if (S.meta.cities[q.get("h")]) S.home = q.get("h");
   if (S.meta.cities[q.get("t")] && q.get("t") !== S.home) S.target = q.get("t");
-  if (["spot", "vibe", "next"].includes(q.get("m"))) S.mode = q.get("m");
+  if (["plan", "spot", "vibe", "next"].includes(q.get("m"))) S.mode = q.get("m");
+  if (S.mode === "plan") {
+    P.likes = new Set(); P.date = null;
+    setPlan({ days: +q.get("n"), likes: (q.get("l") || "").split(","), date: q.get("on") });
+    P.edits = Plan.decodeEdits(q.get("e"));
+  }
   const sp = (q.get("s") || "").split(",").map(Number);
   if (sp.length === 2 && sp.every(Number.isFinite)) {
     const known = (S.meta.spots[S.home] || []).find(x => Math.abs(x.lat - sp[0]) < 2e-4 && Math.abs(x.lon - sp[1]) < 2e-4);
@@ -999,7 +1020,7 @@ function run() {
   if (Day.open) { setTimeout(writeHash, 0); return loadSights(S.target).then(() => { if (Day.open) renderDay(); }); }
   renderTrending(); updateDayBtn();
   setTimeout(writeHash, 0);
-  return S.mode === "spot" ? runSpot() : S.mode === "vibe" ? runVibe() : runNext();
+  return { plan: runPlan, spot: runSpot, vibe: runVibe, next: runNext }[S.mode]();
 }
 
 // ---------- UI ----------
@@ -1009,15 +1030,18 @@ function renderStatic() {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = el.ariaLabel = t(el.dataset.i18nTitle); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
-  $("seg").classList.toggle("vibe", S.mode === "vibe");
-  $("seg").classList.toggle("next", S.mode === "next");
+  $("seg").dataset.mode = S.mode;
+  document.body.classList.toggle("planning", S.mode === "plan");
   if (S.meta) $("tagline").innerHTML = S.mode === "next" ? t("nextTag")
     : T[S.lang].tagline(keyLabel(S.home), keyLabel(S.target));
-  for (const k of ["about", "twins"]) { $("l-" + k).textContent = t(k); $("l-" + k).href = t(k + "Url"); }
+  for (const k of ["about", "twins", "plans"]) { $("l-" + k).textContent = t(k); $("l-" + k).href = t(k + "Url"); }
   renderRoute();
   $("m-next").setAttribute("aria-selected", S.mode === "next");
   $("next-ui").hidden = S.mode !== "next";
   $("route").classList.toggle("next", S.mode === "next");
+  $("m-plan").setAttribute("aria-selected", S.mode === "plan");
+  $("plan-ui").hidden = $("plan").hidden = S.mode !== "plan";
+  if (S.mode === "plan") renderPlanForm();
   $("m-spot").setAttribute("aria-selected", S.mode === "spot");
   $("m-vibe").setAttribute("aria-selected", S.mode === "vibe");
   $("spot-ui").hidden = S.mode !== "spot";
@@ -1038,17 +1062,6 @@ function renderStatic() {
     S.vibes.has(b.dataset.k) ? S.vibes.delete(b.dataset.k) : S.vibes.add(b.dataset.k);
     renderStatic(); runVibe();
   });
-}
-
-// The welcome card shows a real pair from the current view, not an invented one.
-function fillDemo() {
-  const real = S.mode === "spot" && S.spot?.name && S.demo?.trip;
-  $("demo-home-city").textContent = keyLabel(S.home); $("demo-trip-city").textContent = keyLabel(S.target);
-  $("demo-home").textContent = real ? S.spot.name : t("from");
-  $("demo-trip").textContent = real ? S.demo.trip : t("to");
-  $("demo-scene").innerHTML = sceneArt("dm", S.home, S.target);
-  $("demo-pct").hidden = !real;
-  $("demo-pct").textContent = real ? `${S.demo.pct}%` : "";
 }
 
 // ---------- mobile bottom sheet ----------
@@ -1170,6 +1183,7 @@ $("swap").onclick = swapCities;
 
 async function setTarget(key) {
   const prev = S.target;
+  if (prev !== key) P.edits = [];  // they name sights of the other city
   S.target = key;
   if (Day.open && Day.city !== key) closeDay();
   saveRoute();
@@ -1193,14 +1207,16 @@ async function setTarget(key) {
 // Show the match map for spot/vibe, the Europe overview for "where next".
 function enterMode() {
   renderStatic();
+  if (S.mode !== "plan") leavePlan();
   if (S.mode === "next") { map.removeLayer(matchLayer); cityPinLayer.addTo(map); }
+  else if (S.mode === "plan") { [matchLayer, cityPinLayer].forEach(l => map.removeLayer(l)); [pinLayer, startLayer].forEach(l => l.clearLayers()); S.results = []; }
   else {
     map.removeLayer(cityPinLayer);
     if (!map.hasLayer(matchLayer)) { matchLayer.addTo(map); map.setView(S.meta.cities[S.target].center, 12); }
   }
   if (S.mode === "spot") setTimeout(() => mini.invalidateSize(), 0);
 }
-for (const m of ["spot", "vibe", "next"]) $("m-" + m).onclick = () => { S.mode = m; enterMode(); run(); };
+for (const m of ["plan", "spot", "vibe", "next"]) $("m-" + m).onclick = () => { S.mode = m; enterMode(); run(); };
 
 document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
   S.lang = b.dataset.lang;
@@ -1218,11 +1234,13 @@ try { S.visited = new Map(JSON.parse(localStorage.getItem("cm-visited") || "[]")
 
 (async function init() {
   S.meta = await (await fetch("data/meta.json", { cache: "no-cache" })).json();
+  S.home = guessHome() || S.home;
   try {
     const [h, tg] = JSON.parse(localStorage.getItem("cm-route") || "[]");
     if (S.meta.cities[h]) S.home = h;
     if (S.meta.cities[tg] && tg !== S.home) S.target = tg;
   } catch (e) {}
+  try { setPlan(JSON.parse(localStorage.getItem("cm-plan") || "{}")); } catch (e) {}
   readHash();
   if (!S.meta.cities[S.home]) S.home = Object.keys(S.meta.cities)[0];
   if (!S.meta.cities[S.target] || S.target === S.home) S.target = Object.keys(S.meta.cities).find(k => k !== S.home);
@@ -1238,16 +1256,16 @@ try { S.visited = new Map(JSON.parse(localStorage.getItem("cm-visited") || "[]")
   }, 60000);
   mini.setView(S.spot ? [S.spot.lat, S.spot.lon] : S.meta.cities[S.home].center, S.spot ? 14 : 12);
   renderStatic();
-  await setTarget(S.target);
-  if (S.mode !== "spot") { enterMode(); await run(); }
-  // First visit (and not arriving from a shared link): a three-step hello.
+  wirePlan();
+  enterMode();
+  // First visit (and not arriving from a shared link): the one question that leads to a plan.
   let seen = true;
   try { seen = !!localStorage.getItem("cm-seen"); } catch (e) {}
-  const close = () => { $("intro").hidden = true; try { localStorage.setItem("cm-seen", "1"); } catch (e) {} };
-  $("intro-go").onclick = close;
-  $("intro").onclick = e => { if (e.target.id === "intro") close(); };
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("intro").hidden) close(); });
-  const open = () => { fillDemo(); $("intro").hidden = false; $("intro-go").focus({ focusVisible: false }); };
-  $("help").onclick = open;
-  if (!seen && !ARRIVED_WITH_LINK) open();
+  $("start-form").onsubmit = submitStart;
+  $("intro-x").onclick = closeStart;
+  $("intro").onclick = e => { if (e.target.id === "intro") closeStart(); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("intro").hidden) closeStart(); });
+  $("help").onclick = openStart;
+  if (!seen && !ARRIVED_WITH_LINK) openStart();
+  await setTarget(S.target);
 })();

@@ -196,3 +196,14 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 ## Dec 24 – látogatottságmérés
 
 - A GoatCounter bekötve (`web/config.js`). Süti nélkül számolja a látogatásokat és a gombnyomásokat; a Rólunk oldal szövege magától átvált.
+
+## Dec 24 – Útiterv: az oldal kész tervet ad (előnézetben, nem éles)
+
+51. **Az oldal mostantól egy utazási kérdésre válaszol.** Andris szerint nem volt elképzelhető, hogy valaki ténylegesen használja. Az elemzés szerint azért, mert egy érdekességet mutatott (melyik környék hasonlít az otthonira), nem tervet: 90 városból 84-ben csak környéknév és százalék jött ki.
+    - Az új első fül az **Útiterv**: város, napok száma, dátum és érdeklődés után minden napra bejárható terv készül, étkezési utcákkal, előre foglalandó jegyekkel és szállásjavaslattal. A megállók cserélhetők és törölhetők, a terv linkként megosztható és nyomtatható.
+    - 20 városban a kézzel ellenőrzött 305 látnivaló adja a tervet, forrással. A többiben OpenStreetMap-adat, ezt az oldal ki is írja.
+    - Városonként magyar és angol háromnapos tervoldal is készült a keresőknek, csak az ellenőrzött 20 városhoz.
+52. **Hiba javítva**: a Hangulat mód félreeső helyekre küldött (Berlinben a Történelem egy 5,4 km-re lévő lakónegyedbe, Rómában a Kávé + Zöld 7,4 km-re). A pontszám városon belüli sorrend volt, és nem számított, talál-e ott a látogató bármit. Most ez is beleszámít.
+    - 15 városból kikerültek a tévesen híresnek jelölt helyek (`pipeline/starts_skip.json`).
+    - Az ajánlás minden városban megjelenik, ahol van látnivalólista, nem csak a hat próbavárosban.
+    - Ellenőrizve: 48 teszt, mind a 89 úti cél Budapestről, böngészőben asztali és 320 képpontos nézetben. Valódi telefonon még nem.

@@ -17,9 +17,9 @@ async function loadSights(key) {
 
 async function updateDayBtn() {
   const key = S.target, btn = $("day-btn");
-  if (S.mode === "next" || !(S.saved[key] || []).length) { btn.hidden = true; return; }
+  if (["next", "plan"].includes(S.mode) || !(S.saved[key] || []).length) { btn.hidden = true; return; }
   await loadSights(key);
-  if (key !== S.target || S.mode === "next") return;
+  if (key !== S.target || ["next", "plan"].includes(S.mode)) return;
   const n = Walk.stopsFrom(S.saved[key] || [], STARTS[key]?.sights || []).stops.length;
   btn.hidden = !n;
   btn.disabled = n < 2;

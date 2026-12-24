@@ -2,7 +2,8 @@
 
 **Live:** https://bandiboss06.github.io/varostukor/ (deployed from `web/` by `.github/workflows/pages.yml` on every push to main)
 
-Find the vibe of your favourite spot at home in another city.
+A free city trip planner: pick a city and the number of days, get a walkable plan for each day, and find the
+neighbourhood that feels like your favourite spot at home.
 
 ## How it works
 1. `pipeline/fetch.py <city>` – downloads places, parks and water from OpenStreetMap (Overpass API).
@@ -29,6 +30,13 @@ held-out check.
 `pipeline/fetch_city_stats.py` – counts cafés, bars, restaurants, museums, sights and parks in each centre from OSM
 (re-runnable; skips cities already done). `pipeline/export_cities.py` blends those counts 50/50 into the profiles
 (once at least 8 cities are counted) and writes `web/data/cities.json`.
+
+## Trip plan (Dec 24)
+`web/plan.js` (maths) and `web/planner.js` (screen) turn a city, a number of days and optional dates into a plan:
+stops within walking distance, streets to eat on the way, days that avoid closing days, what to book ahead, and an
+area to stay in. Every stop can be swapped or removed, and the plan can be shared as a link or printed.
+20 cities use hand-checked sights with sources (`web/data/guide/`), the others OpenStreetMap sights (`web/data/starts/`).
+`node pipeline/guides.js` writes the readable three-day plans (`web/plans/`, `web/utitervek/`); run `pipeline/pages.py` after it.
 
 ## Trending
 `web/data/trending.json` – places that articles and TikTok discovery pages call viral, each with its source link.
@@ -57,7 +65,7 @@ scores but not held-out ones (test 1.110 → 1.115 / 1.002 / 1.084), so the weig
 - `python pipeline/pages.py` builds 12 searchable "famous twins" pages per language from the site data, plus the sitemap.
 
 ## Small touches (Dec 18)
-- First visit shows a three-step intro (skipped for people arriving from a shared link); stored in `localStorage["cm-seen"]`.
+- First visit opens the trip form (skipped for people arriving from a shared link); stored in `localStorage["cm-seen"]`.
 - Result cards and map tooltips show labelled tags (bars, buzzing) with line icons.
 - The selected card has a Directions link (Google Maps, coordinates only).
 - City picker: arrow keys + Enter, a "no such city" message, and Surprise me for the trip city.
