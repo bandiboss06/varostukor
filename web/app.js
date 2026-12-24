@@ -14,7 +14,7 @@ const T = {
     introGo: "Show me the map",
     tapHint: "Tap your favourite spot", resSpot: "Your twins", resVibe: "Go here",
     pickVibe: "Pick a mood or two!", note: "Made with OpenStreetMap data", smallTown: "Small town: fewer distinct neighbourhoods, so matches are looser.",
-    tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet", navigate: "Directions", surprise: "Surprise me!", swapCities: "Swap cities", help: "How it works", save: "Save", saved: "Saved", unsave: "Remove", savedToast: "Saved for this trip", introNote: "We compare what's around each spot (cafés, bars, parks, history…) using OpenStreetMap data, then find the most similar area.", loadErr: "Oops, couldn't load that. Check your connection and try again.", share: "Share this view", copied: "Link copied!",
+    tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet", navigate: "Directions", surprise: "Surprise me", nextCap: "Your match", swapCities: "Swap cities", help: "How it works", save: "Save", saved: "Saved", unsave: "Remove", savedToast: "Saved for this trip", introNote: "We compare what's around each spot (cafés, bars, parks, history…) using OpenStreetMap data, then find the most similar area.", loadErr: "Oops, couldn't load that. Check your connection and try again.", share: "Share this view", copied: "Link copied!",
     moreSoon: n => `${n} more cities on the way…`, soon: "soon",
     quiet: "quiet area", near: "near",
     stays: "Stays here", tours: "Things to do", ad: "ad", card: "Picture",
@@ -35,7 +35,7 @@ const T = {
     about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
   },
   hu: {
-    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk", navigate: "Útvonal", surprise: "Lepj meg!", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket.", loadErr: "Hoppá, ez most nem töltött be. Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva!",
+    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk", navigate: "Útvonal", surprise: "Lepj meg!", nextCap: "Hozzád illik", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket.", loadErr: "Hoppá, ez most nem töltött be. Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva!",
     moreSoon: n => `Még ${n} város úton van…`, soon: "hamarosan",
     modeSpot: "Helyem", modeVibe: "Hangulat", modeNext: "Városmatch",
     loved: "Ezeket imádtam", notForMe: "Nem az én világom", optional: "nem kötelező", addCity: "Város hozzáadása",
@@ -94,8 +94,8 @@ const adjHu = w => {
   return a.replace(/^./, ch => ch.toLowerCase());
 };
 
-// One colour per meaning: warm = home (what you love), violet = the trip (its twin).
-const HOME_C = "#e2532f", TRIP_C = "#5b3fd6";
+// One colour per meaning: warm = home (what you love), blue = the trip (its twin).
+const HOME_C = "#e4570a", TRIP_C = "#0a5fb4";
 
 const ICON = {
   cafe: "coffee", bar: "bar", club: "club", restaurant: "food", streetfood: "snack", culture: "culture",
@@ -196,6 +196,7 @@ function latin(name, cc) {
   if (!/[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff]/.test(name)) return name;
   const table = ["RS", "MK", "ME", "BA"].includes(cc) || /[ђјљњћџѓќѕЂЈЉЊЋЏЃЌЅ]/.test(name) ? CYR_SR : { ...CYR_EN, ...CYR_CC[cc] };
   return name.split(/(\s+|-)/).map(w => {
+    if (!w) return "";  // "A - B" splits into empty pieces too
     const low = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     let out = "";
     for (let i = 0; i < low.length;) {
@@ -268,50 +269,41 @@ document.addEventListener("keydown", e => {
 });
 
 // ---------- maps ----------
-const map = L.map("map", { zoomControl: false, preferCanvas: true }).setView([51.51, -0.11], 12);
+const map = L.map("map", { zoomControl: false, preferCanvas: true, zoomSnap: 0.5, zoomDelta: 1 }).setView([51.51, -0.11], 12);
 L.control.zoom({ position: "bottomright" }).addTo(map);
 addBaseMap(map);
 const mini = L.map("mini", { zoomControl: false, attributionControl: false, preferCanvas: true }).setView([47.5, 19.05], 12);
 addBaseMap(mini, { interactiveLabels: false });
 
-const renderer = L.canvas({ padding: 0.3 });
-let hexLayer = L.layerGroup().addTo(map);
+// Under the pins and the walk: where the city feels like the visitor's place (drawn in match.js).
+map.createPane("match").style.zIndex = 350;
+const matchRenderer = L.svg({ pane: "match", padding: 0.5 });
+matchLayer.addTo(map);
 let pinLayer = L.layerGroup().addTo(map);
 const savedLayer = L.layerGroup().addTo(map);
 const startLayer = L.layerGroup().addTo(map);
 let miniLayer = L.layerGroup().addTo(mini);
-const polys = new Map();
 
-function drawHexes(city) {
-  hexLayer.clearLayers(); polys.clear();
-  for (const c of city.cells) {
-    const p = L.polygon(h3.cellToBoundary(c.id), {
-      renderer, stroke: false, fillColor: TRIP_C, fillOpacity: 0, interactive: true,
-    });
-    p.bindTooltip(() => `<b>${placeName(city, c) || ""}</b><span class="tags">${tags(c, 3) || t("quiet")}</span>`,
-      { className: "tip", sticky: true, direction: "top", offset: [0, -6] });
-    p.addTo(hexLayer);
-    polys.set(c.id, p);
-  }
+// The name and character of the quarter under the mouse (or a tap).
+const hoverTip = L.tooltip({ className: "tip", direction: "top", offset: [0, -6] });
+let hoverId = null;
+const tipHtml = (city, c) => `<b>${placeName(city, c) || ""}</b><span class="tags">${tags(c, 3) || t("quiet")}</span>`;
+function hideTip() { hoverId = null; hoverTip.remove(); }
+function hoverCell(e) {
+  const city = S.cities[S.target];
+  const busy = S.mode === "next" || Day.open || !city || e.originalEvent.target.closest?.(".leaflet-marker-icon, .leaflet-control, .leaflet-popup");
+  const c = busy ? null : city.byId.get(h3.latLngToCell(e.latlng.lat, e.latlng.lng, S.meta.cities[S.target].res));
+  if (!c) return hideTip();
+  if (c.id !== hoverId) hoverTip.setContent(tipHtml(city, c));
+  hoverId = c.id;
+  hoverTip.setLatLng(e.latlng).addTo(map);
 }
-
-// Hexes get softer as you zoom in, so the calm base map stays readable.
-const zoomFade = () => Math.max(0.3, Math.min(1, 1 - (map.getZoom() - 12) * 0.22));
-let lastScores = null;
-map.on("zoomend", () => lastScores && paint(lastScores));
-
-function paint(scores) {
-  lastScores = scores;
-  const fade = zoomFade() * (guided() && S.mode !== "next" ? 0.45 : 1);  // with a walk on top, the match map is only a hint
-  // scores: Map id -> 0..1. Only the top ~12% is coloured, so the map stays clean.
-  const vals = [...scores.values()].sort((a, b) => b - a);
-  const cut = vals[Math.floor(vals.length * 0.08)] ?? 0, top = vals[0] || 1;
-  for (const [id, p] of polys) {
-    const s = scores.get(id) ?? 0;
-    const x = s <= cut ? 0 : (s - cut) / (top - cut || 1);
-    p.setStyle({ fillOpacity: x > 0 ? (0.16 + 0.5 * x) * fade : 0 });
-  }
-}
+map.on("mousemove click", hoverCell).on("mouseout movestart", hideTip);
+map.on("zoomend", () => {
+  fadeMatch();
+  document.body.classList.remove("fresh-match");
+  if (shown) drawHouses(shown);
+});
 
 function pins(list, { maxZoom = 14, names = [], fit = list, letters = false } = {}) {
   pinLayer.clearLayers();
@@ -321,7 +313,7 @@ function pins(list, { maxZoom = 14, names = [], fit = list, letters = false } = 
       .on("click", () => focus(i)).addTo(pinLayer);
   });
   const b = L.latLngBounds(fit.map(c => [c.lat, c.lon]));
-  if (fit.length) map.flyToBounds(b.pad(0.35), { duration: 0.7, ...fitPad(), maxZoom });
+  if (fit.length) map.flyToBounds(b.pad(isMobile() ? 0.12 : 0.35), { duration: 0.7, ...fitPad(), maxZoom });
 }
 const isMobile = () => innerWidth <= 720;
 const panelWidth = () => (isMobile() ? 0 : $("panel").offsetWidth + 16);
@@ -346,7 +338,7 @@ function focus(i) {
   if (!S.notes?.[i]?.starts.length) map.flyTo(visibleCenter(c.lat, c.lon, 15), 15, { duration: 0.6 });
   drawStarts(i);
   if (S.notes?.[i]?.starts.length) { fitWalk(i); return; }
-  polys.get(c.id)?.openTooltip([c.lat, c.lon]);
+  map.once("moveend", () => { if (S.active === i && S.results[i] === c) hoverTip.setContent(tipHtml(S.cities[S.target], c)).setLatLng([c.lat, c.lon]).addTo(map); });
 }
 
 // ---------- modes ----------
@@ -369,13 +361,13 @@ async function runSpot() {
   const h = cellAt(home, S.spot.lat, S.spot.lon);
   S.spot.name = S.spot.name || placeName(home, h);
   miniLayer.clearLayers();
-  L.polygon(h3.cellToBoundary(h.id), { color: HOME_C, stroke: false, fillOpacity: 0.28, interactive: false }).addTo(miniLayer);
+  L.circle([h.lat, h.lon], { radius: 280, color: HOME_C, stroke: false, fillOpacity: 0.22, interactive: false }).addTo(miniLayer);
   L.marker([S.spot.lat, S.spot.lon], { icon: L.divIcon({ className: "home-pin" }), interactive: false, keyboard: false }).addTo(miniLayer);
 
   const scored = target.cells.map(c => [c, dist(h.v, c.v, target.w)]);
   scored.sort((a, b) => a[1] - b[1]);
   const dmin = scored[0][1], dmax = scored[scored.length - 1][1];
-  paint(new Map(scored.map(([c, d]) => [c.id, 1 - (d - dmin) / (dmax - dmin)])));
+  showMatch(S.target, target, new Map(scored.map(([c, d]) => [c.id, 1 - (d - dmin) / (dmax - dmin)])));
   const dOf = new Map(scored.map(([c, d]) => [c.id, d]));
   renderResults(target, scored.map(([c]) => c), c => matchPct(dOf.get(c.id)), h);
   $("sel-name").textContent = S.spot.name ? S.spot.name : "";
@@ -388,12 +380,12 @@ async function runVibe() {
   if (seq !== runSeq) return;
   const fs = VIBES.filter(v => S.vibes.has(v.k));
   if (!fs.length) {
-    paint(new Map()); pinLayer.clearLayers(); drawStarts(-1); $("more").hidden = true; $("results").innerHTML = `<li class="empty">${t("pickVibe")}</li>`;
+    showMatch(S.target, target, new Map()); pinLayer.clearLayers(); drawStarts(-1); $("more").hidden = true; $("results").innerHTML = `<li class="empty">${t("pickVibe")}</li>`;
     return;
   }
   // Geometric mean: a cell has to fit *every* chosen vibe, not just one of them.
   const sc = new Map(target.cells.map(c => [c.id, Math.exp(fs.reduce((s, v) => s + Math.log(0.02 + v.f(c)), 0) / fs.length)]));
-  paint(sc);
+  showMatch(S.target, target, sc);
   renderResults(target, [...target.cells].sort((a, b) => sc.get(b.id) - sc.get(a.id)), c => Math.round(100 * sc.get(c.id)), null);
   $("sel-name").textContent = "";
 }
@@ -417,6 +409,7 @@ function renderResults(city, ranked, pct, home) {
   } else $("more").hidden = true;
   S.notes = notes;
   S.results = top; S.active = -1;
+  showPicks(top.map(c => ({ lat: c.lat, lon: c.lon, pct: pct(c) })));
   $("res-title").textContent = t(guide ? "resGuide" : S.mode === "spot" ? "resSpot" : "resVibe");
   // Under ~200 hexes (Andorra, Ohrid, Kotor…) a town has too few distinct quarters to
   // mirror a big city closely (round-trip check, Dec 18): say so instead of overselling.
@@ -553,12 +546,43 @@ function wireSteer(pick, redraw) {
   });
 }
 
-// The one signature movement: the pin's reflection unfolds from the mirror line when new twins arrive.
-function reflect() {
-  $("twin").classList.remove("reflect");
-  void $("twin").offsetWidth;
-  $("twin").classList.add("reflect");
+// ---------- the scene: home on the shore, the trip in the water (drawn in scene.js) ----------
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let sceneKey = "";
+// A city that changed rises out of the waterline; the other one stays put.
+function renderScene(home = S.home, trip = S.target) {
+  const key = `${home}>${trip || ""}`;
+  if (key === sceneKey) return;
+  const [oldHome, oldTrip] = sceneKey.split(">");
+  sceneKey = key;
+  $("scene").innerHTML = sceneArt("sc", home, trip);
+  $("scene").classList.toggle("new-home", home !== oldHome);
+  $("scene").classList.toggle("new-trip", trip !== oldTrip);
 }
+// Rings on the water: new twins have arrived.
+function reflect(x = 196, y = 232) {
+  if (calm.matches) return;
+  $("scene").querySelectorAll(".rings ellipse").forEach((el, i) => {
+    const at = s => `translate(${x}px, ${y}px) scale(${s})`;
+    el.animate([{ transform: at(.2), opacity: .9 }, { transform: at(2.6), opacity: 0 }], { duration: 1100, delay: i * 180, easing: "cubic-bezier(.2,.7,.3,1)" });
+  });
+}
+// "Surprise me": a pebble flies into the water and another city shows up in it.
+let tossing = false;
+$("lucky").onclick = async () => {
+  if (tossing) return;
+  const pool = Object.keys(S.meta.cities).filter(k => k !== S.home && k !== S.target);
+  const key = pool[Math.floor(Math.random() * pool.length)];
+  track("surprise");
+  if (!calm.matches) {
+    tossing = true;
+    const at = (x, y, s = 1) => ({ transform: `translate(${x}px, ${y}px) scale(${s})`, opacity: 1 });
+    try { await $("scene").querySelector(".pebble").animate([{ ...at(330, 246), easing: "ease-out" }, { ...at(262, 96, 1.3), offset: .5, easing: "ease-in" }, at(196, 232, .7)], { duration: 520 }).finished; } catch (e) {}
+    tossing = false;
+  }
+  setTarget(key);
+  reflect();
+};
 
 // ---------- where to stay, what to do ----------
 function partnerLink(kind, city, c) {
@@ -599,7 +623,7 @@ async function openCard(city, c, pct) {
       topCap: t(vibe ? "capMood" : "capSpot"), botCap: t(vibe ? "capGo" : "capTwin"),
       topName: vibe ? VIBES.filter(v => S.vibes.has(v.k)).map(v => v[S.lang]).join(" + ") : S.spot.name || keyLabel(S.home),
       topSub: vibe ? "" : keyLabel(S.home),
-      botName: placeName(city, c) || keyLabel(S.target), botSub: keyLabel(S.target),
+      botName: placeName(city, c) || keyLabel(S.target), botSub: keyLabel(S.target), home: S.home, trip: S.target,
       url: (location.host + location.pathname).replace(/(index\.html)?$/, "").replace(/\/$/, ""),
     });
   } catch (e) { toast(t("cardErr")); return; }
@@ -687,6 +711,14 @@ function recommend(db) {
     .sort((a, b) => b.score - a.score).slice(0, 5);
 }
 
+const keyOf = name => Object.keys(S.meta.cities).find(k => S.meta.cities[k].name === name) || name;
+// In City match the shore is a city you loved, and the water shows its best match.
+function renderNextScene() {
+  const loved = [...S.visited].find(([, v]) => v > 0), first = S.mode === "next" && loved && S.results?.[0]?.name;
+  renderScene(loved ? keyOf(loved[0]) : S.home, first ? keyOf(first) : null);
+  $("target").querySelector(".cname").innerHTML = first ? `<b>${cityLabel(first)}</b>` : "";
+  $("target").hidden = !first;
+}
 let cityPinLayer = L.layerGroup();
 async function runNext() {
   runSeq++;
@@ -695,6 +727,7 @@ async function runNext() {
   renderBuckets(db);
   const recs = recommend(db);
   S.results = recs.map(r => r.c);
+  renderNextScene();
   $("res-title").textContent = recs.length ? t("resNext") : "";
   $("sel-name").textContent = "";
   cityPinLayer.clearLayers();
@@ -722,6 +755,7 @@ async function runNext() {
     const pct = Math.max(1, Math.min(99, Math.round(50 + 50 * r.score)));
     const key = Object.keys(S.meta.cities).find(k => S.meta.cities[k].name === r.c.name && k !== S.home);
     return `<li class="rec" data-i="${i}" tabindex="0" role="button" style="--i:${i}">
+      ${cityThumb(keyOf(r.c.name))}
       <span class="num">${i + 1}</span>
       <span class="rname">${flag(r.c.cc)}${cityLabel(r.c.name)}</span>
       <span class="pct">${pct}%</span>
@@ -974,7 +1008,7 @@ function renderStatic() {
   renderRoute();
   $("m-next").setAttribute("aria-selected", S.mode === "next");
   $("next-ui").hidden = S.mode !== "next";
-  $("route").hidden = S.mode === "next";
+  $("route").classList.toggle("next", S.mode === "next");
   $("m-spot").setAttribute("aria-selected", S.mode === "spot");
   $("m-vibe").setAttribute("aria-selected", S.mode === "vibe");
   $("spot-ui").hidden = S.mode !== "spot";
@@ -1003,6 +1037,7 @@ function fillDemo() {
   $("demo-home-city").textContent = keyLabel(S.home); $("demo-trip-city").textContent = keyLabel(S.target);
   $("demo-home").textContent = real ? S.spot.name : t("from");
   $("demo-trip").textContent = real ? S.demo.trip : t("to");
+  $("demo-scene").innerHTML = sceneArt("dm", S.home, S.target);
   $("demo-pct").hidden = !real;
   $("demo-pct").textContent = real ? `${S.demo.pct}%` : "";
 }
@@ -1030,8 +1065,14 @@ function setSheet(full) {
 function renderRoute() {
   for (const w of ["home", "target"]) {
     const c = S.meta.cities[S[w]];
-    $(w).querySelector(".cname").innerHTML = `${c.cc ? flag(c.cc) : ""}<b>${keyLabel(S[w])}</b>`;
+    $(w).querySelector(".cname").innerHTML = `<b${keyLabel(S[w]).length > 12 ? ` class="long"` : ""}>${keyLabel(S[w])}</b>`;
   }
+  const next = S.mode === "next";
+  $("target").querySelector(".cap").textContent = t(next ? "nextCap" : "to");
+  $("target").disabled = next;
+  $("home").hidden = $("swap").hidden = $("lucky").hidden = next;
+  $("target").hidden = false;
+  if (next) { S.results = []; renderNextScene(); } else renderScene();
 }
 let picking = null;
 async function openPicker(which) {
@@ -1041,6 +1082,7 @@ async function openPicker(which) {
   $("home").setAttribute("aria-expanded", which === "home");
   $("target").setAttribute("aria-expanded", which === "target");
   $("picker").hidden = false;
+  $("picker").dataset.which = which;
   $("pick-q").value = "";
   $("pick-q").placeholder = t("pickCity");
   renderPickList();
@@ -1132,20 +1174,20 @@ async function setTarget(key) {
     if (prev && prev !== key && S.cities[prev]) { S.target = prev; saveRoute(); renderStatic(); }
     return;
   }
-  drawHexes(city);
+  shown = null; drawMatch();
   renderSaved();
   map.setView(S.meta.cities[key].center, 12);
   document.body.classList.remove("loading");
   await run();
 }
 
-// Show the city hexes for spot/vibe, the Europe overview for "where next".
+// Show the match map for spot/vibe, the Europe overview for "where next".
 function enterMode() {
   renderStatic();
-  if (S.mode === "next") { map.removeLayer(hexLayer); cityPinLayer.addTo(map); }
+  if (S.mode === "next") { map.removeLayer(matchLayer); cityPinLayer.addTo(map); }
   else {
     map.removeLayer(cityPinLayer);
-    if (!map.hasLayer(hexLayer)) { hexLayer.addTo(map); map.setView(S.meta.cities[S.target].center, 12); }
+    if (!map.hasLayer(matchLayer)) { matchLayer.addTo(map); map.setView(S.meta.cities[S.target].center, 12); }
   }
   if (S.mode === "spot") setTimeout(() => mini.invalidateSize(), 0);
 }

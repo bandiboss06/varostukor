@@ -9,12 +9,13 @@
 <link rel="alternate" hreflang="hu" href="https://bandiboss06.github.io/varostukor/rolunk.html">
 <link rel="alternate" hreflang="en" href="https://bandiboss06.github.io/varostukor/about.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=44">
-<link rel="stylesheet" href="pages.css?v=3">
+<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="pages.css?v=5">
 </head>
 <body>
 <main class="page">
   <nav class="top"><a class="home" href="./"><img src="icon.svg" alt="">CityMirror</a><a class="other" href="about.html" lang="en">English</a></nav>
+  <div class="banner" data-home="budapest" data-trip="lisbon" aria-hidden="true"></div>
   <h1>Találd meg idegenben az otthonos helyeket</h1>
   <p>Koppints egy otthoni kedvenc helyedre, válaszd ki, melyik városba utazol, és a CityMirror megmutatja, melyik környék hasonlít rá a legjobban. 90 európai várost ismer.</p>
 
@@ -39,6 +40,7 @@
   <p>A helyek adatai az <a href="https://www.openstreetmap.org/copyright">OpenStreetMapből</a> és közreműködőitől származnak, Open Database licenc alatt. Az alaptérképet az <a href="https://openfreemap.org">OpenFreeMap</a> adja.</p>
   <p><a class="cta" href="./">Keresek egy ikerhelyet</a></p>
 </main>
+<script src="scene.js?v=2"></script>
 <script src="config.js?v=1"></script>
 <script>
   const paid = Object.values(CONFIG.partners).some(p => p.paid);

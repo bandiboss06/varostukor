@@ -12,14 +12,16 @@ Talk to the owner in Hungarian. Code, comments, README and commits are in Englis
 - Europe only: 90 cities (capitals + tourist magnets). Any of them can be home. Moscow, Minsk and Ankara are left out on purpose.
 - Three modes: 📍 Helyem (`spot`), ✨ Hangulat (`vibe`), 💘 Városmatch (`next`, city recommender). Plus 🔥 Felkapott (trending).
 - Every UI string exists in English and Hungarian, in natural Hungarian (vowel harmony helpers are in `app.js`).
-- Look (owner, Dec 23, 2026: "premium, aesthetic, easy to use, modern", nothing that looks cheap): white and quiet surfaces, soft depth instead of coloured fills and outlines, photos and the map carry the colour. The logo is a pin and its reflection.
-- Colour has one meaning each: coral = home / what the visitor chooses (a chosen chip, a saved heart), violet = the trip / what we find, amber = trending. Each is an accent, never a panel fill. No rank rainbow.
-- Motion answers an action and stops; no endless animations. No emoji anywhere on the page: icons come from the sprite in `index.html` (Lucide), flags from `web/flags`. Text contrast is at least 4.5:1.
+- Look (owner, Dec 23, 2026: "premium, aesthetic, easy to use, modern"; Dec 24, 2026: the quiet white version was "not playful, not attractive enough", it needs its own theme). The theme is **two cities on one waterline**: home stands on the shore in the evening sun, the trip city shows in the water. The picture carries the colour; around it the page stays light and calm. The logo is a pin and its reflection.
+- Colours (owner, Dec 24, 2026: replace coral and violet with what works best on a travel site): deep blue carries trust and is the main action colour, sunset orange is its opposite and stays warm, yellow is for one button only. One meaning each: orange = home / what the visitor chooses (a chosen chip, a saved heart, the houses on the map), blue = the trip / what we find, yellow = the surprise button, amber = trending. No rank rainbow.
+- No hexagons on the map (owner, Dec 24, 2026). `web/match.js` draws the match as small houses on a sunny patch, the look the owner picked from three.
+- Motion answers an action and stops; no endless animations, and everything works with reduced motion. No emoji anywhere on the page: icons come from the sprite in `index.html` (Lucide), flags from `web/flags`. Text contrast is at least 4.5:1; keep names off the buildings.
 - Be honest about limits: towns under 200 cells show a "small town" note.
 
 ## Layout
 - `web/` is the site: `index.html`, `app.js`, `style.css`, `data/<city>.json`, `data/meta.json`, `data/cities.json`, `data/trending.json`. `web/v1/` is the old prototype.
 - `web/config.js` holds the partner links and the GoatCounter code (empty = no counting). `web/card.js` draws the shareable twin card.
+- `web/scene.js` draws the theme: 90 skylines from shared building blocks (`MARKS`, `HOUSES`), one line per city in `CITY_ART`. A new city needs a line there (`tests/scene.test.js` checks it). Tall landmarks go on the right, because the city names are on the left. The same picture is used in the welcome card, City match, the share card, the banners of the reading pages and `og.png`.
 - `web/icons.js` turns the emoji in the data files into sprite icons (`DATA_ICON`); `tests/icons.test.js` fails if an icon, a flag or a mapping is missing.
 - Fonts are self-hosted in `web/fonts` (Bricolage Grotesque for headings, Instrument Sans for text; latin and latin-ext).
 - `web/guide.js` is the guided answer (one pick with reasons, two other directions, an honest difference, places to start). On trial for the trip cities in `CONFIG.guided`; the rest keep the list of five.

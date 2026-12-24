@@ -39,7 +39,7 @@ function closeDay() {
   document.body.classList.remove("day-open", "day-picking");
   $("day").hidden = true;
   Day.layer?.remove();
-  [hexLayer, pinLayer, startLayer, savedLayer].forEach(l => l.addTo(map));
+  [matchLayer, pinLayer, startLayer, savedLayer].forEach(l => l.addTo(map));
   setAttribution(false);
   $("panel").scrollTop = 0;
 }
@@ -70,7 +70,7 @@ function renderDay() {
   const extra = stops.filter(s => !chosen.some(c => c.key === s.key)).map(stopView), view = chosen.map(stopView);
   document.body.classList.add("day-open");
   document.body.classList.toggle("day-picking", Day.picking);
-  [hexLayer, pinLayer, startLayer, savedLayer, trendLayer].forEach(l => l.remove());
+  [matchLayer, pinLayer, startLayer, savedLayer, trendLayer].forEach(l => l.remove());
   $("day").hidden = false;
   const pts = Walk.points(chosen, opts), known = Day.routes.get(routeKey(pts));
   drawDay({ view, extra, without, pts, ...(known ? { route: known } : {}) });

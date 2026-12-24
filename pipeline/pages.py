@@ -136,7 +136,7 @@ def label(key, lang):
     return CITY_HU.get(key, META["cities"][key]["name"]) if lang == "hu" else META["cities"][key]["name"]
 
 
-def page_html(lang, title, desc, path, alt, body):
+def page_html(lang, title, desc, path, alt, body, pair=("budapest", "london")):
     u, other = UI[lang], "hu" if lang == "en" else "en"
     e = html.escape
     return f"""<!DOCTYPE html>
@@ -154,15 +154,17 @@ def page_html(lang, title, desc, path, alt, body):
 <meta property="og:image" content="{SITE}og.png">
 <meta property="og:url" content="{SITE}{path}">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=44">
-<link rel="stylesheet" href="../pages.css?v=3">
+<link rel="stylesheet" href="../style.css?v=46">
+<link rel="stylesheet" href="../pages.css?v=5">
 </head>
 <body>
 <main class="page">
   <nav class="top"><a class="home" href="../"><img src="../icon.svg" alt="">{u['brand']}</a><a class="other" href="../{alt.removesuffix('index.html')}" lang="{other}">{u['other']}</a></nav>
+  <div class="banner" data-home="{pair[0]}" data-trip="{pair[1]}" aria-hidden="true"></div>
 {body}
   <p class="soft"><a href="../{u['abouturl']}">{u['about']}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 </main>
+<script src="../scene.js?v=2"></script>
 <script src="../config.js?v=1"></script>
 </body>
 </html>
@@ -211,7 +213,7 @@ def main():
                     f'  <p class="soft">{u["how"]}</p>\n  <p><a class="cta" href="../#h={home}&amp;t={twins[slug][0][0]}&amp;m=spot">{u["cta"]}</a></p>\n'
                     f'  <h2>{u["more"]}</h2>\n  <p>{more}</p>')
             path = f"{u['dir']}/{slug}.html"
-            (out / f"{slug}.html").write_text(page_html(lang, title, u["desc"].format(n=name[0].upper() + name[1:], l=names), path, f"{o['dir']}/{slug}.html", body))
+            (out / f"{slug}.html").write_text(page_html(lang, title, u["desc"].format(n=name[0].upper() + name[1:], l=names), path, f"{o['dir']}/{slug}.html", body, (home, twins[slug][0][0])))
             paths.append(path)
             cards[slug] = (f'    <li><a href="{slug}.html"><b>{e(name.removeprefix("a ")[0].upper() + name.removeprefix("a ")[1:])}, {e(label(home, lang))}</b><span></span>'
                            f'<small class="soft">{e(names)}</small></a></li>\n')

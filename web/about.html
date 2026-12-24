@@ -9,12 +9,13 @@
 <link rel="alternate" hreflang="hu" href="https://bandiboss06.github.io/varostukor/rolunk.html">
 <link rel="alternate" hreflang="en" href="https://bandiboss06.github.io/varostukor/about.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=44">
-<link rel="stylesheet" href="pages.css?v=3">
+<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="pages.css?v=5">
 </head>
 <body>
 <main class="page">
   <nav class="top"><a class="home" href="./"><img src="icon.svg" alt="">CityMirror</a><a class="other" href="rolunk.html" lang="hu">Magyarul</a></nav>
+  <div class="banner" data-home="budapest" data-trip="lisbon" aria-hidden="true"></div>
   <h1>Find the place that feels like home</h1>
   <p>Tap a spot you love at home, choose a city you're visiting, and CityMirror shows the neighbourhoods that feel most like it. It covers 90 European cities.</p>
 
@@ -39,6 +40,7 @@
   <p>Place data comes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and its contributors, under the Open Database Licence. The base map is by <a href="https://openfreemap.org">OpenFreeMap</a>.</p>
   <p><a class="cta" href="./">Find a twin</a></p>
 </main>
+<script src="scene.js?v=2"></script>
 <script src="config.js?v=1"></script>
 <script>
   const paid = Object.values(CONFIG.partners).some(p => p.paid);
