@@ -37,6 +37,7 @@ def main(folder, listing):
             assert OK_LICENCE.match(licence), (city, key, licence)
             name = f"{city}/{slug(key)}.webp"
             im = ImageOps.exif_transpose(Image.open(Path(folder) / file)).convert("RGB")
+            im = im if im.width <= 2 * im.height else ImageOps.fit(im, (2 * im.height, im.height))  # a wide panorama would be a thin strip
             im.thumbnail((500, 700))
             im.save(WEB / "photos" / name, quality=72, method=6)
             out[key] = [name, title, author, licence, url]
