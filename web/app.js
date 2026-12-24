@@ -254,7 +254,8 @@ function strengths(c, n = 3) {
     .sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k);
 }
 const strengthName = k => ICON_LABEL[k][S.lang === "hu" ? 1 : 0];
-const tags = (c, n) => strengths(c, n).map(k => `<i>${ico(ICON[k])}${strengthName(k)}</i>`).join("");
+const traitTag = k => `<i>${ico(ICON[k])}${strengthName(k)}</i>`;
+const tags = (c, n) => strengths(c, n).map(traitTag).join("");
 
 // Anything else that fails to load: say so kindly instead of failing silently.
 window.addEventListener("unhandledrejection", () => {
@@ -285,25 +286,32 @@ const startLayer = L.layerGroup().addTo(map);
 let miniLayer = L.layerGroup().addTo(mini);
 
 // The name and character of the quarter under the mouse (or a tap).
-const hoverTip = L.tooltip({ className: "tip", direction: "top", offset: [0, -6] });
+const hoverTip = L.tooltip({ className: "tip", direction: "top", offset: [0, -6], opacity: 1 });
 let hoverId = null;
-const tipHtml = (city, c) => `<b>${placeName(city, c) || ""}</b><span class="tags">${tags(c, 3) || t("quiet")}</span>`;
+// lead: the trait its drawing on the map stands for, named first.
+const tipHtml = (city, c, lead) => {
+  const ks = [...new Set([lead, ...strengths(c, 3)].filter(Boolean))].slice(0, 3);
+  return `<b>${placeName(city, c) || ""}</b><span class="tags">${ks.map(traitTag).join("") || t("quiet")}</span>`;
+};
 function hideTip() { hoverId = null; hoverTip.remove(); }
 function hoverCell(e) {
   const city = S.cities[S.target];
   const busy = S.mode === "next" || Day.open || !city || e.originalEvent.target.closest?.(".leaflet-marker-icon, .leaflet-control, .leaflet-popup");
   const c = busy ? null : city.byId.get(h3.latLngToCell(e.latlng.lat, e.latlng.lng, S.meta.cities[S.target].res));
   if (!c) return hideTip();
-  if (c.id !== hoverId) hoverTip.setContent(tipHtml(city, c));
-  hoverId = c.id;
-  hoverTip.setLatLng(e.latlng).addTo(map);
+  const place = placeAt(e.latlng), id = place ? `${place.lat},${place.lon}` : c.id;
+  if (id !== hoverId) hoverTip.setContent(place ? place.tip() : tipHtml(city, c));
+  hoverId = id;
+  hoverTip.options.offset = L.point(0, place ? -40 : -6);  // above the drawing, not over it
+  hoverTip.setLatLng(place || e.latlng).addTo(map);
 }
 map.on("mousemove click", hoverCell).on("mouseout movestart", hideTip);
 map.on("zoomend", () => {
   fadeMatch();
   document.body.classList.remove("fresh-match");
-  if (shown) drawHouses(shown);
+  drawPlaces();
 });
+map.on("moveend", () => shown && renderPlaces());
 
 function pins(list, { maxZoom = 14, names = [], fit = list, letters = false } = {}) {
   pinLayer.clearLayers();
@@ -338,7 +346,7 @@ function focus(i) {
   if (!S.notes?.[i]?.starts.length) map.flyTo(visibleCenter(c.lat, c.lon, 15), 15, { duration: 0.6 });
   drawStarts(i);
   if (S.notes?.[i]?.starts.length) { fitWalk(i); return; }
-  map.once("moveend", () => { if (S.active === i && S.results[i] === c) hoverTip.setContent(tipHtml(S.cities[S.target], c)).setLatLng([c.lat, c.lon]).addTo(map); });
+  map.once("moveend", () => { if (S.active === i && S.results[i] === c) { hoverTip.options.offset = L.point(0, -44); hoverTip.setContent(tipHtml(S.cities[S.target], c)).setLatLng([c.lat, c.lon]).addTo(map); } });
 }
 
 // ---------- modes ----------
@@ -501,7 +509,7 @@ function drawStarts(i) {
   startLayer.clearLayers();
   const st = S.notes?.[i]?.starts || [];
   document.body.classList.toggle("walking", st.length > 0);
-  if (!st.length) return;
+  if (!st.length) return drawPlaces();
   L.polyline(st.map(s => [s.lat, s.lon]), { renderer: walkRenderer, color: TRIP_C, weight: 3, opacity: .8, dashArray: "1 9", lineCap: "round", interactive: false }).addTo(startLayer);
   for (const s of st) {
     const lines = (s.line || []).map(l => l.reduce((o, v, k) => (k % 2 ? o[o.length - 1].push(v) : o.push([v]), o), []));
@@ -514,6 +522,7 @@ function drawStarts(i) {
     L.marker([s.lat, s.lon], { icon: stopIcon(s, j, s.lon < mid), title: `${j + 1}. ${s.label}`, zIndexOffset: 400, riseOnHover: true })
       .on("click", () => showStop(i, j)).addTo(startLayer);
   });
+  drawPlaces();  // the drawings make room for the stops
 }
 const stopIcon = (s, j, left) => L.divIcon({ className: `stop-pin${left ? " left" : ""}`, iconSize: [44, 44],
   html: `<span class="thumb"><i>${ico(iconOf(s.e))}</i>${s.photo ? `<img src="${esc(photoUrl(s.photo))}" alt="">` : ""}<em>${j + 1}</em></span><b>${esc(s.label)}</b>` });

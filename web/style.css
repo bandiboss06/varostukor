@@ -320,8 +320,7 @@ button { -webkit-tap-highlight-color: transparent; }
 /* a stop on the map: photo, number, name */
 /* where the city feels like the visitor's place (match.js) */
 .leaflet-match-pane { pointer-events: none; }
-.leaflet-match-pane > svg { opacity: var(--sun, 1); }
-.sun { stroke: none; fill: #ffcf5c; fill-opacity: .42; }
+.sun { stroke: none; fill: #ffcf5c; fill-opacity: calc(.42 * var(--sun, 1)); }
 .fresh-match .sun { animation: appear .5s ease-out backwards; }
 .house svg { display: block; overflow: visible; transform-origin: 50% 90%; }
 .fresh-match .house svg { animation: house-up .45s var(--pop) backwards; animation-delay: calc(var(--i) * 14ms); }
