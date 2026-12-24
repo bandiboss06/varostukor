@@ -1,7 +1,9 @@
-<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Instrument+Sans:wght@400..700&display=swap">
-<style>*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;font-family:"Bricolage Grotesque";color:#1b1724;position:relative;overflow:hidden}
-.h{height:315px;padding:0 80px;display:flex;align-items:center;justify-content:space-between}.a{background:#ff7a59}.b{background:#5b3fd6;color:#fff}
-b{font-weight:600;font-size:100px;line-height:1;letter-spacing:-.025em}small{display:block;font:500 30px "Instrument Sans";margin-bottom:12px}.r{font:500 29px/1.35 "Instrument Sans";text-align:right}.r strong{font:600 38px "Bricolage Grotesque";letter-spacing:-.02em;display:block;margin-bottom:4px}
-.p{position:absolute;right:80px;top:265px;background:#fff;border-radius:99px;font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1;padding:22px 38px 26px}</style>
-<div class="h a" style="padding-bottom:22px"><div><small>Budapest</small><b>Gozsdu</b></div><div class="r" style="padding-bottom:50px"><strong>CityMirror</strong>Your favourite place has a twin</div></div>
-<div class="h b"><div style="padding-top:14px"><small>London</small><b>Shoreditch</b></div><div class="r" style="padding-top:110px">A kedvenc helyednek van ikre</div></div><div class="p">93%</div>
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="../../web/style.css">
+<!-- The share preview: open over http from the repo root at 1200x630 and take a screenshot. -->
+<style>body{width:1200px;height:630px;position:relative;overflow:hidden}#s{position:absolute;inset:0}#s .art{height:100%}
+div.t{position:absolute;left:72px}b{display:block;font:700 92px/1 var(--display);letter-spacing:-.035em}small{display:block;font:600 30px var(--body);margin-bottom:8px}
+.r{position:absolute;right:64px;top:52px;font:700 34px var(--display);letter-spacing:-.02em}.p{position:absolute;left:72px;top:277px;background:#fff;color:var(--trip);border-radius:99px;font:700 48px/1 var(--display);padding:12px 30px 16px}
+.q{position:absolute;left:72px;bottom:30px;color:#fff;font:600 27px var(--body)}</style>
+<div id="s"></div><div class="t" style="top:44px"><small>Budapest</small><b>Gozsdu</b></div><div class="p">93%</div>
+<div class="t" style="bottom:84px;color:#fff"><small>London</small><b>Shoreditch</b></div><div class="q">Your favourite place has a twin</div>
+<script src="../../web/scene.js"></script><script>document.getElementById("s").innerHTML = sceneArt("og", "budapest", "london");</script>

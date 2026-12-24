@@ -14,7 +14,7 @@ const T = {
     introGo: "Show me the map",
     tapHint: "Tap your favourite spot", resSpot: "Your twins", resVibe: "Go here",
     pickVibe: "Pick a mood or two!", note: "Made with OpenStreetMap data", smallTown: "Small town: fewer distinct neighbourhoods, so matches are looser.",
-    tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet", navigate: "Directions", surprise: "Surprise me!", swapCities: "Swap cities", help: "How it works", save: "Save", saved: "Saved", unsave: "Remove", savedToast: "Saved for this trip", introNote: "We compare what's around each spot (cafés, bars, parks, history…) using OpenStreetMap data, then find the most similar area.", loadErr: "Oops, couldn't load that. Check your connection and try again.", share: "Share this view", copied: "Link copied!",
+    tagline: (h, t) => `Find your <em>${h}</em> in <em>${t}</em>`, pickCity: "Search a city…", noCity: "No such city yet", navigate: "Directions", surprise: "Surprise me", nextCap: "Your match", swapCities: "Swap cities", help: "How it works", save: "Save", saved: "Saved", unsave: "Remove", savedToast: "Saved for this trip", introNote: "We compare what's around each spot (cafés, bars, parks, history…) using OpenStreetMap data, then find the most similar area.", loadErr: "Oops, couldn't load that. Check your connection and try again.", share: "Share this view", copied: "Link copied!",
     moreSoon: n => `${n} more cities on the way…`, soon: "soon",
     quiet: "quiet area", near: "near",
     stays: "Stays here", tours: "Things to do", ad: "ad", card: "Picture",
@@ -35,7 +35,7 @@ const T = {
     about: "About", aboutUrl: "about.html", twins: "Famous twins", twinsUrl: "twins/",
   },
   hu: {
-    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk", navigate: "Útvonal", surprise: "Lepj meg!", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket.", loadErr: "Hoppá, ez most nem töltött be. Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva!",
+    brand: "CityMirror", from: "Itthon", to: "Úti cél", pickCity: "Keress várost…", noCity: "Ilyen várost még nem ismerünk", navigate: "Útvonal", surprise: "Lepj meg!", nextCap: "Hozzád illik", swapCities: "Városok cseréje", help: "Hogyan működik?", save: "Mentés", saved: "Elmentve", unsave: "Törlés", savedToast: "Elmentve erre az útra", introNote: "Megnézzük, mi van egy hely körül (kávézók, bárok, parkok, történelem…) az OpenStreetMap adatai alapján, és megkeressük a leghasonlóbb környéket.", loadErr: "Hoppá, ez most nem töltött be. Nézd meg a netet, és próbáld újra.", share: "Nézet megosztása", copied: "Link kimásolva!",
     moreSoon: n => `Még ${n} város úton van…`, soon: "hamarosan",
     modeSpot: "Helyem", modeVibe: "Hangulat", modeNext: "Városmatch",
     loved: "Ezeket imádtam", notForMe: "Nem az én világom", optional: "nem kötelező", addCity: "Város hozzáadása",
@@ -553,12 +553,43 @@ function wireSteer(pick, redraw) {
   });
 }
 
-// The one signature movement: the pin's reflection unfolds from the mirror line when new twins arrive.
-function reflect() {
-  $("twin").classList.remove("reflect");
-  void $("twin").offsetWidth;
-  $("twin").classList.add("reflect");
+// ---------- the scene: home on the shore, the trip in the water (drawn in scene.js) ----------
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let sceneKey = "";
+// A city that changed rises out of the waterline; the other one stays put.
+function renderScene(home = S.home, trip = S.target) {
+  const key = `${home}>${trip || ""}`;
+  if (key === sceneKey) return;
+  const [oldHome, oldTrip] = sceneKey.split(">");
+  sceneKey = key;
+  $("scene").innerHTML = sceneArt("sc", home, trip);
+  $("scene").classList.toggle("new-home", home !== oldHome);
+  $("scene").classList.toggle("new-trip", trip !== oldTrip);
 }
+// Rings on the water: new twins have arrived.
+function reflect(x = 196, y = 232) {
+  if (calm.matches) return;
+  $("scene").querySelectorAll(".rings ellipse").forEach((el, i) => {
+    const at = s => `translate(${x}px, ${y}px) scale(${s})`;
+    el.animate([{ transform: at(.2), opacity: .9 }, { transform: at(2.6), opacity: 0 }], { duration: 1100, delay: i * 180, easing: "cubic-bezier(.2,.7,.3,1)" });
+  });
+}
+// "Surprise me": a pebble flies into the water and another city shows up in it.
+let tossing = false;
+$("lucky").onclick = async () => {
+  if (tossing) return;
+  const pool = Object.keys(S.meta.cities).filter(k => k !== S.home && k !== S.target);
+  const key = pool[Math.floor(Math.random() * pool.length)];
+  track("surprise");
+  if (!calm.matches) {
+    tossing = true;
+    const at = (x, y, s = 1) => ({ transform: `translate(${x}px, ${y}px) scale(${s})`, opacity: 1 });
+    try { await $("scene").querySelector(".pebble").animate([{ ...at(330, 246), easing: "ease-out" }, { ...at(262, 96, 1.3), offset: .5, easing: "ease-in" }, at(196, 232, .7)], { duration: 520 }).finished; } catch (e) {}
+    tossing = false;
+  }
+  setTarget(key);
+  reflect();
+};
 
 // ---------- where to stay, what to do ----------
 function partnerLink(kind, city, c) {
@@ -599,7 +630,7 @@ async function openCard(city, c, pct) {
       topCap: t(vibe ? "capMood" : "capSpot"), botCap: t(vibe ? "capGo" : "capTwin"),
       topName: vibe ? VIBES.filter(v => S.vibes.has(v.k)).map(v => v[S.lang]).join(" + ") : S.spot.name || keyLabel(S.home),
       topSub: vibe ? "" : keyLabel(S.home),
-      botName: placeName(city, c) || keyLabel(S.target), botSub: keyLabel(S.target),
+      botName: placeName(city, c) || keyLabel(S.target), botSub: keyLabel(S.target), home: S.home, trip: S.target,
       url: (location.host + location.pathname).replace(/(index\.html)?$/, "").replace(/\/$/, ""),
     });
   } catch (e) { toast(t("cardErr")); return; }
@@ -687,6 +718,14 @@ function recommend(db) {
     .sort((a, b) => b.score - a.score).slice(0, 5);
 }
 
+const keyOf = name => Object.keys(S.meta.cities).find(k => S.meta.cities[k].name === name) || name;
+// In City match the shore is a city you loved, and the water shows its best match.
+function renderNextScene() {
+  const loved = [...S.visited].find(([, v]) => v > 0), first = S.mode === "next" && loved && S.results?.[0]?.name;
+  renderScene(loved ? keyOf(loved[0]) : S.home, first ? keyOf(first) : null);
+  $("target").querySelector(".cname").innerHTML = first ? `<b>${cityLabel(first)}</b>` : "";
+  $("target").hidden = !first;
+}
 let cityPinLayer = L.layerGroup();
 async function runNext() {
   runSeq++;
@@ -695,6 +734,7 @@ async function runNext() {
   renderBuckets(db);
   const recs = recommend(db);
   S.results = recs.map(r => r.c);
+  renderNextScene();
   $("res-title").textContent = recs.length ? t("resNext") : "";
   $("sel-name").textContent = "";
   cityPinLayer.clearLayers();
@@ -722,6 +762,7 @@ async function runNext() {
     const pct = Math.max(1, Math.min(99, Math.round(50 + 50 * r.score)));
     const key = Object.keys(S.meta.cities).find(k => S.meta.cities[k].name === r.c.name && k !== S.home);
     return `<li class="rec" data-i="${i}" tabindex="0" role="button" style="--i:${i}">
+      ${cityThumb(keyOf(r.c.name))}
       <span class="num">${i + 1}</span>
       <span class="rname">${flag(r.c.cc)}${cityLabel(r.c.name)}</span>
       <span class="pct">${pct}%</span>
@@ -974,7 +1015,7 @@ function renderStatic() {
   renderRoute();
   $("m-next").setAttribute("aria-selected", S.mode === "next");
   $("next-ui").hidden = S.mode !== "next";
-  $("route").hidden = S.mode === "next";
+  $("route").classList.toggle("next", S.mode === "next");
   $("m-spot").setAttribute("aria-selected", S.mode === "spot");
   $("m-vibe").setAttribute("aria-selected", S.mode === "vibe");
   $("spot-ui").hidden = S.mode !== "spot";
@@ -1003,6 +1044,7 @@ function fillDemo() {
   $("demo-home-city").textContent = keyLabel(S.home); $("demo-trip-city").textContent = keyLabel(S.target);
   $("demo-home").textContent = real ? S.spot.name : t("from");
   $("demo-trip").textContent = real ? S.demo.trip : t("to");
+  $("demo-scene").innerHTML = sceneArt("dm", S.home, S.target);
   $("demo-pct").hidden = !real;
   $("demo-pct").textContent = real ? `${S.demo.pct}%` : "";
 }
@@ -1030,8 +1072,14 @@ function setSheet(full) {
 function renderRoute() {
   for (const w of ["home", "target"]) {
     const c = S.meta.cities[S[w]];
-    $(w).querySelector(".cname").innerHTML = `${c.cc ? flag(c.cc) : ""}<b>${keyLabel(S[w])}</b>`;
+    $(w).querySelector(".cname").innerHTML = `<b${keyLabel(S[w]).length > 12 ? ` class="long"` : ""}>${keyLabel(S[w])}</b>`;
   }
+  const next = S.mode === "next";
+  $("target").querySelector(".cap").textContent = t(next ? "nextCap" : "to");
+  $("target").disabled = next;
+  $("home").hidden = $("swap").hidden = $("lucky").hidden = next;
+  $("target").hidden = false;
+  if (next) { S.results = []; renderNextScene(); } else renderScene();
 }
 let picking = null;
 async function openPicker(which) {
@@ -1041,6 +1089,7 @@ async function openPicker(which) {
   $("home").setAttribute("aria-expanded", which === "home");
   $("target").setAttribute("aria-expanded", which === "target");
   $("picker").hidden = false;
+  $("picker").dataset.which = which;
   $("pick-q").value = "";
   $("pick-q").placeholder = t("pickCity");
   renderPickList();

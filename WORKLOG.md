@@ -176,3 +176,10 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
     - A fotók ki vannak kapcsolva (`CONFIG.photos`), amíg valaki át nem nézi őket.
     - Útvonaltervező kulcs nincs beállítva, ezért a séta vonala pontozott, a távolság becsült.
     - A Felkapott listán a rosszul elhelyezett pontok és a téves állítások javítva, forrással.
+
+## Dec 24 – Saját tematika: két város, egy vízpart (előnézetben, nem éles)
+
+48. **Az oldal rajzolt világot kapott**, mert a tulajdonos szerint a fehér változat nem volt elég játékos és vonzó. A név és a működés adta az ötletet: fent, a parton az otthonod áll esti fényben, alatta a vízben az úti célod tükröződik.
+    - Mind a 90 városnak saját városképe van a jellegzetes épületeivel (`web/scene.js`). Nem képfájlok, hanem közös építőelemekből rajzolódnak, ezért gyorsan töltenek, és új városhoz egy sor elég.
+    - Városváltáskor az épületek kiemelkednek a vízvonalból. A „Lepj meg!” gomb egy kavicsot dob a vízbe, és egy véletlen város jelenik meg benne. Mozgás csak kattintásra van, csökkentett mozgásnál elmarad.
+    - Ugyanez a rajz van az üdvözlő kártyán, a Városmatch találatain, a megosztható ikerkártyán, a Rólunk és a Híres ikrek oldalon, valamint a linkek előnézeti képén.

@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="CityMirror">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffeccb">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CityMirror">
 <meta property="og:description" content="Your favourite places, mirrored in any European city. / A kedvenc helyeid ikerpárja Európa bármelyik városában.">
@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=44">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body>
 <!-- line icons: Lucide, https://lucide.dev, ISC licence -->
@@ -96,7 +96,10 @@
 <section class="panel" id="panel">
   <button class="sheet-handle" id="sheet-handle" aria-label="expand"><i></i></button>
   <div class="you">
-  <div class="brand">
+  <!-- two cities on one waterline: home on the shore, the trip in the water (scene.js) -->
+  <div class="route" id="route">
+    <div class="scene" id="scene"></div>
+    <div class="brand">
     <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
       <!-- a pin and its reflection: home above the line, its twin below -->
       <path d="M2 21V14A12 12 0 0 1 14 2h12a12 12 0 0 1 12 12v7z" fill="#ff7a59"/>
@@ -107,18 +110,19 @@
     </svg>
     <span class="brand-name" data-i18n="brand"></span>
   </div>
-  <h1 class="tagline" id="tagline"></h1>
-
-  <div class="route" id="route">
+    <h1 class="tagline" id="tagline"></h1>
     <button class="city" id="home" data-which="home">
       <span class="cap" data-i18n="from"></span>
       <span class="cname"></span>
     </button>
     <button class="plane" id="swap" data-i18n-title="swapCities"><svg class="ico"><use href="#i-swap"/></svg></button>
-    <button class="city" id="target" data-which="target">
-      <span class="cap" data-i18n="to"></span>
-      <span class="cname"></span>
-    </button>
+    <div class="trip-row">
+      <button class="city" id="target" data-which="target">
+        <span class="cap" data-i18n="to"></span>
+        <span class="cname"></span>
+      </button>
+      <button class="lucky" id="lucky"><svg class="ico"><use href="#i-dice"/></svg><span data-i18n="surprise"></span></button>
+    </div>
     <div class="picker" id="picker" hidden>
       <input type="search" id="pick-q" autocomplete="off">
       <div class="pick-list" id="pick-list"></div>
@@ -156,13 +160,7 @@
 
   </div>
 
-  <!-- the mirror line: what you love above, its reflection below -->
   <div class="twin" id="twin">
-  <svg class="seam" viewBox="0 0 28 44" aria-hidden="true">
-    <path class="seam-top" d="M14 21C9 17.5 5 13.8 5 9.5 5 5 9 2 14 2s9 3 9 7.5c0 4.3-4 8-9 11.5z"/>
-    <path class="seam-mirror" d="M14 23c-5 3.5-9 7.2-9 11.5 0 4.5 4 7.5 9 7.5s9-3 9-7.5c0-4.3-4-8-9-11.5z"/>
-    <circle cx="14" cy="9.5" r="2.8" fill="#fff"/><circle class="seam-mirror" style="fill:#fff" cx="14" cy="34.5" r="2.8"/>
-  </svg>
   <button class="day-btn" id="day-btn" hidden></button>
   <div class="results-head">
     <span id="res-title"></span>
@@ -182,9 +180,10 @@
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
 <script src="icons.js?v=1"></script>
+<script src="scene.js?v=1"></script>
 <script src="mapstyle.js?v=6"></script>
 <script src="config.js?v=5"></script>
-<script src="card.js?v=3"></script>
+<script src="card.js?v=4"></script>
 <div class="toast" id="toast" role="status"></div>
 <dialog class="photo-dlg" id="photo-dlg" aria-labelledby="photo-title">
   <button class="photo-x" data-i18n-title="close"><svg class="ico"><use href="#i-x"/></svg></button>
@@ -204,6 +203,7 @@
 <div class="intro" id="intro" hidden>
   <div class="intro-card" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="demo" aria-hidden="true">
+      <div id="demo-scene"></div>
       <div class="demo-half demo-home"><small id="demo-home-city"></small><b id="demo-home"></b></div>
       <div class="demo-half demo-trip"><b id="demo-trip"></b><small id="demo-trip-city"></small></div>
       <span class="demo-pct" id="demo-pct"></span>
@@ -221,6 +221,6 @@
 <script src="guide.js?v=5"></script>
 <script src="walk.js?v=1"></script>
 <script src="day.js?v=2"></script>
-<script src="app.js?v=54"></script>
+<script src="app.js?v=55"></script>
 </body>
 </html>
