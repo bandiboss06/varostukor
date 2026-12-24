@@ -302,7 +302,7 @@ map.on("mousemove click", hoverCell).on("mouseout movestart", hideTip);
 map.on("zoomend", () => {
   fadeMatch();
   document.body.classList.remove("fresh-match");
-  if (shown && CONFIG.mapLook === "houses") drawHouses(shown);
+  if (shown) drawHouses(shown);
 });
 
 function pins(list, { maxZoom = 14, names = [], fit = list, letters = false } = {}) {

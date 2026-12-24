@@ -321,17 +321,8 @@ button { -webkit-tap-highlight-color: transparent; }
 /* where the city feels like the visitor's place (match.js) */
 .leaflet-match-pane { pointer-events: none; }
 .leaflet-match-pane > svg { opacity: var(--sun, 1); }
-.pool { stroke: none; fill: #ffcf5c; fill-opacity: .42; }
-.pool.d1 { fill: #ffb23e; fill-opacity: .5; }
-.pool.d2 { fill: #ff8f33; fill-opacity: .6; }
-.fresh-match .pool { animation: appear .5s ease-out backwards; }
-.fresh-match .pool.d1 { animation-delay: .12s; }
-.fresh-match .pool.d2 { animation-delay: .24s; }
-.rings i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--trip); opacity: .35; background: rgba(10, 95, 180, .07); }
-.rings i:nth-child(2) { inset: 24%; opacity: .7; }
-.rings.first i { border-width: 3px; }
-.fresh-match .rings i { animation: ring-out .9s var(--out) backwards; animation-delay: calc(var(--i) * 90ms); }
-@keyframes ring-out { from { opacity: 0; transform: scale(.1); } }
+.sun { stroke: none; fill: #ffcf5c; fill-opacity: .42; }
+.fresh-match .sun { animation: appear .5s ease-out backwards; }
 .house svg { display: block; overflow: visible; transform-origin: 50% 90%; }
 .fresh-match .house svg { animation: house-up .45s var(--pop) backwards; animation-delay: calc(var(--i) * 14ms); }
 @keyframes house-up { from { opacity: 0; transform: scaleY(0); } }
