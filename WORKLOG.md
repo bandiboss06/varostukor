@@ -165,3 +165,10 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
     - **Mobil**: a panel kicsit magasabbra nyílik, így az ajánlás eleje is látszik.
     - A megosztható kártya, az `og.png`, a bemutatkozó oldal és az ikeroldalak ugyanezt a kinézetet kapták.
     - Ellenőrizve: 28 teszt, a Napi séta teljes böngészős próbája, 320, 375 és 1280 képpontos szélesség kilógó elem nélkül, a szövegszínek kontrasztja legalább 4,5:1.
+
+## Dec 24 – Látnivalók mind a 90 városhoz (nem éles)
+
+47. **A Napi séta mind a 90 városban elérhető.** Eddig csak a hat próbavárosnak volt látnivalólistája (`web/data/starts/`). A fő ajánlás (`CONFIG.guided`) továbbra is a hat városban működik.
+    - **Hiba javítva**: a gyűjtés kihagyta a templomokat és a középületeket, ezért hiányzott például az Országház, a Notre-Dame és a Sagrada Família.
+    - Az állatkerti kifutók kikerültek, maga az állatkert maradt. A tévesen bekerült helyeket a `pipeline/starts_skip.json` zárja ki.
+    - Városonként csak a legismertebb neveket néztük át. Kevés a látnivaló: Podgorica (3), Andorra la Vella (6), Vaduz (10).
