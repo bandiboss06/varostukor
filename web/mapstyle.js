@@ -20,8 +20,8 @@ const PALETTE = {
   motorway: "#f7ecd2",
   motorwayCasing: "#e6d9ba",
   rail: "#dcdad4",
-  label: "#7f7b88",
-  placeLabel: "#4a4555",
+  label: "#6f7b89",
+  placeLabel: "#39495c",
   halo: "#faf9f7",
 };
 
@@ -51,7 +51,7 @@ function loadBaseStyle() {
         else if (/major/.test(id)) p["line-color"] = P.major;
         else if (/highway_minor|highway_path|road_pier/.test(id)) { p["line-color"] = P.street; p["line-opacity"] = 1; }
         else if (/railway/.test(id)) p["line-color"] = P.rail;
-        else if (/boundary/.test(id)) { p["line-color"] = "#d9cfe0"; p["line-opacity"] = 0.6; }
+        else if (/boundary/.test(id)) { p["line-color"] = "#cdd6e0"; p["line-opacity"] = 0.6; }
 
         if (l.type === "symbol") {
           const isPlace = /^label_/.test(id), isWater = /water/.test(id);

@@ -94,8 +94,8 @@ const adjHu = w => {
   return a.replace(/^./, ch => ch.toLowerCase());
 };
 
-// One colour per meaning: warm = home (what you love), violet = the trip (its twin).
-const HOME_C = "#e2532f", TRIP_C = "#5b3fd6";
+// One colour per meaning: warm = home (what you love), blue = the trip (its twin).
+const HOME_C = "#e4570a", TRIP_C = "#0a5fb4";
 
 const ICON = {
   cafe: "coffee", bar: "bar", club: "club", restaurant: "food", streetfood: "snack", culture: "culture",
@@ -196,6 +196,7 @@ function latin(name, cc) {
   if (!/[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff]/.test(name)) return name;
   const table = ["RS", "MK", "ME", "BA"].includes(cc) || /[ђјљњћџѓќѕЂЈЉЊЋЏЃЌЅ]/.test(name) ? CYR_SR : { ...CYR_EN, ...CYR_CC[cc] };
   return name.split(/(\s+|-)/).map(w => {
+    if (!w) return "";  // "A - B" splits into empty pieces too
     const low = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     let out = "";
     for (let i = 0; i < low.length;) {
@@ -268,50 +269,41 @@ document.addEventListener("keydown", e => {
 });
 
 // ---------- maps ----------
-const map = L.map("map", { zoomControl: false, preferCanvas: true }).setView([51.51, -0.11], 12);
+const map = L.map("map", { zoomControl: false, preferCanvas: true, zoomSnap: 0.5, zoomDelta: 1 }).setView([51.51, -0.11], 12);
 L.control.zoom({ position: "bottomright" }).addTo(map);
 addBaseMap(map);
 const mini = L.map("mini", { zoomControl: false, attributionControl: false, preferCanvas: true }).setView([47.5, 19.05], 12);
 addBaseMap(mini, { interactiveLabels: false });
 
-const renderer = L.canvas({ padding: 0.3 });
-let hexLayer = L.layerGroup().addTo(map);
+// Under the pins and the walk: where the city feels like the visitor's place (drawn in match.js).
+map.createPane("match").style.zIndex = 350;
+const matchRenderer = L.svg({ pane: "match", padding: 0.5 });
+matchLayer.addTo(map);
 let pinLayer = L.layerGroup().addTo(map);
 const savedLayer = L.layerGroup().addTo(map);
 const startLayer = L.layerGroup().addTo(map);
 let miniLayer = L.layerGroup().addTo(mini);
-const polys = new Map();
 
-function drawHexes(city) {
-  hexLayer.clearLayers(); polys.clear();
-  for (const c of city.cells) {
-    const p = L.polygon(h3.cellToBoundary(c.id), {
-      renderer, stroke: false, fillColor: TRIP_C, fillOpacity: 0, interactive: true,
-    });
-    p.bindTooltip(() => `<b>${placeName(city, c) || ""}</b><span class="tags">${tags(c, 3) || t("quiet")}</span>`,
-      { className: "tip", sticky: true, direction: "top", offset: [0, -6] });
-    p.addTo(hexLayer);
-    polys.set(c.id, p);
-  }
+// The name and character of the quarter under the mouse (or a tap).
+const hoverTip = L.tooltip({ className: "tip", direction: "top", offset: [0, -6] });
+let hoverId = null;
+const tipHtml = (city, c) => `<b>${placeName(city, c) || ""}</b><span class="tags">${tags(c, 3) || t("quiet")}</span>`;
+function hideTip() { hoverId = null; hoverTip.remove(); }
+function hoverCell(e) {
+  const city = S.cities[S.target];
+  const busy = S.mode === "next" || Day.open || !city || e.originalEvent.target.closest?.(".leaflet-marker-icon, .leaflet-control, .leaflet-popup");
+  const c = busy ? null : city.byId.get(h3.latLngToCell(e.latlng.lat, e.latlng.lng, S.meta.cities[S.target].res));
+  if (!c) return hideTip();
+  if (c.id !== hoverId) hoverTip.setContent(tipHtml(city, c));
+  hoverId = c.id;
+  hoverTip.setLatLng(e.latlng).addTo(map);
 }
-
-// Hexes get softer as you zoom in, so the calm base map stays readable.
-const zoomFade = () => Math.max(0.3, Math.min(1, 1 - (map.getZoom() - 12) * 0.22));
-let lastScores = null;
-map.on("zoomend", () => lastScores && paint(lastScores));
-
-function paint(scores) {
-  lastScores = scores;
-  const fade = zoomFade() * (guided() && S.mode !== "next" ? 0.45 : 1);  // with a walk on top, the match map is only a hint
-  // scores: Map id -> 0..1. Only the top ~12% is coloured, so the map stays clean.
-  const vals = [...scores.values()].sort((a, b) => b - a);
-  const cut = vals[Math.floor(vals.length * 0.08)] ?? 0, top = vals[0] || 1;
-  for (const [id, p] of polys) {
-    const s = scores.get(id) ?? 0;
-    const x = s <= cut ? 0 : (s - cut) / (top - cut || 1);
-    p.setStyle({ fillOpacity: x > 0 ? (0.16 + 0.5 * x) * fade : 0 });
-  }
-}
+map.on("mousemove click", hoverCell).on("mouseout movestart", hideTip);
+map.on("zoomend", () => {
+  fadeMatch();
+  document.body.classList.remove("fresh-match");
+  if (shown && CONFIG.mapLook === "houses") drawHouses(shown);
+});
 
 function pins(list, { maxZoom = 14, names = [], fit = list, letters = false } = {}) {
   pinLayer.clearLayers();
@@ -321,7 +313,7 @@ function pins(list, { maxZoom = 14, names = [], fit = list, letters = false } = 
       .on("click", () => focus(i)).addTo(pinLayer);
   });
   const b = L.latLngBounds(fit.map(c => [c.lat, c.lon]));
-  if (fit.length) map.flyToBounds(b.pad(0.35), { duration: 0.7, ...fitPad(), maxZoom });
+  if (fit.length) map.flyToBounds(b.pad(isMobile() ? 0.12 : 0.35), { duration: 0.7, ...fitPad(), maxZoom });
 }
 const isMobile = () => innerWidth <= 720;
 const panelWidth = () => (isMobile() ? 0 : $("panel").offsetWidth + 16);
@@ -346,7 +338,7 @@ function focus(i) {
   if (!S.notes?.[i]?.starts.length) map.flyTo(visibleCenter(c.lat, c.lon, 15), 15, { duration: 0.6 });
   drawStarts(i);
   if (S.notes?.[i]?.starts.length) { fitWalk(i); return; }
-  polys.get(c.id)?.openTooltip([c.lat, c.lon]);
+  map.once("moveend", () => { if (S.active === i && S.results[i] === c) hoverTip.setContent(tipHtml(S.cities[S.target], c)).setLatLng([c.lat, c.lon]).addTo(map); });
 }
 
 // ---------- modes ----------
@@ -369,13 +361,13 @@ async function runSpot() {
   const h = cellAt(home, S.spot.lat, S.spot.lon);
   S.spot.name = S.spot.name || placeName(home, h);
   miniLayer.clearLayers();
-  L.polygon(h3.cellToBoundary(h.id), { color: HOME_C, stroke: false, fillOpacity: 0.28, interactive: false }).addTo(miniLayer);
+  L.circle([h.lat, h.lon], { radius: 280, color: HOME_C, stroke: false, fillOpacity: 0.22, interactive: false }).addTo(miniLayer);
   L.marker([S.spot.lat, S.spot.lon], { icon: L.divIcon({ className: "home-pin" }), interactive: false, keyboard: false }).addTo(miniLayer);
 
   const scored = target.cells.map(c => [c, dist(h.v, c.v, target.w)]);
   scored.sort((a, b) => a[1] - b[1]);
   const dmin = scored[0][1], dmax = scored[scored.length - 1][1];
-  paint(new Map(scored.map(([c, d]) => [c.id, 1 - (d - dmin) / (dmax - dmin)])));
+  showMatch(S.target, target, new Map(scored.map(([c, d]) => [c.id, 1 - (d - dmin) / (dmax - dmin)])));
   const dOf = new Map(scored.map(([c, d]) => [c.id, d]));
   renderResults(target, scored.map(([c]) => c), c => matchPct(dOf.get(c.id)), h);
   $("sel-name").textContent = S.spot.name ? S.spot.name : "";
@@ -388,12 +380,12 @@ async function runVibe() {
   if (seq !== runSeq) return;
   const fs = VIBES.filter(v => S.vibes.has(v.k));
   if (!fs.length) {
-    paint(new Map()); pinLayer.clearLayers(); drawStarts(-1); $("more").hidden = true; $("results").innerHTML = `<li class="empty">${t("pickVibe")}</li>`;
+    showMatch(S.target, target, new Map()); pinLayer.clearLayers(); drawStarts(-1); $("more").hidden = true; $("results").innerHTML = `<li class="empty">${t("pickVibe")}</li>`;
     return;
   }
   // Geometric mean: a cell has to fit *every* chosen vibe, not just one of them.
   const sc = new Map(target.cells.map(c => [c.id, Math.exp(fs.reduce((s, v) => s + Math.log(0.02 + v.f(c)), 0) / fs.length)]));
-  paint(sc);
+  showMatch(S.target, target, sc);
   renderResults(target, [...target.cells].sort((a, b) => sc.get(b.id) - sc.get(a.id)), c => Math.round(100 * sc.get(c.id)), null);
   $("sel-name").textContent = "";
 }
@@ -417,6 +409,7 @@ function renderResults(city, ranked, pct, home) {
   } else $("more").hidden = true;
   S.notes = notes;
   S.results = top; S.active = -1;
+  showPicks(top.map(c => ({ lat: c.lat, lon: c.lon, pct: pct(c) })));
   $("res-title").textContent = t(guide ? "resGuide" : S.mode === "spot" ? "resSpot" : "resVibe");
   // Under ~200 hexes (Andorra, Ohrid, Kotor…) a town has too few distinct quarters to
   // mirror a big city closely (round-trip check, Dec 18): say so instead of overselling.
@@ -1181,20 +1174,20 @@ async function setTarget(key) {
     if (prev && prev !== key && S.cities[prev]) { S.target = prev; saveRoute(); renderStatic(); }
     return;
   }
-  drawHexes(city);
+  shown = null; drawMatch();
   renderSaved();
   map.setView(S.meta.cities[key].center, 12);
   document.body.classList.remove("loading");
   await run();
 }
 
-// Show the city hexes for spot/vibe, the Europe overview for "where next".
+// Show the match map for spot/vibe, the Europe overview for "where next".
 function enterMode() {
   renderStatic();
-  if (S.mode === "next") { map.removeLayer(hexLayer); cityPinLayer.addTo(map); }
+  if (S.mode === "next") { map.removeLayer(matchLayer); cityPinLayer.addTo(map); }
   else {
     map.removeLayer(cityPinLayer);
-    if (!map.hasLayer(hexLayer)) { hexLayer.addTo(map); map.setView(S.meta.cities[S.target].center, 12); }
+    if (!map.hasLayer(matchLayer)) { matchLayer.addTo(map); map.setView(S.meta.cities[S.target].center, 12); }
   }
   if (S.mode === "spot") setTimeout(() => mini.invalidateSize(), 0);
 }

@@ -39,22 +39,22 @@ async function drawCard(d) {
     for (const l of lines) { g.fillText(l, X, ty); ty += size; }
     spacing("0px"); g.font = `500 42px ${CARD_BODY}`; g.fillText(sub, X, ty - size * .28);
   };
-  names("#1b1724", d.topCap, d.topName, d.topSub, 100);
+  names("#10233a", d.topCap, d.topName, d.topSub, 100);
   names("#ffffff", d.botCap, d.botName, d.botSub, 850);
 
   // The match, on the waterline.
   spacing("-1.5px"); g.font = `600 62px ${CARD_DISPLAY}`;
   const label = `${d.pct}%`, bw = g.measureText(label).width + 88;
   g.fillStyle = "#fff"; g.beginPath(); g.roundRect(X, MID - 62, bw, 124, 62); g.fill();
-  g.fillStyle = "#5b3fd6"; g.textAlign = "center"; g.fillText(label, X + bw / 2, MID + 22);
+  g.fillStyle = "#0a5fb4"; g.textAlign = "center"; g.fillText(label, X + bw / 2, MID + 22);
 
   g.textAlign = "left"; spacing("-0.5px"); g.font = `600 40px ${CARD_DISPLAY}`;
   g.fillText(d.brand, X, 1252);
   const bx = X + g.measureText(d.brand).width + 40;
-  spacing("0px"); g.textAlign = "right"; g.fillStyle = "#676272"; g.font = `500 30px ${CARD_BODY}`;
+  spacing("0px"); g.textAlign = "right"; g.fillStyle = "#536275"; g.font = `500 30px ${CARD_BODY}`;
   g.fillText(d.tags.join("  ·  "), CARD_W - X, 1250, CARD_W - X - bx);
   g.textAlign = "left"; g.font = `500 24px ${CARD_BODY}`;
-  g.fillStyle = "#5b3fd6"; g.fillText(d.url, X, 1300, W / 2);
-  g.textAlign = "right"; g.fillStyle = "#676272"; g.fillText(d.credit, CARD_W - X, 1300, W / 2 - 20);
+  g.fillStyle = "#0a5fb4"; g.fillText(d.url, X, 1300, W / 2);
+  g.textAlign = "right"; g.fillStyle = "#536275"; g.fillText(d.credit, CARD_W - X, 1300, W / 2 - 20);
   return new Promise((ok, no) => cv.toBlob(b => (b ? ok(b) : no(new Error("no image"))), "image/png"));
 }

@@ -3,6 +3,8 @@
 const CONFIG = {
   // Trip cities with the guided answer (guide.js). Each needs data/starts/<city>.json from pipeline/starts.py.
   guided: ["budapest", "london", "berlin", "paris", "rome", "barcelona"],
+  // How the map shows the match: "pools", "rings" or "houses" (match.js).
+  mapLook: "houses",
   // GoatCounter site code ("citymirror" for citymirror.goatcounter.com). Empty = nothing is counted.
   goatcounter: "",
   // Stop photos stay off until someone has looked through the lists in data/photos/.

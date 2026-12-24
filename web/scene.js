@@ -4,8 +4,8 @@
 // Coordinates: x to the right, y UP from the waterline; the page flips the home side.
 
 // Tones: f far, m middle, b building, d dark, l light, g gold, c copper and trees, h hill.
-const HOME_PAL = { sky: ["#ffeccb", "#ffb995"], f: "#fbb08d", m: "#f28a62", b: "#e2603a", d: "#a5361b", l: "#fff4e0", g: "#ffc53d", c: "#2f9e8b", h: "#f79f78" };
-const TRIP_PAL = { sky: ["#6f55e6", "#2f1c86"], f: "#7d67ea", m: "#9c89f6", b: "#c6baff", d: "#f48fc4", l: "#ffffff", g: "#ffd257", c: "#5fd6c2", h: "#7760e4" };
+const HOME_PAL = { sky: ["#fff0cc", "#ffc487"], f: "#fbc48d", m: "#f59f55", b: "#ed7f2e", d: "#a8420c", l: "#fff4e0", g: "#ffd23f", c: "#1f9484", h: "#f9b577" };
+const TRIP_PAL = { sky: ["#1a84d6", "#063a78"], f: "#3f9ee0", m: "#78bdee", b: "#c0e3fb", d: "#ff9d66", l: "#ffffff", g: "#ffd257", c: "#62dcc6", h: "#3592d8" };
 
 // ---------- strokes ----------
 const n1 = v => Math.round(v * 10) / 10;
@@ -229,7 +229,7 @@ function cityArt(key, pal) {
     marks.forEach(([w, art], i) => { put(x, art, "bk"); x += w + 5; if (i < marks.length - 1 && gap > 18) { house(x, x + gap); x += gap; } });
     house(x, 408);
   }
-  return bits.join("").replace(/\{(\w+)\}/g, (_, k) => (k === "sky" ? (pal === HOME_PAL ? "#ffc9a3" : "#5a42cf") : pal[k]));
+  return bits.join("").replace(/\{(\w+)\}/g, (_, k) => (k === "sky" ? (pal === HOME_PAL ? "#ffd3a0" : "#0d66b8") : pal[k]));
 }
 
 // The whole picture: home above the waterline, the trip city in the water. `id` keeps the gradients of two pictures apart.
@@ -243,7 +243,7 @@ function sceneArt(id, home, trip) {
     <g fill="#fff" opacity=".6"><rect x="346" y="78" width="46" height="9" rx="4.5"/><rect x="360" y="71" width="24" height="9" rx="4.5"/><rect x="232" y="50" width="34" height="8" rx="4"/></g>
     <g clip-path="url(#${id}a)"><g transform="translate(0 150) scale(1 -1)"><g class="shore">${cityArt(home, HOME_PAL)}</g></g></g>
     <g clip-path="url(#${id}b)"><g transform="translate(0 150)"><g class="mirror">${trip ? cityArt(trip, TRIP_PAL) : ""}</g></g></g>
-    <g fill="#5a42cf" opacity=".5">${[[12, 1.2], [23, 1.4], [36, 1.6], [51, 1.8], [68, 2], [87, 2.2]].map(([y, h]) => `<rect x="-400" y="${150 + y}" width="1200" height="${h}"/>`).join("")}</g>
+    <g fill="#0d66b8" opacity=".5">${[[12, 1.2], [23, 1.4], [36, 1.6], [51, 1.8], [68, 2], [87, 2.2]].map(([y, h]) => `<rect x="-400" y="${150 + y}" width="1200" height="${h}"/>`).join("")}</g>
     <path d="M-400 150H800" stroke="#fff" stroke-width="2.4"/><path d="M24 163h36M150 170h26M96 181h18M236 160h22M330 176h40M288 192h20" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
     <g class="rings" fill="none" stroke="#fff" stroke-width="2"><ellipse rx="26" ry="7"/><ellipse rx="26" ry="7"/></g><circle class="pebble" r="5" fill="#fff"/></svg>`;
 }
