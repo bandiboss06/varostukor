@@ -1,21 +1,16 @@
 // Site settings that depend on outside accounts. Everything here is public.
 // Empty values are safe: no visitor counting, and partner links work as ordinary links.
 const CONFIG = {
-  // Trip cities with the guided answer (guide.js). Each needs data/starts/<city>.json from pipeline/starts.py.
-  guided: ["budapest", "london", "berlin", "paris", "rome", "barcelona"],
   // GoatCounter site code ("citymirror" for citymirror.goatcounter.com). Empty = nothing is counted.
   goatcounter: "bandiboss06",
-  // Stop photos stay off until someone has looked through the lists in data/photos/.
-  photos: false,
-  // Photos come straight from Wikimedia Commons; authors and licences are in data/photos/ and shown with them.
-  photoBase: "https://upload.wikimedia.org/wikipedia/commons/",
   // Walking routes for the day walk (day.js). Get the key at myprojects.geoapify.com and limit it there to our own
   // address: it is public here. Empty = nothing is sent, and the walk shows a dotted line with an estimate.
   routing: { url: "https://api-eu.geoapify.com/v1/routing", key: "" },
   // {q} = "neighbourhood, city". When a partner agreement starts, put the tracked link in `url`
   // and set `paid: true`: the link is then marked as an ad and the About page says so.
   partners: {
-    stays: { url: "https://www.booking.com/searchresults.html?ss={q}", paid: false },
+    // dates is added when the visitor gave an arrival day; leave it empty if a partner's link takes none
+    stays: { url: "https://www.booking.com/searchresults.html?ss={q}", dates: "&checkin={in}&checkout={out}", paid: false },
     tours: { url: "https://www.getyourguide.com/s/?q={q}", paid: false },
   },
 };

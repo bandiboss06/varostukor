@@ -4,7 +4,7 @@ const test = require("node:test"), assert = require("node:assert"), fs = require
 const web = f => path.join(__dirname, "../web", f), read = f => fs.readFileSync(web(f), "utf8");
 const { iconOf, DATA_ICON } = require("../web/icons.js");
 const sprite = new Set([...read("index.html").matchAll(/<symbol id="i-([\w-]+)"/g)].map(m => m[1]));
-const CODE = ["app.js", "guide.js", "day.js"];
+const CODE = ["app.js", "guide.js", "day.js", "planner.js"];
 
 test("the sprite has every icon used in the code", () => {
   const used = [...CODE.flatMap(f => [...read(f).matchAll(/\bico\("([\w-]+)"\)/g)].map(m => m[1])),

@@ -98,16 +98,18 @@ function guidedAnswer(ranked, pct, want) {
 
 // ---------- places to start ----------
 const STARTS = {}, PHOTOS = {};
+let photoCities = null;
 async function loadStarts(key) {
   // Without the list the answer still stands, so a failed download is not worth an error.
-  // The same goes for the photos.
-  await Promise.all([[STARTS, "starts"], ...(CONFIG.photos ? [[PHOTOS, "photos"]] : [])].map(async ([store, dir]) => {
-    try { store[key] ??= await getJSON(`data/${dir}/${key}.json`); } catch (e) {}
+  // The same goes for the photos, which only the cities in photos/index.json have.
+  photoCities ??= await getJSON("photos/index.json").catch(() => null);
+  await Promise.all([[STARTS, `data/starts/${key}.json`], ...(photoCities?.includes(key) ? [[PHOTOS, `photos/${key}.json`]] : [])].map(async ([store, url]) => {
+    try { store[key] ??= await getJSON(url); } catch (e) {}
   }));
 }
-// [thumbnail path, Commons file name, author, licence, licence url], from pipeline/photos.py
+// [picture in photos/, Commons file name, author, licence, licence url], from pipeline/photo_pack.py; a checked sight is listed as #id
 const photoOf = (key, name) => PHOTOS[key]?.[name] || null;
-const photoUrl = ph => CONFIG.photoBase + ph[0];
+const photoUrl = ph => `photos/${ph[0]}`;
 const STREET_OF = { bar: "bar", cafe: "cafe", restaurant: "food", streetfood: "food", alternative: "alt", fashion: "shop" };
 const SIGHT_OF = { culture: "culture", history: "history", landmark: "sight", green: "green", streetfood: "market" };
 const COUNTED = {

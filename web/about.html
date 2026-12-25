@@ -9,15 +9,19 @@
 <link rel="alternate" hreflang="hu" href="https://bandiboss06.github.io/varostukor/rolunk.html">
 <link rel="alternate" hreflang="en" href="https://bandiboss06.github.io/varostukor/about.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="pages.css?v=5">
+<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="pages.css?v=7">
 </head>
 <body>
 <main class="page">
   <nav class="top"><a class="home" href="./"><img src="icon.svg" alt="">CityMirror</a><a class="other" href="rolunk.html" lang="hu">Magyarul</a></nav>
   <div class="banner" data-home="budapest" data-trip="lisbon" aria-hidden="true"></div>
-  <h1>Find the place that feels like home</h1>
-  <p>Tap a spot you love at home, choose a city you're visiting, and CityMirror shows the neighbourhoods that feel most like it. It covers 90 European cities.</p>
+  <h1>A city break that suits you</h1>
+  <p>Tell us where you're going and for how many days. CityMirror gives you a walkable plan for each day, and shows which area feels most like your favourite place at home. It covers 90 European cities.</p>
+
+  <h2>How the plan is made</h2>
+  <p>We collect the sights of the city and group them into days, so that each day stays close together. If you give an arrival date, we also take closing days into account.</p>
+  <p>In 20 cities the main sights were checked by hand against their sources. The rest come from OpenStreetMap, ranked by how many languages write about them. Visit times are estimates, so check opening hours before you go.</p>
 
   <h2>How the matching works</h2>
   <p>We split every city into small hexagons and look at what is in each one: cafés, bars, parks, museums, historic buildings, everyday shops and how busy it is. Then we find the hexagons whose mix is closest to yours.</p>
@@ -27,21 +31,21 @@
   <p>CityMirror is free to use. Next to each result you'll find links for places to stay and things to do on other websites.</p>
   <p data-paid="no"><b>Right now we earn nothing from these links.</b> Later we may join the partner programmes of booking sites. If you then book through a marked link, we would get a commission from the site.</p>
   <p data-paid="yes" hidden><b>We may earn a commission from links marked “ad”</b> if you book through them.</p>
-  <p>The order of the results depends only on how similar the places are. Nobody can pay to be listed higher.</p>
+  <p>The order of the results depends only on how similar the places are. Nobody can pay to be listed higher or to get into a plan.</p>
 
   <h2>Your data</h2>
-  <p>There is no account. Your saved places, votes and chosen cities stay in your own browser.</p>
+  <p>There is no account. Your plan, saved places, votes and chosen cities stay in your own browser.</p>
   <p data-count="no">We don't count visitors at the moment.</p>
   <p data-count="yes" hidden>We count visits and button presses without cookies, using GoatCounter. We see which cities were compared and how the results were rated, but never the exact point you tapped.</p>
   <p>The map and some program files come from other providers, who receive your IP address when the page loads.</p>
-  <p>When you open a day walk, its stops and your own starting point (if you set one) are sent to the route planner, <a href="https://www.geoapify.com/privacy-policy">Geoapify</a>, which also sees your IP address. The link of a shared walk leaves your starting point out.</p>
+  <p>When you open a plan or a day walk, its stops and your own starting point (if you set one) are sent to the route planner, <a href="https://www.geoapify.com/privacy-policy">Geoapify</a>, which also sees your IP address. The link of a shared walk leaves your starting point out.</p>
 
   <h2>Sources</h2>
   <p>Place data comes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and its contributors, under the Open Database Licence. The base map is by <a href="https://openfreemap.org">OpenFreeMap</a>.</p>
-  <p><a class="cta" href="./">Find a twin</a></p>
+  <p><a class="cta" href="./">Make my plan</a></p>
 </main>
 <script src="scene.js?v=2"></script>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=9"></script>
 <script>
   const paid = Object.values(CONFIG.partners).some(p => p.paid);
   document.querySelectorAll("[data-paid]").forEach(e => e.hidden = (e.dataset.paid === "yes") !== paid);

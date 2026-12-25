@@ -196,3 +196,29 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 ## Dec 24 – látogatottságmérés
 
 - A GoatCounter bekötve (`web/config.js`). Süti nélkül számolja a látogatásokat és a gombnyomásokat; a Rólunk oldal szövege magától átvált.
+
+## Dec 24 – Útiterv: az oldal kész tervet ad (előnézetben, nem éles)
+
+51. **Az oldal mostantól egy utazási kérdésre válaszol.** Andris szerint nem volt elképzelhető, hogy valaki ténylegesen használja. Az elemzés szerint azért, mert egy érdekességet mutatott (melyik környék hasonlít az otthonira), nem tervet: 90 városból 84-ben csak környéknév és százalék jött ki.
+    - Az új első fül az **Útiterv**: város, napok száma, dátum és érdeklődés után minden napra bejárható terv készül, étkezési utcákkal, előre foglalandó jegyekkel és szállásjavaslattal. A megállók cserélhetők és törölhetők, a terv linkként megosztható és nyomtatható.
+    - 20 városban a kézzel ellenőrzött 305 látnivaló adja a tervet, forrással. A többiben OpenStreetMap-adat, ezt az oldal ki is írja.
+    - Városonként magyar és angol háromnapos tervoldal is készült a keresőknek, csak az ellenőrzött 20 városhoz.
+52. **Hiba javítva**: a Hangulat mód félreeső helyekre küldött (Berlinben a Történelem egy 5,4 km-re lévő lakónegyedbe, Rómában a Kávé + Zöld 7,4 km-re). A pontszám városon belüli sorrend volt, és nem számított, talál-e ott a látogató bármit. Most ez is beleszámít.
+    - 15 városból kikerültek a tévesen híresnek jelölt helyek (`pipeline/starts_skip.json`).
+    - Az ajánlás minden városban megjelenik, ahol van látnivalólista, nem csak a hat próbavárosban.
+    - Ellenőrizve: 48 teszt, mind a 89 úti cél Budapestről, böngészőben asztali és 320 képpontos nézetben. Valódi telefonon még nem.
+
+## Dec 24 – Fotók a látnivalókhoz (előnézetben, nem éles)
+
+53. **Látszanak a látnivalók** (Andris kérése, dec. 24.). A nap terve nagy képekkel nyílik, minden megállónál és a térképen is kis kép van, koppintásra kinagyítható. A városonkénti tervoldalakra is felkerültek.
+    - A képek a Wikimedia Commonsból valók, üzleti célra is használható engedéllyel, mindig szerzővel és licenccel. Saját másolatot tárolunk (`web/photos`), így a látogatóról semmi nem jut a Wikimediához.
+    - Csak olyan kép kerül ki, amit Claude egyenként megnézett. A képtár lassan enged letölteni, ezért a képek részletekben kerülnek fel; ahol még nincs, ott az eddigi ikon látszik.
+    - Este óta a 305 ellenőrzött látnivalóból 290-nek van képe. Hiányzik 15, köztük a krakkói Mária-templom és a koppenhágai Kis hableány: ezekhez nem volt használható, szabad kép. A többi 70 városnak még nincs képe.
+
+## Dec 25 – Képes kártya a térképen (előnézetben, nem éles)
+
+54. **A látnivalóknak kártyájuk van a térképen** (Andris kérése, dec. 25.). Kattintásra kis kártya nyílik fotóval, egy-két mondattal, a látogatás idejével és a jegyvásárlási tudnivalóval; menteni és a Google Térképen megnyitni is lehet (`web/sight.js`).
+    - Gépen a hely fölött jelenik meg, telefonon alulról csúszik fel. Bármelyik ismert látnivalóra működik, nem csak a terv megállóira.
+    - A 20 ellenőrzött városban a saját leírásunk látszik, máshol a Wikidata rövid leírása a mi magyar fordításunkkal (`pipeline/notes.py`, `pipeline/notes_hu.json`, kb. 1770 hely). Ahol ilyen sincs, ott a hely fajtája.
+
+Élesítve 2026-12-25-én, a tulajdonos kérésére (PR 7).

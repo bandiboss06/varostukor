@@ -9,17 +9,21 @@
 <link rel="alternate" hreflang="hu" href="https://bandiboss06.github.io/varostukor/rolunk.html">
 <link rel="alternate" hreflang="en" href="https://bandiboss06.github.io/varostukor/about.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="pages.css?v=5">
+<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="pages.css?v=7">
 </head>
 <body>
 <main class="page">
   <nav class="top"><a class="home" href="./"><img src="icon.svg" alt="">CityMirror</a><a class="other" href="about.html" lang="en">English</a></nav>
   <div class="banner" data-home="budapest" data-trip="lisbon" aria-hidden="true"></div>
-  <h1>Találd meg idegenben az otthonos helyeket</h1>
-  <p>Koppints egy otthoni kedvenc helyedre, válaszd ki, melyik városba utazol, és a CityMirror megmutatja, melyik környék hasonlít rá a legjobban. 90 európai várost ismer.</p>
+  <h1>Városnézés a saját ízlésed szerint</h1>
+  <p>Mondd meg, hova utazol és hány napra. A CityMirror minden napra bejárható tervet ad, és megmutatja, melyik környék hasonlít az otthoni kedvencedre. 90 európai várost ismer.</p>
 
-  <h2>Hogyan működik?</h2>
+  <h2>Hogyan készül az útiterv?</h2>
+  <p>Összegyűjtjük a város látnivalóit, és úgy osztjuk napokra őket, hogy egy napon belül közel legyenek egymáshoz. Ha megadod, mikor érkezel, a zárva tartó napokat is figyelembe vesszük.</p>
+  <p>20 városban a fő látnivalókat kézzel, források alapján ellenőriztük. A többi az OpenStreetMapből jön, ismertség szerint rangsorolva: azt nézzük, hány nyelven írnak róla. A látogatási idők becslések, ezért indulás előtt nézd meg a nyitvatartást.</p>
+
+  <h2>Hogyan találjuk meg a hasonló környéket?</h2>
   <p>Minden várost kis hatszögekre osztunk, és megnézzük, mi van bennük: kávézók, bárok, parkok, múzeumok, történelmi épületek, hétköznapi boltok, és mekkora a nyüzsgés. Aztán megkeressük azokat a hatszögeket, amelyek a legjobban hasonlítanak a tiédre.</p>
   <p>Azt tudja, ami a térképen szerepel. Azt nem, hogy milyen egy utca illata vagy hangja. A kisebb városokban kevés a különböző környék, ezért ott lazábbak a találatok. Ezt az oldal jelzi is.</p>
 
@@ -27,21 +31,21 @@
   <p>A CityMirror ingyenes. A találatok mellett más oldalakra vezető linkeket találsz szállásokhoz és programokhoz.</p>
   <p data-paid="no"><b>Ezekből a linkekből most semmit nem keresünk.</b> Később csatlakozhatunk foglalási oldalak partnerprogramjához. Ha akkor egy megjelölt linken át foglalsz, az adott oldal jutalékot fizet nekünk.</p>
   <p data-paid="yes" hidden><b>A „hirdetés” jelölésű linkek után jutalékot kaphatunk,</b> ha rajtuk keresztül foglalsz.</p>
-  <p>A találatok sorrendje csak azon múlik, mennyire hasonlít egymásra a két hely. Előrébb kerülni pénzért sem lehet.</p>
+  <p>A találatok sorrendje csak azon múlik, mennyire hasonlít egymásra a két hely. Az útitervbe és a találatok elejére pénzért sem lehet bekerülni.</p>
 
   <h2>Az adataid</h2>
-  <p>Nincs regisztráció. A mentett helyeid, a szavazataid és a kiválasztott városaid a saját böngésződben maradnak.</p>
+  <p>Nincs regisztráció. Az útiterved, a mentett helyeid, a szavazataid és a kiválasztott városaid a saját böngésződben maradnak.</p>
   <p data-count="no">Jelenleg nem mérjük a látogatottságot.</p>
   <p data-count="yes" hidden>A látogatásokat és a gombnyomásokat sütik nélkül, a GoatCounterrel számoljuk. Azt látjuk, melyik városokat hasonlították össze, és melyik találat tetszett, de azt soha, hogy pontosan hova koppintottál.</p>
   <p>A térkép és néhány programfájl más szolgáltatóktól érkezik. Ők az oldal betöltésekor megkapják az IP-címedet.</p>
-  <p>Ha megnyitod a Napi sétát, a megállóit és a saját kiindulópontodat (ha megadtál ilyet) elküldjük az útvonaltervezőnek, a <a href="https://www.geoapify.com/privacy-policy">Geoapifynak</a>, amely az IP-címedet is látja. A megosztott séta linkjébe a kiindulópontod nem kerül bele.</p>
+  <p>Ha megnyitsz egy útitervet vagy a Napi sétát, a megállóit és a saját kiindulópontodat (ha megadtál ilyet) elküldjük az útvonaltervezőnek, a <a href="https://www.geoapify.com/privacy-policy">Geoapifynak</a>, amely az IP-címedet is látja. A megosztott séta linkjébe a kiindulópontod nem kerül bele.</p>
 
   <h2>Források</h2>
   <p>A helyek adatai az <a href="https://www.openstreetmap.org/copyright">OpenStreetMapből</a> és közreműködőitől származnak, Open Database licenc alatt. Az alaptérképet az <a href="https://openfreemap.org">OpenFreeMap</a> adja.</p>
-  <p><a class="cta" href="./">Keresek egy ikerhelyet</a></p>
+  <p><a class="cta" href="./">Kérem a tervet</a></p>
 </main>
 <script src="scene.js?v=2"></script>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=9"></script>
 <script>
   const paid = Object.values(CONFIG.partners).some(p => p.paid);
   document.querySelectorAll("[data-paid]").forEach(e => e.hidden = (e.dataset.paid === "yes") !== paid);
