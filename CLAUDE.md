@@ -10,7 +10,7 @@ Talk to the owner in Hungarian. Code, comments, README and commits are in Englis
 - Income: commission on stays and activities first, ads only as an extra.
 - For anyone; hobby project that may grow. Desktop first, mobile is a bottom sheet.
 - Europe only: 90 cities (capitals + tourist magnets). Any of them can be home. Moscow, Minsk and Ankara are left out on purpose.
-- Four modes: Útiterv (`plan`, opens first; proposed Dec 24, 2026 after the owner said they could not picture anyone using the site, not yet approved), 📍 Helyem (`spot`), ✨ Hangulat (`vibe`), 💘 Városmatch (`next`, city recommender). Plus 🔥 Felkapott (trending).
+- Four modes: Útiterv (`plan`, opens first; live with the owner's yes since Dec 25, 2026; built after they said they could not picture anyone using the site), 📍 Helyem (`spot`), ✨ Hangulat (`vibe`), 💘 Városmatch (`next`, city recommender). Plus 🔥 Felkapott (trending).
 - Every UI string exists in English and Hungarian, in natural Hungarian (vowel harmony helpers are in `app.js`).
 - Look (owner, Dec 23, 2026: "premium, aesthetic, easy to use, modern"; Dec 24, 2026: the quiet white version was "not playful, not attractive enough", it needs its own theme). The theme is **two cities on one waterline**: home stands on the shore in the evening sun, the trip city shows in the water. The picture carries the colour; around it the page stays light and calm. The logo is a pin and its reflection.
 - Colours (owner, Dec 24, 2026: replace coral and violet with what works best on a travel site): deep blue carries trust and is the main action colour, sunset orange is its opposite and stays warm, yellow is for one button only. One meaning each: orange = home / what the visitor chooses (a chosen chip, a saved heart, the drawings on the map), blue = the trip / what we find, yellow = the surprise button, amber = trending. No rank rainbow.
@@ -46,7 +46,7 @@ Talk to the owner in Hungarian. Code, comments, README and commits are in Englis
 
 ## Rules that are easy to miss
 - Mood results are weighted by what a visitor finds there (`drawOf` in `app.js`): scores are ranks within a city, and without it History in Berlin pointed at a housing estate 5 km out. My spot is not weighted.
-- **Not to go live yet** (owner, Dec 22, 2026): new `web/` work stays on branches until the owner says the whole site is ready.
+- **Going live needs the owner's yes each time**: new `web/` work stays on a branch, shown in a preview, until they say so.
 - `style.css?v=N` also appears in `pipeline/pages.py`, `about.html` and `rolunk.html`. After changing data or weights, rerun `pipeline/pages.py`; it stops if a hand-picked twin has left the top 5.
 - A paid partner link needs `paid: true` in `config.js`: it marks the link as an ad and switches the text on the About pages.
 - The guided answer may only say what the scores or counted places show. No "best", no prices (we have no price data), and never the same topic as both a likeness and a difference.
