@@ -99,7 +99,7 @@ function wirePlan() {
 // ---------- the answer ----------
 async function runPlan() {
   const seq = ++runSeq, key = S.target;
-  const [home, target] = await Promise.all([loadCity(S.home), loadCity(key), loadStarts(key), loadGuide(key)]);
+  const [home, target] = await Promise.all([loadCity(S.home), loadCity(key), loadStarts(key), loadGuide(key), loadNotes(key)]);
   if (seq !== runSeq) return;
   if (P.city !== key) Object.assign(P, { city: key, day: 0 });
   if (!S.spot) S.spot = { ...S.meta.spots[S.home][0] };
@@ -194,7 +194,7 @@ function stopHtml(s, j) {
   const more = x ? [inLang(x.more), inLang(x.fact), inLang(x.tip), home].filter(Boolean) : [];
   return `<li class="pstop"><button class="thumb" data-act="${ph ? "photo" : "show"}" data-k="${s.id}" aria-label="${j + 1}. ${esc(ph ? t("enlarge")(name) : name)}">${ico(PLAN_ICON[s.kind])}${ph ? `<img src="${esc(photoUrl(ph))}" alt="" loading="lazy">` : ""}<em>${j + 1}</em></button>
     <div><span class="phd"><button class="pname" data-act="show" data-k="${s.id}" title="${t("planShow")}">${esc(name)}</button>${x?.must ? `<span class="pmust">${t("planMust")}</span>` : ""}</span>
-      <p>${x ? esc(inLang(x.short)) : t("kinds")[s.kind]}</p><small>${facts}</small>
+      <p>${x ? esc(inLang(x.short)) : esc(noteOf(S.target, s.name.local) || t("kinds")[s.kind])}</p><small>${facts}</small>
       ${["required", "advised"].includes(x?.booking) ? `<small class="pbook">${ico("ticket")}${t(x.booking === "required" ? "planBookReq" : "planBookAdv")}</small>` : ""}
       ${warn ? `<p class="palert">${ico("info")}<span>${esc(warn)}</span></p>` : ""}
       ${more.length ? `<details><summary>${t("planMore")}</summary>${more.map(m => `<p>${esc(m)}</p>`).join("")}<small>${[outLink(x.official, t("planOfficial")), ...x.sources.filter(u => u !== x.official).slice(0, 2).map(u => outLink(u, t("planSource"))), t("planChecked")(x.checked)].filter(Boolean).join(" · ")}</small></details>` : ""}

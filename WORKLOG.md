@@ -219,4 +219,4 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
 
 54. **A látnivalóknak kártyájuk van a térképen** (Andris kérése, dec. 25.). Kattintásra kis kártya nyílik fotóval, egy-két mondattal, a látogatás idejével és a jegyvásárlási tudnivalóval; menteni és a Google Térképen megnyitni is lehet (`web/sight.js`).
     - Gépen a hely fölött jelenik meg, telefonon alulról csúszik fel. Bármelyik ismert látnivalóra működik, nem csak a terv megállóira.
-    - A 20 ellenőrzött városban a saját leírásunk látszik, máshol a Wikidata rövid leírása (`pipeline/notes.py`), ha van ilyen magyarul.
+    - A 20 ellenőrzött városban a saját leírásunk látszik, máshol a Wikidata rövid leírása a mi magyar fordításunkkal (`pipeline/notes.py`, `pipeline/notes_hu.json`, kb. 1770 hely). Ahol ilyen sincs, ott a hely fajtája.

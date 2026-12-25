@@ -11,6 +11,7 @@ const TAP_PX = 24;
 // ---------- what we know about a place ----------
 const NOTES = {};      // city -> { name in data/starts: [English, Hungarian] }, from Wikidata (pipeline/notes.py)
 const loadNotes = async key => { NOTES[key] ??= await getJSON(`data/notes/${key}.json`, 1).catch(() => ({})); };
+const noteOf = (key, name) => NOTES[key]?.[name]?.[S.lang === "hu" ? 1 : 0] || "";
 const closest = (list, at, o, km) => list.map(x => [kmBetween(at(x), o), x]).filter(([d]) => d <= km).sort((a, b) => a[0] - b[0])[0]?.[1];
 const STREET_ART = { bar: "bar", coffee: "cafe", food: "food", bag: "shop", art: "alt" };
 // The two lists may put the middle of one big place at different points, so the name counts too.
@@ -23,7 +24,7 @@ function sightFacts(key, o) {
   const street = !!STREET_ART[o.e];  // a street full of cafés may run right past a sight
   const row = street ? null : closest(STARTS[key]?.sights || [], s => ({ lat: s[3], lon: s[4] }), o, 0.03);
   const info = street ? null : o.info || closest(GUIDE[key]?.sights || [], s => s, o, 0.03) || (row && sameSight(key, row));
-  const kind = info?.kind || row?.[5], L = S.lang === "hu" ? 2 : 1, note = row && NOTES[key]?.[row[0]]?.[L - 1];
+  const kind = info?.kind || row?.[5], L = S.lang === "hu" ? 2 : 1, note = row && noteOf(key, row[0]);
   const first = (info && photoOf(key, `#${info.id}`)) || (row && photoOf(key, row[0])) || o.photo;
   return {
     lat: o.lat, lon: o.lon, info, art: kind || STREET_ART[o.e],
