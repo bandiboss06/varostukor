@@ -214,3 +214,9 @@ Biztonsági mentés a régi adatokról: `data/_backup_2124/`. Az eredmények: `d
     - A képek a Wikimedia Commonsból valók, üzleti célra is használható engedéllyel, mindig szerzővel és licenccel. Saját másolatot tárolunk (`web/photos`), így a látogatóról semmi nem jut a Wikimediához.
     - Csak olyan kép kerül ki, amit Claude egyenként megnézett. A képtár lassan enged letölteni, ezért a képek részletekben kerülnek fel; ahol még nincs, ott az eddigi ikon látszik.
     - Este óta a 305 ellenőrzött látnivalóból 290-nek van képe. Hiányzik 15, köztük a krakkói Mária-templom és a koppenhágai Kis hableány: ezekhez nem volt használható, szabad kép. A többi 70 városnak még nincs képe.
+
+## Dec 25 – Képes kártya a térképen (előnézetben, nem éles)
+
+54. **A látnivalóknak kártyájuk van a térképen** (Andris kérése, dec. 25.). Kattintásra kis kártya nyílik fotóval, egy-két mondattal, a látogatás idejével és a jegyvásárlási tudnivalóval; menteni és a Google Térképen megnyitni is lehet (`web/sight.js`).
+    - Gépen a hely fölött jelenik meg, telefonon alulról csúszik fel. Bármelyik ismert látnivalóra működik, nem csak a terv megállóira.
+    - A 20 ellenőrzött városban a saját leírásunk látszik, máshol a Wikidata rövid leírása (`pipeline/notes.py`), ha van ilyen magyarul.

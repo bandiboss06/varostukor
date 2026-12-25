@@ -154,7 +154,7 @@ def page_html(lang, title, desc, path, alt, body, pair=("budapest", "london")):
 <meta property="og:image" content="{SITE}og.png">
 <meta property="og:url" content="{SITE}{path}">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=49">
+<link rel="stylesheet" href="../style.css?v=50">
 <link rel="stylesheet" href="../pages.css?v=7">
 </head>
 <body>

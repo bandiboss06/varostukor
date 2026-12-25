@@ -146,7 +146,7 @@ function dayAct(name, k, view) {
   const without = (list, x) => list.filter(y => y !== x);
   if (name === "close") { closeDay(); updateDayBtn(); run(); return; }
   if (name === "share") { shareUrl(dayUrl(view)); track(`day-share/${S.target}`); return; }
-  if (name === "show") { const s = view[+k]; if (isMobile()) setSheet(false); map.flyTo(visibleCenter(s.lat, s.lon, 16), 16, { duration: 0.6 }); return; }
+  if (name === "show") { showSight(view[+k]); return; }
   if (name === "take") {
     const list = S.saved[S.target] = S.saved[S.target] || [], shared = Day.shared;
     for (const s of shared) if (!list.some(x => x.k === s.key)) list.push({ k: s.key, n: s.n, lat: s.lat, lon: s.lon, p: 1 });
@@ -167,12 +167,13 @@ const dayUrl = view => `${location.href.split("#")[0]}#${new URLSearchParams({ h
 
 function drawDayMap(view, pts, route) {
   const g = (Day.layer ??= L.layerGroup()); g.addTo(map).clearLayers();
+  if (!route) closeSight();
   const line = (p, o) => L.polyline(p, { renderer: walkRenderer, lineCap: "round", lineJoin: "round", interactive: false, ...o }).addTo(g);
   if (route) { line(route.lines, { color: "#fff", weight: 8 }); line(route.lines, { color: TRIP_C, weight: 4 }); }
   else if (pts.length > 1) line(pts.map(p => [p.lat, p.lon]), { color: TRIP_C, weight: 3, opacity: .8, dashArray: "1 9" });
   const mid = view.reduce((s, p) => s + p.lon, 0) / view.length;
   view.forEach((s, i) => L.marker([s.lat, s.lon], { icon: stopIcon(s, i, s.lon < mid), title: `${i + 1}. ${s.label}`, zIndexOffset: 400, riseOnHover: true })
-    .on("click", () => dayAct("show", i, view)).addTo(g));
+    .on("click", () => openSight(s)).addTo(g));
   if (Day.start) L.marker([Day.start.lat, Day.start.lon], { icon: L.divIcon({ className: "home-pin" }), title: t("dayOwn"), draggable: true, zIndexOffset: 500 })
     .on("dragend", e => { const p = e.target.getLatLng(); Day.start = { lat: p.lat, lon: p.lng }; renderDay(); }).addTo(g);
   const all = [...pts.map(p => [p.lat, p.lon]), ...(route ? route.lines.flat() : [])];

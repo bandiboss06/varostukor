@@ -137,7 +137,7 @@ const S = {
   pick: { key: "", dir: null, more: false },  // how the visitor shaped the answer to the current question
 };
 try { S.lang = localStorage.getItem("cm-lang") || S.lang; } catch (e) {}
-const t = k => T[S.lang][k] ?? PLAN_T[S.lang][k];
+const t = k => T[S.lang][k] ?? PLAN_T[S.lang][k] ?? SIGHT_T[S.lang][k];
 const $ = id => document.getElementById(id);
 
 // ---------- data ----------
@@ -517,6 +517,7 @@ document.addEventListener("error", e => { if (e.target.tagName === "IMG") (e.tar
 // The walk of the open card on the map: numbered stops with their names, the streets worth walking down
 // in full, and a dotted line for the order (not the exact way: that is what the Google Maps link is for).
 function drawStarts(i) {
+  closeSight();
   startLayer.clearLayers();
   const st = S.notes?.[i]?.starts || [];
   document.body.classList.toggle("walking", st.length > 0);
@@ -531,7 +532,7 @@ function drawStarts(i) {
   st.forEach((s, j) => {
     // Names point away from the middle of the walk, so they rarely cover each other.
     L.marker([s.lat, s.lon], { icon: stopIcon(s, j, s.lon < mid), title: `${j + 1}. ${s.label}`, zIndexOffset: 400, riseOnHover: true })
-      .on("click", () => showStop(i, j)).addTo(startLayer);
+      .on("click", () => { openSight(s); markStop(i, j); }).addTo(startLayer);
   });
   drawPlaces();  // the drawings make room for the stops
 }
@@ -545,8 +546,10 @@ const fitWalk = i => {
 };
 function showStop(i, j) {
   const s = S.notes[i].starts[j];
-  if (isMobile()) setSheet(false);
-  map.flyTo(visibleCenter(s.lat, s.lon, 16), 16, { duration: 0.6 });
+  showSight(s);
+  markStop(i, j);
+}
+function markStop(i, j) {
   document.querySelectorAll(".stop").forEach(b => b.classList.toggle("on", +b.dataset.s === j && +b.closest("li").dataset.i === i));
 }
 // "Make it calmer / greener…": the visitor shapes the answer; tapping again returns to ours.
@@ -894,8 +897,9 @@ function renderSaved() {
   updateDayBtn();
   savedLayer.clearLayers();
   (S.saved[S.target] || []).forEach(x => {
-    L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "saved-pin", html: ico("heart"), iconSize: [28, 28] }), title: x.n, zIndexOffset: 300 })
-      .bindPopup(() => {
+    const m = L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "saved-pin", html: ico("heart"), iconSize: [28, 28] }), title: x.n, zIndexOffset: 300 }).addTo(savedLayer);
+    if (x.p) { m.on("click", () => openSight({ lat: x.lat, lon: x.lon, label: x.n, e: x.e })); return; }
+    m.bindPopup(() => {
         const d = document.createElement("div");
         d.innerHTML = `<h4>${esc(x.n)}</h4><div class="links"><a href="${gmaps(x)}" target="_blank" rel="noopener">${t("navigate")}</a>
           <button class="unsave">${t("unsave")}</button></div>`;
@@ -908,7 +912,7 @@ function renderSaved() {
           });
         };
         return d;
-      }, { className: "trend-pop" }).addTo(savedLayer);
+      }, { className: "trend-pop" });
   });
 }
 
@@ -1016,7 +1020,7 @@ async function shareUrl(url) {
 }
 
 $("day-btn").onclick = openDay;
-map.on("click", dayMapClick);
+map.on("click", sightTap).on("click", dayMapClick);  // in this order: the tap that picks a start opens no card
 function run() {
   if (Day.open) { setTimeout(writeHash, 0); return loadSights(S.target).then(() => { if (Day.open) renderDay(); }); }
   renderTrending(); updateDayBtn();
@@ -1184,6 +1188,7 @@ $("swap").onclick = swapCities;
 
 async function setTarget(key) {
   const prev = S.target;
+  closeSight();
   if (prev !== key) P.edits = [];  // they name sights of the other city
   S.target = key;
   if (Day.open && Day.city !== key) closeDay();
@@ -1207,6 +1212,7 @@ async function setTarget(key) {
 
 // Show the match map for spot/vibe, the Europe overview for "where next".
 function enterMode() {
+  closeSight();
   renderStatic();
   if (S.mode !== "plan") leavePlan();
   if (S.mode === "next") { map.removeLayer(matchLayer); cityPinLayer.addTo(map); }

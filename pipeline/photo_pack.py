@@ -1,6 +1,7 @@
 """Packs looked-at photos for the site: python photo_pack.py <folder of pictures> <list.json>
 
 list.json: {city: {"#<guide sight id>" or "<name in data/starts>": [picture file, Commons file name, author, licence, licence url]}}
+"#<id>~2", "#<id>~3" are further pictures of the same sight; they go under "more" and show on its card (web/sight.js).
 Every picture in the list must have been looked at by a person or by Claude, and must show the place it is listed for.
 Writes web/photos/<city>/*.webp, web/photos/<city>.json and web/photos/index.json. The site serves its own copies, so
 nothing about the visitor goes to Wikimedia; the licences allow this as long as author and licence are shown.
@@ -40,6 +41,9 @@ def main(folder, listing):
             im = im if im.width <= 2 * im.height else ImageOps.fit(im, (2 * im.height, im.height))  # a wide panorama would be a thin strip
             im.thumbnail((500, 700))
             im.save(WEB / "photos" / name, quality=72, method=6)
+            if "~" in key:  # a second picture of a sight, for its card on the map
+                out.setdefault("more", {}).setdefault(key.split("~")[0], []).append([name, title, author, licence, url])
+                continue
             out[key] = [name, title, author, licence, url]
             if key.startswith("#"):
                 near = sorted((km(*at[key[1:]], s[3], s[4]), s[0]) for s in starts)

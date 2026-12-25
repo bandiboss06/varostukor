@@ -201,6 +201,7 @@ function stopHtml(s, j) {
     </div>
     <span class="dacts"><button data-act="swap" data-k="${s.id}" title="${t("planSwap")}" aria-label="${esc(`${t("planSwap")}: ${name}`)}">${ico("other")}</button><button data-act="drop" data-k="${s.id}" title="${t("planDrop")}" aria-label="${esc(`${t("planDrop")}: ${name}`)}">${ico("x")}</button></span></li>`;
 }
+const planSight = s => ({ lat: s.lat, lon: s.lon, label: stopName(s), info: s.info, photo: stopPhoto(s), why: t("kinds")[s.kind] });
 const PLAN_ICON = { culture: "culture", history: "history", sight: "camera", market: "basket", green: "tree", saved: "heart" };
 
 function planAct(act, k) {
@@ -209,7 +210,7 @@ function planAct(act, k) {
   if (act === "twin") { S.mode = "spot"; enterMode(); run(); $("panel").scrollTop = 0; return; }
   if (act === "day") { P.day = +k; drawPlan(); $("plan").querySelector(`.ptabs [data-k="${k}"]`)?.focus({ preventScroll: true }); return; }
   if (act === "photo") { const s = P.plan.flatMap(d => d.stops).find(x => x.id === k); openPhoto({ photo: stopPhoto(s), label: stopName(s), text: s.info ? inLang(s.info.short) : "" }); return; }
-  if (act === "show") { const s = P.plan.flatMap(d => d.stops).find(x => x.id === k); if (isMobile()) setSheet(false); map.flyTo(visibleCenter(s.lat, s.lon, 16), 16, { duration: 0.6 }); return; }
+  if (act === "show") { const s = P.plan.flatMap(d => d.stops).find(x => x.id === k); showSight(planSight(s)); return; }
   if (act === "undo") P.edits = [];
   if (act === "swap" || act === "drop") P.edits.push({ id: k, how: act });
   runPlan().then(writeHash);
@@ -221,23 +222,24 @@ function drawPlanMap(route) {
   g.addTo(map).clearLayers();
   document.body.classList.add("walking");
   P.plan.forEach((o, i) => i !== P.day && o.stops.forEach(s => L.circleMarker([s.lat, s.lon], { radius: 5, color: "#fff", weight: 2, fillColor: TRIP_C, fillOpacity: .55 })
-    .bindTooltip(`${esc(stopName(s))} (${t("planDay")(i + 1)})`, { className: "tip", direction: "top" }).on("click", () => planAct("day", i)).addTo(g)));
+    .bindTooltip(`${esc(stopName(s))} (${t("planDay")(i + 1)})`, { className: "tip", direction: "top" }).on("click", () => openSight(planSight(s))).addTo(g)));
   const line = (p, o) => L.polyline(p, { renderer: walkRenderer, lineCap: "round", lineJoin: "round", interactive: false, ...o }).addTo(g);
   if (route) { line(route.lines, { color: "#fff", weight: 8 }); line(route.lines, { color: TRIP_C, weight: 4 }); }
   else if (d.stops.length > 1) line(d.stops.map(s => [s.lat, s.lon]), { color: TRIP_C, weight: 3, opacity: .8, dashArray: "1 9" });
   // A name points away from the closest other stop, so two neighbours do not cover each other.
   const next = s => d.stops.filter(o => o !== s).sort((a, b) => Plan.km(s, a) - Plan.km(s, b))[0];
   d.stops.forEach((s, j) => L.marker([s.lat, s.lon], { icon: stopIcon({ e: PLAN_ICON[s.kind], label: stopName(s), photo: stopPhoto(s) }, j, d.stops.length > 1 && s.lon < next(s).lon), title: `${j + 1}. ${stopName(s)}`, zIndexOffset: 400, riseOnHover: true })
-    .on("click", () => planAct("show", s.id)).addTo(g));
+    .on("click", () => openSight(planSight(s))).addTo(g));
   setAttribution(!!route);
   if (route) return;
+  closeSight();
   map.flyToBounds(L.latLngBounds(d.stops.map(s => [s.lat, s.lon])).pad(0.06), { duration: 0.6, ...fitPad(nameRoom()), maxZoom: 16 });
   if (CONFIG.routing.key && d.stops.length > 1 && !d.hop) {
     const id = routeKey(d.stops), known = P.routes.get(id);
     (known ? Promise.resolve(known) : fetchRoute(d.stops)).then(r => { if (r) P.routes.set(id, r); if (r && seq === P.seq && S.mode === "plan") drawPlanMap(r); });
   }
 }
-function leavePlan() { P.seq++; P.layer?.remove(); setAttribution(false); }
+function leavePlan() { P.seq++; closeSight(); P.layer?.remove(); setAttribution(false); }
 
 // ---------- the first question ----------
 // A first guess of home from the clock's time zone; nothing is sent anywhere.
